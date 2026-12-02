@@ -6,7 +6,7 @@ import type {
 } from "react";
 
 const INPUT_BASE =
-  "w-full rounded-lg border border-slate-700/80 bg-[#090d16] px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 transition-colors focus:border-amber-400 focus:outline-none disabled:opacity-50";
+  "ag-input w-full px-3 py-2 text-xs font-medium text-[var(--ag-ink)] placeholder:text-[var(--ag-ink-subtle)] disabled:opacity-50";
 
 export function TextInput({
   label,
@@ -16,7 +16,9 @@ export function TextInput({
   return (
     <label className="block">
       {label && (
-        <span className="mb-1 block text-[11px] font-medium text-slate-400">{label}</span>
+        <span className="mb-1 block text-[11px] font-bold tracking-wide text-[var(--ag-ink-muted)]">
+          {label}
+        </span>
       )}
       <input className={`${INPUT_BASE} ${className}`} {...rest} />
     </label>
@@ -32,7 +34,9 @@ export function SelectInput({
   return (
     <label className="block">
       {label && (
-        <span className="mb-1 block text-[11px] font-medium text-slate-400">{label}</span>
+        <span className="mb-1 block text-[11px] font-bold tracking-wide text-[var(--ag-ink-muted)]">
+          {label}
+        </span>
       )}
       <select className={`${INPUT_BASE} ${className}`} {...rest}>
         {children}
@@ -49,7 +53,9 @@ export function TextareaInput({
   return (
     <label className="block">
       {label && (
-        <span className="mb-1 block text-[11px] font-medium text-slate-400">{label}</span>
+        <span className="mb-1 block text-[11px] font-bold tracking-wide text-[var(--ag-ink-muted)]">
+          {label}
+        </span>
       )}
       <textarea className={`${INPUT_BASE} ${className}`} {...rest} />
     </label>
@@ -77,7 +83,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-800/80 bg-[#090d16] p-1"
+      className="inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-1"
     >
       {options.map((opt) => {
         const active = opt.key === value;
@@ -88,19 +94,19 @@ export function Tabs<T extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(opt.key)}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
               active
-                ? "bg-amber-500 text-slate-950 font-semibold"
-                : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
+                ? "border-2 border-[var(--ag-border)] bg-[#FFCC00] text-[#202020] shadow-[var(--ag-shadow-sm)]"
+                : "border-2 border-transparent text-[var(--ag-ink-muted)] hover:bg-[var(--ag-surface)] hover:text-[var(--ag-ink)]"
             }`}
           >
             <span>{opt.label}</span>
             {opt.count !== undefined && (
               <span
-                className={`rounded px-1.5 py-0.2 font-mono text-[10px] ${
+                className={`rounded-md px-1.5 py-0.2 font-mono text-[10px] font-bold ${
                   active
-                    ? "bg-slate-950/20 text-slate-950"
-                    : "bg-slate-800 text-slate-400"
+                    ? "bg-[#202020] text-[#FFCC00]"
+                    : "border border-[var(--ag-border)] bg-[var(--ag-surface)] text-[var(--ag-ink)]"
                 }`}
               >
                 {opt.count}
@@ -122,7 +128,7 @@ export function DataTableWrapper({
 }) {
   return (
     <div
-      className={`w-full overflow-x-auto rounded-lg border border-slate-800/70 bg-[#090d16]/50 ${className}`}
+      className={`w-full overflow-x-auto rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] ${className}`}
     >
       {children}
     </div>

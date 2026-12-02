@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+type ButtonVariant = "primary" | "secondary" | "blue" | "ghost" | "danger";
 type ButtonSize = "xs" | "sm" | "md";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -12,19 +12,21 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-amber-500 text-slate-950 font-semibold hover:bg-amber-400 border border-amber-400/50 shadow-sm",
+    "ag-btn bg-[#FFCC00] text-[#202020] font-bold hover:bg-[#F2BE00]",
   secondary:
-    "bg-[#151e30] text-slate-200 font-medium border border-slate-700/80 hover:bg-[#1b263d] hover:text-white",
+    "ag-btn bg-[var(--ag-surface)] text-[var(--ag-ink)] font-semibold hover:bg-[var(--ag-surface-muted)]",
+  blue:
+    "ag-btn bg-[#2563A6] text-white font-semibold hover:bg-[#1E5390]",
   ghost:
-    "bg-transparent text-slate-300 font-medium border border-transparent hover:bg-slate-800/60 hover:text-white",
+    "ag-btn-flat bg-transparent text-[var(--ag-ink-muted)] font-semibold hover:text-[var(--ag-ink)]",
   danger:
-    "bg-rose-500/15 text-rose-200 font-medium border border-rose-500/40 hover:bg-rose-500/25",
+    "ag-btn bg-[var(--ag-rose-bg)] text-[var(--ag-rose-text)] font-bold hover:brightness-95",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  xs: "h-7 px-2.5 text-[11px] rounded-md gap-1.5",
-  sm: "h-8 px-3 text-xs rounded-lg gap-1.5",
-  md: "h-9 px-3.5 text-xs rounded-lg gap-2",
+  xs: "h-7 px-2.5 text-[11px] rounded-lg gap-1.5",
+  sm: "h-9 px-3.5 text-xs rounded-xl gap-2",
+  md: "h-10 px-4 text-xs rounded-xl gap-2",
 };
 
 export function Button({
@@ -42,7 +44,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-45 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       {loading ? (

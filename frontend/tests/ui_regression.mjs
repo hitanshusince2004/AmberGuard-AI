@@ -29,6 +29,8 @@ writeFileSync(
   `
 export * from ${JSON.stringify(path.join(frontendRoot, "src/lib/router.ts"))};
 export { AppShell } from ${JSON.stringify(path.join(frontendRoot, "src/components/layout/AppShell.tsx"))};
+export { AgentExplorer } from ${JSON.stringify(path.join(frontendRoot, "src/components/AgentExplorer.tsx"))};
+export { MascotIllustration } from ${JSON.stringify(path.join(frontendRoot, "src/components/mascots/AgentMascots.tsx"))};
 export { EvidenceDrawer } from ${JSON.stringify(path.join(frontendRoot, "src/components/EvidenceDrawer.tsx"))};
 export { OverviewPage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/OverviewPage.tsx"))};
 export { DocumentsPage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/DocumentsPage.tsx"))};
@@ -558,4 +560,340 @@ test("Documents, Bid, Technical, Schedule, HumanReview, Audit, MCP & EvidenceDra
   );
   assert.match(drawerHtml, /Total Quoted Price: \$1,420,000\.00/);
   assert.match(drawerHtml, /rfq\.pdf/);
+});
+
+test("AgentExplorer, industrial robot mascots, and theme switcher reflect real backend states cleanly", () => {
+  const explorerHtml = renderToStaticMarkup(
+    React.createElement(ui.AgentExplorer, {
+      bidReport: null,
+      techReport: null,
+      scheduleReport: null,
+      runningWorkflow: false,
+      hasDocs: true,
+      hasQuotations: true,
+      onNavigate: () => {},
+      onRunBidAnalysis: noop,
+    })
+  );
+  assert.match(explorerHtml, /Bolt/);
+  assert.match(explorerHtml, /Atlas/);
+  assert.match(explorerHtml, /Chrono/);
+  assert.match(explorerHtml, /Standby/);
+  assert.doesNotMatch(explorerHtml, /ag-scan-beam/);
+
+  const runningBoltHtml = renderToStaticMarkup(
+    React.createElement(ui.MascotIllustration, { agent: "bolt", state: "running", size: "lg" })
+  );
+  assert.match(runningBoltHtml, /ag-mascot-running/);
+  assert.match(runningBoltHtml, /ag-scan-beam/);
+
+  const completedAtlasHtml = renderToStaticMarkup(
+    React.createElement(ui.MascotIllustration, { agent: "atlas", state: "completed", size: "md" })
+  );
+  assert.match(completedAtlasHtml, /Atlas mascot \(Verified\)/);
+
+  const failedChronoHtml = renderToStaticMarkup(
+    React.createElement(ui.MascotIllustration, { agent: "chrono", state: "failed", size: "md" })
+  );
+  assert.match(failedChronoHtml, /Chrono mascot \(Blocked \/ Alert\)/);
+
+  const themedShellHtml = renderToStaticMarkup(
+    React.createElement(ui.AppShell, {
+      activeRoute: "overview",
+      onNavigate: () => {},
+      projectId: "dc-ph2-swg-2026",
+      onSelectProject: () => {},
+      knownProjects: ["dc-ph2-swg-2026"],
+      dailyDelayCostInput: "",
+      onDailyDelayCostChange: () => {},
+      health: null,
+      healthError: null,
+      openReviewCount: 0,
+      runningWorkflow: false,
+      workflowPhase: null,
+      globalError: null,
+      staleBannerWarnings: [],
+      onRunCompleteAnalysis: noop,
+      onDismissError: () => {},
+      theme: "light",
+      onToggleTheme: () => {},
+      children: React.createElement("div", null, "Body"),
+    })
+  );
+  assert.match(themedShellHtml, /Switch to dark theme/);
+});
+
+test("Populated specialist workspaces, DAG graph, and executive pipeline render cleanly", () => {
+  const conf = {
+    score: 0.9,
+    basis: "evidence_completeness",
+    citation_coverage: 1,
+    confirmed_fields: 5,
+    estimated_fields: 1,
+    missing_fields: 0,
+    conflicting_fields: 0,
+  };
+
+  const bidRep = {
+    run_id: "bidrun_ui_1",
+    project_id: "eval-ev01",
+    rfq_baseline: {
+      rfq_document_id: "doc_rfq_1",
+      rfq_filename: "rfq.pdf",
+      currency: "USD",
+      boq_items: [{ line_number: "10", description: "13.8kV Switchgear", quantity: 2, unit: "Lot", citations: [sampleCitation] }],
+    },
+    vendors: [
+      {
+        vendor_id: "VND-H01",
+        vendor_name: "Northstar Switchboard Inc",
+        quotation_document_id: "doc_q_1",
+        quotation_filename: "q_northstar.pdf",
+        currency: "USD",
+        quoted_headline_total: 1420000,
+        arithmetic_line_sum: 1420000,
+        arithmetic_consistent: true,
+        confirmed_base_cost: 1420000,
+        estimated_adjustments_total: 35000,
+        optional_adders_total: 10000,
+        normalized_total_known_and_estimated: 1455000,
+        unknown_cost_item_count: 0,
+        has_unquantified_unknown_costs: false,
+        cost_completeness_status: "ESTIMATED",
+        incoterms: "DDP",
+        incoterms_status: "CONFIRMED",
+        payment_terms: "Net 30",
+        warranty_months: 24,
+        warranty_status: "CONFIRMED",
+        inclusions: ["Line 10 Switchgear"],
+        exclusions: ["FAT travel est. $35,000"],
+        line_items: [{ line_number: "10", description: "Switchgear", extended_price: 1420000, currency: "USD", status: "CONFIRMED", citations: [sampleCitation] }],
+        commercial_terms: [],
+        boq_comparison: [
+          {
+            rfq_line_number: "10",
+            rfq_description: "13.8kV Switchgear",
+            vendor_description: "Switchgear",
+            rfq_quantity: 2,
+            vendor_quantity: 2,
+            vendor_extended_price: 1420000,
+            status: "CONFIRMED",
+            citations: [sampleCitation],
+          },
+        ],
+        hidden_costs: [
+          {
+            item_id: "hc_1",
+            category: "excluded_scope",
+            title: "FAT Travel Excluded",
+            description: "Witness travel estimated at $35,000",
+            cost_classification: "ESTIMATED",
+            estimated_amount: 35000,
+            currency: "USD",
+            included_in_normalized_total: true,
+            severity: "MEDIUM",
+            flag_for_human_review: true,
+            citations: [sampleCitation],
+          },
+        ],
+        conflicts: [],
+        missing_boq_items: [],
+        flag_for_human_review: true,
+        human_review_reasons: ["Excluded FAT allowance"],
+        confidence: conf,
+        citations: [sampleCitation],
+      },
+    ],
+    lowest_headline_vendor_id: "VND-H01",
+    lowest_normalized_vendor_id: "VND-H01",
+    human_review_alerts: [],
+    overall_confidence: conf,
+    agent_result: { agent_name: "bid_intelligence", project_id: "eval-ev01", status: "completed", summary: "Analyzed 1 bid.", confidence: conf, citations: [sampleCitation], generated_at: "2026-12-01T10:10:00Z" },
+    generated_at: "2026-12-01T10:10:00Z",
+  };
+
+  const bidPopHtml = renderToStaticMarkup(
+    React.createElement(ui.BidIntelligencePage, {
+      report: bidRep,
+      quotationCount: 1,
+      documents: sampleDocs,
+      analyzing: false,
+      onRunBidAnalysis: noop,
+      onInspectEvidence: () => {},
+    })
+  );
+  assert.match(bidPopHtml, /BID-01 • Bolt/);
+  assert.match(bidPopHtml, /FAT Travel Excluded/);
+  assert.match(bidPopHtml, /BOQ Matching/);
+
+  const techRep = {
+    run_id: "techrun_ui_1",
+    project_id: "eval-ev01",
+    rfq_document_id: "doc_rfq_1",
+    rfq_filename: "rfq.pdf",
+    requirements: [
+      {
+        requirement_id: "REQ-01",
+        category: "electrical",
+        title: "Rated Short-Circuit Current",
+        specification_text: "40 kA minimum",
+        parameter_name: "short_circuit_ka",
+        expected_operator: ">=",
+        expected_value: "40 kA",
+        is_mandatory: true,
+        source_citations: [sampleCitation],
+      },
+    ],
+    vendors: [
+      {
+        vendor_id: "VND-H01",
+        vendor_name: "Northstar Switchboard Inc",
+        submittal_document_id: "doc_t_1",
+        submittal_filename: "t_northstar.pdf",
+        eligible: true,
+        eligibility_status: "ELIGIBLE",
+        auto_recommendation_blocked: false,
+        mandatory_passed: 1,
+        mandatory_failed: 0,
+        mandatory_missing: 0,
+        mandatory_conflicting: 0,
+        mandatory_uncertain: 0,
+        optional_passed: 0,
+        optional_failed: 0,
+        checks: [
+          {
+            check_id: "chk_1",
+            requirement_id: "REQ-01",
+            category: "electrical",
+            title: "Rated Short-Circuit Current",
+            parameter_name: "short_circuit_ka",
+            is_mandatory: true,
+            expected_operator: ">=",
+            expected_raw: "40 kA",
+            proposed_raw: "50 kA",
+            classification: "COMPLIANT",
+            compliance_state: "COMPLIANT",
+            explanation: "50 kA >= 40 kA verified.",
+            rfq_citations: [sampleCitation],
+            vendor_citations: [sampleCitation],
+            confidence: conf,
+          },
+        ],
+        confidence: conf,
+      },
+    ],
+    eligible_vendor_ids: ["VND-H01"],
+    blocked_vendor_ids: [],
+    human_review_alerts: [],
+    overall_confidence: conf,
+    agent_result: { agent_name: "technical_compliance", project_id: "eval-ev01", status: "completed", summary: "1/1 vendor eligible.", confidence: conf, citations: [sampleCitation], generated_at: "2026-12-01T10:10:00Z" },
+    generated_at: "2026-12-01T10:10:00Z",
+  };
+
+  const techPopHtml = renderToStaticMarkup(
+    React.createElement(ui.TechnicalCompliancePage, {
+      report: techRep,
+      rfqCount: 1,
+      submittalCount: 1,
+      analyzing: false,
+      onRunTechnicalAnalysis: noop,
+      onInspectEvidence: () => {},
+    })
+  );
+  assert.match(techPopHtml, /TEC-02 • Atlas/);
+  assert.match(techPopHtml, /Gate Open/);
+  assert.match(techPopHtml, /Rated Short-Circuit Current/);
+
+  const schedRep = {
+    run_id: "schedrun_ui_1",
+    project_id: "eval-ev01",
+    schedule_document_id: "doc_s_1",
+    schedule_filename: "schedule.csv",
+    source_format: "csv",
+    calendar_unit: "calendar_days",
+    target_completion_day: 135,
+    baseline_project_duration_days: 130,
+    baseline_schedule_margin_days: 5,
+    baseline_critical_path_ids: ["T1", "T2"],
+    graph_valid: true,
+    validation_issues: [],
+    baseline_tasks: [
+      { task_id: "T1", wbs_code: "1.1", name: "Switchgear Fab", duration_days: 90, early_start_day: 0, early_finish_day: 90, late_start_day: 0, late_finish_day: 90, total_float_days: 0, free_float_days: 0, is_critical: true, is_delivery_milestone: true, equipment_ref: "SWG-15KV", predecessors: [] },
+      { task_id: "T2", wbs_code: "1.2", name: "Site Commissioning", duration_days: 40, early_start_day: 90, early_finish_day: 130, late_start_day: 90, late_finish_day: 130, total_float_days: 0, free_float_days: 0, is_critical: true, is_delivery_milestone: false, predecessors: ["T1"] },
+    ],
+    dependencies: [{ predecessor_id: "T1", successor_id: "T2", dependency_type: "FS", lag_days: 0 }],
+    vendor_simulations: [
+      {
+        vendor_id: "VND-H01",
+        vendor_name: "Northstar Switchboard Inc",
+        commitment: { quoted_delivery_days: 90, predicted_site_arrival_days: 90, incoterms: "DDP", delivery_status: "CONFIRMED", citations: [sampleCitation] },
+        target_delivery_task_id: "T1",
+        available_branch_float_days: 0,
+        delay_absorbed_by_float_days: 0,
+        baseline_project_duration_days: 130,
+        revised_project_duration_days: 130,
+        project_delay_vs_baseline_days: 0,
+        project_delay_vs_target_days: 0,
+        revised_schedule_margin_days: 5,
+        critical_path_shifted: false,
+        revised_critical_path_ids: ["T1", "T2"],
+        revised_tasks: [],
+        affected_downstream_activities: [],
+        mitigation_options: [],
+        risk_level: "LOW",
+        financial_exposure_note: "On target",
+        simulation_status: "SIMULATED",
+      },
+    ],
+    unified_summary: [],
+    what_if_delay_days_applied: 0,
+    human_review_alerts: [],
+    overall_confidence: conf,
+    agent_result: { agent_name: "schedule_risk", project_id: "eval-ev01", status: "completed", summary: "CPM valid (130d).", confidence: conf, citations: [sampleCitation], generated_at: "2026-12-01T10:10:00Z" },
+    generated_at: "2026-12-01T10:10:00Z",
+  };
+
+  const schedPopHtml = renderToStaticMarkup(
+    React.createElement(ui.ScheduleRiskPage, {
+      projectId: "eval-ev01",
+      scheduleDocs: sampleDocs,
+      quotationCount: 1,
+      report: schedRep,
+      analyzing: false,
+      loadingSampleSchedule: false,
+      uploadingSchedule: false,
+      dailyDelayCostInput: "20000",
+      onDailyDelayCostChange: () => {},
+      onUploadScheduleFile: noop,
+      onLoadSampleSchedule: noop,
+      onRunAnalysis: noop,
+      onSimulateWhatIf: noop,
+      onInspectEvidence: () => {},
+    })
+  );
+  assert.match(schedPopHtml, /SCH-03 • Chrono/);
+  assert.match(schedPopHtml, /Switchgear Fab/);
+  assert.match(schedPopHtml, /DAG Network/);
+
+  const overviewFullHtml = renderToStaticMarkup(
+    React.createElement(ui.OverviewPage, {
+      projectId: "eval-ev01",
+      loading: false,
+      runningWorkflow: false,
+      loadingSample: false,
+      documents: sampleDocs,
+      bidReport: bidRep,
+      techReport: techRep,
+      scheduleReport: schedRep,
+      decisionReport: makeDecisionReport(),
+      workflowReport: null,
+      onNavigate: () => {},
+      onLoadSamplePackage: noop,
+      onRunCompleteAnalysis: noop,
+      onInspectEvidence: () => {},
+    })
+  );
+  assert.match(overviewFullHtml, /Multi-Agent Verification Pipeline/);
+  assert.match(overviewFullHtml, /Interactive Agent Explorer/);
+  assert.match(overviewFullHtml, /Vendor Completion vs\. Contractual Target/);
 });

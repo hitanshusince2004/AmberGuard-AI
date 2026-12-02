@@ -61,7 +61,7 @@ export function AuditTrailPage({
       <Card>
         <CardHeader
           eyebrow="Pipeline Execution Trace"
-          title="Multi-Agent Step Timeline &amp; Run IDs"
+          title="Multi-Agent Step Timeline & Run IDs"
           subtitle="Execution status, duration (ms), persisted run IDs, and captured partial errors."
         />
 
@@ -78,10 +78,10 @@ export function AuditTrailPage({
             {workflowReport.steps.map((step, idx) => (
               <div
                 key={step.step_name}
-                className="rounded-xl border border-slate-800/80 bg-[#090d16] p-3.5 text-xs"
+                className="ag-card-subtle p-3.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-semibold text-amber-300">
+                  <span className="font-mono font-bold text-[#2563A6]">
                     {idx + 1}. {step.step_name}
                   </span>
                   <StatusBadge
@@ -96,13 +96,15 @@ export function AuditTrailPage({
                     label={`${step.status} • ${step.duration_ms}ms`}
                   />
                 </div>
-                <p className="mt-1.5 leading-relaxed text-slate-300">{step.summary}</p>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] text-slate-500">
+                <p className="mt-1.5 leading-relaxed text-[var(--ag-ink-muted)]">
+                  {step.summary}
+                </p>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] font-semibold text-[var(--ag-ink-subtle)]">
                   <span>{step.run_id || "No run ID"}</span>
                   <span>{new Date(step.completed_at).toLocaleTimeString()}</span>
                 </div>
                 {step.error_detail && (
-                  <div className="mt-1.5 rounded bg-rose-950/35 px-2 py-1 text-[10px] text-rose-300">
+                  <div className="mt-1.5 rounded-lg border border-[var(--ag-border)] bg-[var(--ag-rose-bg)] px-2 py-1 text-[10px] font-bold text-[var(--ag-rose-text)]">
                     {step.error_detail}
                   </div>
                 )}
@@ -121,12 +123,14 @@ export function AuditTrailPage({
         />
 
         {documents.length === 0 ? (
-          <div className="mt-3 text-xs text-slate-400">No document versions recorded yet.</div>
+          <div className="mt-3 text-xs text-[var(--ag-ink-muted)]">
+            No document versions recorded yet.
+          </div>
         ) : (
           <DataTableWrapper className="mt-4">
             <table className="w-full min-w-[720px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-[#0b101b] text-[11px] text-slate-400 uppercase">
+                <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                   <th className="px-3 py-2">Filename &amp; Doc ID</th>
                   <th className="px-3 py-2">Version</th>
                   <th className="px-3 py-2">Supersedes</th>
@@ -134,12 +138,14 @@ export function AuditTrailPage({
                   <th className="px-3 py-2">SHA-256 Digest</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[var(--ag-border-soft)]">
                 {documents.map((doc) => (
                   <tr key={doc.document_id}>
                     <td className="px-3 py-2">
-                      <div className="font-medium text-white">{doc.sanitized_filename}</div>
-                      <div className="font-mono text-[10px] text-slate-500">
+                      <div className="font-bold text-[var(--ag-ink)]">
+                        {doc.sanitized_filename}
+                      </div>
+                      <div className="font-mono text-[10px] text-[var(--ag-ink-subtle)]">
                         {doc.document_id}
                       </div>
                     </td>
@@ -152,13 +158,13 @@ export function AuditTrailPage({
                         }`}
                       />
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-slate-400">
+                    <td className="px-3 py-2 font-mono text-[11px] text-[var(--ag-ink-muted)]">
                       {doc.supersedes_document_id || "—"}
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-amber-300">
+                    <td className="px-3 py-2 font-mono text-[11px] font-bold text-[#2563A6]">
                       {doc.vendor_id || "Project Baseline"}
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-slate-500">
+                    <td className="px-3 py-2 font-mono text-[11px] text-[var(--ag-ink-subtle)]">
                       {doc.sha256.slice(0, 18)}...
                     </td>
                   </tr>
@@ -169,7 +175,7 @@ export function AuditTrailPage({
         )}
       </Card>
 
-      {/* Immutable Audit Trail with Expandable JSON Details */}
+      {/* Immutable Audit Trail */}
       <Card>
         <CardHeader
           eyebrow="Chronological Ledger"
@@ -190,14 +196,14 @@ export function AuditTrailPage({
         />
 
         {filteredLogs.length === 0 ? (
-          <div className="mt-4 rounded-lg border border-slate-800 bg-[#090d16] p-4 text-xs text-slate-400">
+          <div className="ag-card-subtle mt-4 p-4 text-xs font-medium text-[var(--ag-ink-muted)]">
             No audit log entries match the selected actor filter.
           </div>
         ) : (
           <DataTableWrapper className="mt-4">
             <table className="w-full min-w-[820px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-[#0b101b] text-[11px] text-slate-400 uppercase">
+                <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                   <th className="px-3 py-2">Timestamp</th>
                   <th className="px-3 py-2">Actor</th>
                   <th className="px-3 py-2">Action</th>
@@ -205,23 +211,23 @@ export function AuditTrailPage({
                   <th className="px-3 py-2 text-right">Structured Payload</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[var(--ag-border-soft)]">
                 {filteredLogs.map((log) => {
                   const isExpanded = expandedLogId === log.log_id;
                   return (
                     <Fragment key={log.log_id}>
-                      <tr className="hover:bg-slate-800/25">
-                        <td className="px-3 py-2 font-mono text-[11px] text-slate-400">
+                      <tr className="hover:bg-[var(--ag-surface-muted)]/60">
+                        <td className="px-3 py-2 font-mono text-[11px] text-[var(--ag-ink-muted)]">
                           {new Date(log.created_at).toLocaleString()}
                         </td>
                         <td className="px-3 py-2">
-                          <div className="font-medium text-white">{log.actor}</div>
-                          <div className="font-mono text-[10px] text-slate-500">
+                          <div className="font-bold text-[var(--ag-ink)]">{log.actor}</div>
+                          <div className="font-mono text-[10px] text-[var(--ag-ink-subtle)]">
                             {log.actor_type}
                             {log.workflow_id ? ` • ${log.workflow_id}` : ""}
                           </div>
                         </td>
-                        <td className="px-3 py-2 font-mono text-[11px] text-amber-300">
+                        <td className="px-3 py-2 font-mono text-[11px] font-bold text-[#2563A6]">
                           {log.action}
                         </td>
                         <td className="px-3 py-2">
@@ -250,9 +256,9 @@ export function AuditTrailPage({
                         </td>
                       </tr>
                       {isExpanded && (
-                        <tr className="bg-[#090d16]">
+                        <tr className="bg-[var(--ag-surface-muted)]">
                           <td colSpan={5} className="px-4 py-3">
-                            <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-[#0b101b] p-3 font-mono text-[11px] text-slate-300">
+                            <pre className="overflow-x-auto rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] p-3 font-mono text-[11px] text-[var(--ag-ink)]">
                               {JSON.stringify(log.details, null, 2)}
                             </pre>
                           </td>

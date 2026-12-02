@@ -8,7 +8,7 @@ function BaseIcon({ children, className = "h-4 w-4", ...rest }: IconProps) {
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -23,25 +23,43 @@ function BaseIcon({ children, className = "h-4 w-4", ...rest }: IconProps) {
 export function BrandShieldIcon(props: IconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       aria-hidden="true"
-      className={props.className || "h-5 w-5"}
+      className={props.className || "h-7 w-7"}
     >
       <path
-        d="M12 2.5L4 5.8v5.4c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.8L12 2.5z"
-        className="fill-amber-500/15 stroke-amber-400"
-        strokeWidth="1.7"
+        d="M14 2.5L4.5 6.4v6.3c0 5.9 4 11.3 9.5 12.8 5.5-1.5 9.5-6.9 9.5-12.8V6.4L14 2.5z"
+        fill="#FFCC00"
+        stroke="#202020"
+        strokeWidth="2.3"
         strokeLinejoin="round"
       />
       <path
-        d="M9 12.2l2.1 2.1 4.2-4.4"
-        className="stroke-amber-300"
-        strokeWidth="1.8"
+        d="M9.8 14l2.7 2.8 5.7-5.9"
+        stroke="#202020"
+        strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+export function SunIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="10" cy="10" r="3.4" />
+      <path d="M10 2.5v1.6M10 15.9v1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M2.5 10h1.6M15.9 10h1.6M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1" />
+    </BaseIcon>
+  );
+}
+
+export function MoonIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M15.8 11.9A6.2 6.2 0 0 1 8.1 4.2a6.2 6.2 0 1 0 7.7 7.7Z" />
+    </BaseIcon>
   );
 }
 

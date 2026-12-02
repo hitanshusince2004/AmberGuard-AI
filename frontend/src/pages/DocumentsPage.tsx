@@ -149,8 +149,8 @@ export function DocumentsPage({
 
   return (
     <div className="space-y-5">
-      {/* Quick Dataset Bar + Drag & Drop Upload */}
       <div className="grid gap-5 lg:grid-cols-12">
+        {/* Upload Card */}
         <Card className="lg:col-span-5">
           <CardHeader
             eyebrow="Ingestion Pipeline"
@@ -187,22 +187,24 @@ export function DocumentsPage({
               }}
               onDragLeave={() => setDragActive(false)}
               onDrop={handleDrop}
-              className={`rounded-xl border border-dashed p-5 text-center transition-colors ${
+              className={`rounded-2xl border-2 border-dashed p-5 text-center transition-colors ${
                 dragActive
-                  ? "border-amber-400 bg-amber-500/10"
-                  : "border-slate-700/80 bg-[#090d16] hover:border-slate-600"
+                  ? "border-[#2563A6] bg-[#FFCC00]/25"
+                  : "border-[var(--ag-border)] bg-[var(--ag-surface-muted)]"
               }`}
             >
-              <UploadIcon className="mx-auto h-6 w-6 text-amber-400" />
-              <p className="mt-2 text-xs font-medium text-slate-200">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--ag-border)] bg-[#FFCC00] text-[#202020]">
+                <UploadIcon className="h-5 w-5" />
+              </div>
+              <p className="mt-2.5 text-xs font-bold text-[var(--ag-ink)]">
                 {selectedFile
                   ? `${selectedFile.name} (${Math.max(1, Math.round(selectedFile.size / 1024))} KB)`
                   : "Drag and drop a file here, or browse below"}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-500">
+              <p className="mt-0.5 text-[11px] font-medium text-[var(--ag-ink-muted)]">
                 PDF, XLSX, CSV, or JSON • Untrusted input sanitized before parsing
               </p>
-              <label className="mt-3 inline-flex cursor-pointer items-center rounded-lg border border-slate-700 bg-[#151e30] px-3 py-1.5 text-xs font-medium text-amber-300 hover:bg-[#1b263d]">
+              <label className="ag-btn mt-3 inline-flex cursor-pointer items-center rounded-xl bg-[var(--ag-surface)] px-3.5 py-1.5 text-xs font-bold text-[var(--ag-ink)]">
                 Choose File
                 <input
                   type="file"
@@ -214,10 +216,10 @@ export function DocumentsPage({
             </div>
 
             {uploading && (
-              <div className="space-y-1 text-[11px] text-amber-300">
+              <div className="space-y-1 text-[11px] font-bold text-[var(--ag-ink)]">
                 <div>Uploading, hashing SHA-256, and extracting structure...</div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-                  <div className="h-full w-2/3 animate-pulse rounded-full bg-amber-400" />
+                <div className="h-2.5 w-full overflow-hidden rounded-full border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)]">
+                  <div className="h-full w-2/3 animate-pulse bg-[#FFCC00]" />
                 </div>
               </div>
             )}
@@ -243,13 +245,13 @@ export function DocumentsPage({
           )}
 
           {uploadMessage && (
-            <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-950/25 px-3 py-2 text-xs text-emerald-200">
+            <div className="mt-3 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-emerald-bg)] px-3 py-2 text-xs font-semibold text-[var(--ag-emerald-text)]">
               {uploadMessage}
             </div>
           )}
 
-          <div className="mt-4 border-t border-slate-800/80 pt-3">
-            <div className="mb-2 text-[11px] font-medium text-slate-400">
+          <div className="mt-4 border-t-2 border-[var(--ag-border)] pt-3">
+            <div className="mb-2 text-[11px] font-bold uppercase text-[var(--ag-ink-muted)]">
               Built-in Synthetic Switchgear Dataset
             </div>
             <div className="flex flex-wrap gap-2">
@@ -273,7 +275,7 @@ export function DocumentsPage({
           </div>
         </Card>
 
-        {/* Search, Filtering & Inventory Table */}
+        {/* Artifact Inventory Table */}
         <Card className="lg:col-span-7">
           <CardHeader
             eyebrow="Versioned Artifact Store"
@@ -297,13 +299,13 @@ export function DocumentsPage({
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <div className="relative min-w-[200px] flex-1">
-              <SearchIcon className="pointer-events-none absolute top-2 left-2.5 h-3.5 w-3.5 text-slate-500" />
+              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-[var(--ag-ink-subtle)]" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search filename, vendor name, vendor ID..."
-                className="h-8 w-full rounded-lg border border-slate-700/80 bg-[#090d16] pr-3 pl-8 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                className="ag-input h-9 w-full pr-3 pl-8 text-xs font-medium"
               />
             </div>
 
@@ -311,7 +313,7 @@ export function DocumentsPage({
               aria-label="Filter by document role"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="h-8 rounded-lg border border-slate-700/80 bg-[#090d16] px-2.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+              className="ag-input h-9 px-3 text-xs font-bold"
             >
               <option value="ALL">All Document Roles</option>
               {DOC_ROLES.map((r) => (
@@ -338,7 +340,7 @@ export function DocumentsPage({
             <DataTableWrapper className="mt-4">
               <table className="w-full min-w-[660px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-[#0b101b] text-[11px] text-slate-400 uppercase">
+                  <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                     <th className="px-3 py-2.5">Document &amp; Version</th>
                     <th className="px-3 py-2.5">Role</th>
                     <th className="px-3 py-2.5">Vendor Link</th>
@@ -346,30 +348,30 @@ export function DocumentsPage({
                     <th className="px-3 py-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-[var(--ag-border-soft)]">
                   {filteredDocs.map((doc) => {
                     const expanded = expandedMetaId === doc.document_id;
                     const isActive = doc.is_active_version !== false;
                     return (
                       <Fragment key={doc.document_id}>
                         <tr
-                          className={`hover:bg-slate-800/30 ${
-                            isActive ? "" : "opacity-60"
+                          className={`hover:bg-[var(--ag-surface-muted)]/60 ${
+                            isActive ? "" : "opacity-65"
                           }`}
                         >
                           <td className="px-3 py-2.5 align-top">
-                            <div className="font-medium text-white">
+                            <div className="font-bold text-[var(--ag-ink)]">
                               {doc.sanitized_filename}
                             </div>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px]">
-                              <span className="font-mono text-slate-400">
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
+                              <span className="font-mono font-bold text-[var(--ag-ink-muted)]">
                                 v{doc.document_version ?? 1}
                               </span>
                               <StatusBadge
                                 tone={isActive ? "emerald" : "slate"}
                                 label={isActive ? "Active" : "Superseded"}
                               />
-                              <span className="text-slate-500">
+                              <span className="font-mono text-[var(--ag-ink-subtle)]">
                                 {doc.page_count ?? 0} pg/sheet
                               </span>
                             </div>
@@ -383,23 +385,25 @@ export function DocumentsPage({
                             {doc.vendor_id || doc.vendor_name ? (
                               <div>
                                 {doc.vendor_name && (
-                                  <div className="font-medium text-slate-200">
+                                  <div className="font-bold text-[var(--ag-ink)]">
                                     {doc.vendor_name}
                                   </div>
                                 )}
                                 {doc.vendor_id && (
-                                  <div className="font-mono text-[11px] text-amber-300">
+                                  <div className="font-mono text-[11px] font-bold text-[#2563A6]">
                                     {doc.vendor_id}
                                   </div>
                                 )}
                               </div>
                             ) : doc.document_type === "RFQ" ||
                               doc.document_type === "PROJECT_SCHEDULE" ? (
-                              <span className="text-[11px] text-slate-500">
+                              <span className="text-[11px] font-semibold text-[var(--ag-ink-subtle)]">
                                 Project Baseline
                               </span>
                             ) : (
-                              <span className="text-[11px] text-rose-300">Unlinked</span>
+                              <span className="text-[11px] font-bold text-[var(--ag-rose-text)]">
+                                Unlinked
+                              </span>
                             )}
                           </td>
 
@@ -412,7 +416,7 @@ export function DocumentsPage({
                               label={doc.extraction_status}
                             />
                             {doc.security_warnings.length > 0 && (
-                              <div className="mt-1">
+                              <div className="mt-1.5">
                                 <StatusBadge
                                   tone="amber"
                                   label={`${doc.security_warnings.length} Security Notice`}
@@ -445,43 +449,37 @@ export function DocumentsPage({
                         </tr>
 
                         {expanded && (
-                          <tr key={`${doc.document_id}-meta`} className="bg-[#090d16]">
-                            <td colSpan={5} className="px-4 py-3 text-[11px] text-slate-400">
+                          <tr key={`${doc.document_id}-meta`} className="bg-[var(--ag-surface-muted)]">
+                            <td colSpan={5} className="px-4 py-3 text-[11px] text-[var(--ag-ink-muted)]">
                               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                                 <div>
-                                  <span className="text-slate-500">Document ID: </span>
-                                  <span className="font-mono text-slate-200">
-                                    {doc.document_id}
-                                  </span>
+                                  <span className="font-bold text-[var(--ag-ink)]">Document ID: </span>
+                                  <span className="font-mono">{doc.document_id}</span>
                                 </div>
                                 <div>
-                                  <span className="text-slate-500">SHA-256: </span>
-                                  <span className="font-mono text-slate-200">
-                                    {doc.sha256}
-                                  </span>
+                                  <span className="font-bold text-[var(--ag-ink)]">SHA-256: </span>
+                                  <span className="font-mono">{doc.sha256}</span>
                                 </div>
                                 <div>
-                                  <span className="text-slate-500">Size / MIME: </span>
-                                  <span className="font-mono text-slate-200">
+                                  <span className="font-bold text-[var(--ag-ink)]">Size / MIME: </span>
+                                  <span className="font-mono">
                                     {doc.file_size_bytes.toLocaleString()} B ({doc.extension})
                                   </span>
                                 </div>
                                 <div>
-                                  <span className="text-slate-500">Uploaded: </span>
-                                  <span className="text-slate-200">
-                                    {new Date(doc.uploaded_at).toLocaleString()}
-                                  </span>
+                                  <span className="font-bold text-[var(--ag-ink)]">Uploaded: </span>
+                                  <span>{new Date(doc.uploaded_at).toLocaleString()}</span>
                                 </div>
                                 {doc.supersedes_document_id && (
                                   <div>
-                                    <span className="text-slate-500">Supersedes: </span>
-                                    <span className="font-mono text-amber-300">
+                                    <span className="font-bold text-[var(--ag-ink)]">Supersedes: </span>
+                                    <span className="font-mono text-[var(--ag-amber-text)]">
                                       {doc.supersedes_document_id}
                                     </span>
                                   </div>
                                 )}
                                 {doc.security_warnings.length > 0 && (
-                                  <div className="sm:col-span-3 text-amber-300">
+                                  <div className="sm:col-span-3 font-bold text-[var(--ag-amber-text)]">
                                     Security Notices: {doc.security_warnings.join(" | ")}
                                   </div>
                                 )}
@@ -499,7 +497,7 @@ export function DocumentsPage({
         </Card>
       </div>
 
-      {/* Extracted Document Preview Panel */}
+      {/* Extracted Preview Panel */}
       {previewDoc && (
         <Card>
           <CardHeader
@@ -514,7 +512,7 @@ export function DocumentsPage({
           />
 
           {previewLoading ? (
-            <div className="mt-4 py-6 text-center text-xs text-slate-400">
+            <div className="mt-4 py-6 text-center text-xs font-semibold text-[var(--ag-ink-muted)]">
               Loading extracted structure...
             </div>
           ) : previewError ? (
@@ -531,10 +529,10 @@ export function DocumentsPage({
                         key={p.page_number}
                         type="button"
                         onClick={() => setPreviewPageIdx(idx)}
-                        className={`rounded-md px-2.5 py-1 font-mono text-xs ${
+                        className={`cursor-pointer rounded-lg border-2 border-[var(--ag-border)] px-2.5 py-1 font-mono text-xs font-bold ${
                           previewPageIdx === idx
-                            ? "bg-amber-500 font-semibold text-slate-950"
-                            : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                            ? "bg-[#FFCC00] text-[#202020] shadow-[var(--ag-shadow-sm)]"
+                            : "bg-[var(--ag-surface)] text-[var(--ag-ink)]"
                         }`}
                       >
                         Page {p.page_number}
@@ -546,7 +544,7 @@ export function DocumentsPage({
                       previewExtracted.pages[previewPageIdx] ?? previewExtracted.pages[0];
                     if (!pg) return null;
                     return (
-                      <pre className="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-800 bg-[#090d16] p-4 font-mono text-[11px] leading-relaxed text-slate-300">
+                      <pre className="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-4 font-mono text-[11px] leading-relaxed text-[var(--ag-ink)]">
                         {pg.full_text}
                       </pre>
                     );
@@ -561,10 +559,10 @@ export function DocumentsPage({
                           key={sh.sheet_name}
                           type="button"
                           onClick={() => setPreviewPageIdx(idx)}
-                          className={`rounded-md px-2.5 py-1 text-xs ${
+                          className={`cursor-pointer rounded-lg border-2 border-[var(--ag-border)] px-2.5 py-1 text-xs font-bold ${
                             previewPageIdx === idx
-                              ? "bg-amber-500 font-semibold text-slate-950"
-                              : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                              ? "bg-[#FFCC00] text-[#202020] shadow-[var(--ag-shadow-sm)]"
+                              : "bg-[var(--ag-surface)] text-[var(--ag-ink)]"
                           }`}
                         >
                           {sh.sheet_name}
@@ -580,7 +578,7 @@ export function DocumentsPage({
                         <DataTableWrapper>
                           <table className="w-full border-collapse text-left font-mono text-[11px]">
                             <thead>
-                              <tr className="border-b border-slate-800 bg-[#0b101b] text-slate-400">
+                              <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] font-bold text-[var(--ag-ink)]">
                                 {sh.headers.map((h, i) => (
                                   <th key={i} className="px-2.5 py-1.5">
                                     {h}
@@ -588,11 +586,11 @@ export function DocumentsPage({
                                 ))}
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800/60">
+                            <tbody className="divide-y divide-[var(--ag-border-soft)]">
                               {sh.rows.slice(0, 35).map((r, ri) => (
                                 <tr key={ri}>
                                   {r.map((cell, ci) => (
-                                    <td key={ci} className="px-2.5 py-1.5 text-slate-300">
+                                    <td key={ci} className="px-2.5 py-1.5 text-[var(--ag-ink)]">
                                       {cell === null || cell === undefined ? "" : String(cell)}
                                     </td>
                                   ))}

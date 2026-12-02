@@ -1,6 +1,8 @@
 import { type FormEvent, useState } from "react";
+import { resolveChronoState } from "../lib/agents";
 import type { DocumentRecord, ScheduleRiskReport } from "../types/procurement";
 import type { EvidenceInspectionTarget } from "../components/EvidenceDrawer";
+import { AgentHeaderStrip } from "../components/mascots/AgentMascots";
 import { ScheduleDependencyGraph } from "../components/ScheduleDependencyGraph";
 import { Button } from "../components/ui/Button";
 import { Card, CardHeader, StatTile } from "../components/ui/Card";
@@ -104,8 +106,39 @@ export function ScheduleRiskPage({
     setLocalFile(null);
   }
 
+  const chronoState = resolveChronoState(report, analyzing);
+
   return (
     <div className="space-y-5">
+      <AgentHeaderStrip
+        agent="chrono"
+        state={chronoState}
+        runId={report?.run_id}
+        detail={
+          report
+            ? `${report.schedule_filename} • ${report.baseline_tasks.length} tasks analyzed via NetworkX CPM`
+            : `${scheduleDocs.length} schedule(s) ready • NetworkX critical-path & delivery simulation engine`
+        }
+        actions={
+          <Button
+            variant="primary"
+            size="sm"
+            loading={analyzing}
+            disabled={scheduleDocs.length === 0}
+            icon={<PlayIcon className="h-3.5 w-3.5" />}
+            onClick={() =>
+              onRunAnalysis({
+                scheduleDocumentId: selectedDocId || undefined,
+                dailyDelayCostUsd: parsedDailyCost,
+                whatIfDelayDays: 0,
+              })
+            }
+          >
+            Run Schedule Risk Analysis
+          </Button>
+        }
+      />
+
       {/* Schedule Ingestion + What-If Simulator */}
       <div className="grid gap-5 lg:grid-cols-12">
         <Card className="lg:col-span-5">
@@ -118,13 +151,13 @@ export function ScheduleRiskPage({
           <form onSubmit={handleUpload} className="mt-4 space-y-3 text-xs">
             {scheduleDocs.length > 0 && (
               <div>
-                <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                <label className="mb-1 block text-[11px] font-bold text-[var(--ag-ink-muted)]">
                   Target Schedule File
                 </label>
                 <select
                   value={selectedDocId || scheduleDocs[0]?.document_id || ""}
                   onChange={(e) => setSelectedDocId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700/80 bg-[#090d16] px-3 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none"
+                  className="ag-input w-full px-3 py-1.5 text-xs font-semibold"
                 >
                   {scheduleDocs.map((d) => (
                     <option key={d.document_id} value={d.document_id}>
@@ -140,7 +173,7 @@ export function ScheduleRiskPage({
                 type="file"
                 accept=".xlsx,.csv,.json"
                 onChange={(e) => setLocalFile(e.target.files?.[0] ?? null)}
-                className="block flex-1 text-xs text-slate-300 file:mr-2.5 file:rounded-md file:border-0 file:bg-amber-500/15 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-amber-300 hover:file:bg-amber-500/25"
+                className="block flex-1 text-xs font-medium text-[var(--ag-ink-muted)] file:mr-2.5 file:cursor-pointer file:rounded-lg file:border-2 file:border-[var(--ag-border)] file:bg-[#FFCC00] file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-[#202020]"
               />
               <Button
                 type="submit"
@@ -154,7 +187,7 @@ export function ScheduleRiskPage({
             </div>
           </form>
 
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-800/80 pt-3">
+          <div className="mt-4 flex flex-wrap gap-2 border-t-2 border-[var(--ag-border)] pt-3">
             <Button
               variant="secondary"
               size="xs"
@@ -185,13 +218,13 @@ export function ScheduleRiskPage({
         <Card className="lg:col-span-7">
           <CardHeader
             eyebrow="Interactive Scenario Modeling"
-            title="What-If Delivery Delta &amp; Financial Exposure Simulator"
+            title="What-If Delivery Delta & Financial Exposure Simulator"
             subtitle="Separates equipment arrival delta, float absorption, baseline project slip, and contractual target overrun."
           />
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-400">
+              <label className="mb-1 block text-[11px] font-bold text-[var(--ag-ink-muted)]">
                 Daily Delay Cost (USD/d, Opt.)
               </label>
               <input
@@ -201,12 +234,12 @@ export function ScheduleRiskPage({
                 value={dailyDelayCostInput}
                 onChange={(e) => onDailyDelayCostChange(e.target.value)}
                 placeholder="Blank = UNKNOWN"
-                className="w-full rounded-lg border border-slate-700/80 bg-[#090d16] px-2.5 py-1.5 font-mono text-white focus:border-amber-400 focus:outline-none"
+                className="ag-input w-full px-2.5 py-1.5 font-mono font-bold"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-400">
+              <label className="mb-1 block text-[11px] font-bold text-[var(--ag-ink-muted)]">
                 What-If Delivery Shift (Days)
               </label>
               <div className="flex items-center gap-2">
@@ -216,7 +249,7 @@ export function ScheduleRiskPage({
                   max={365}
                   value={whatIfDelayDays}
                   onChange={(e) => setWhatIfDelayDays(Number(e.target.value) || 0)}
-                  className="w-20 rounded-lg border border-slate-700/80 bg-[#090d16] px-2 py-1.5 font-mono text-white focus:border-amber-400 focus:outline-none"
+                  className="ag-input w-20 px-2 py-1.5 font-mono font-bold"
                 />
                 <input
                   type="range"
@@ -224,19 +257,19 @@ export function ScheduleRiskPage({
                   max={90}
                   value={Math.max(-30, Math.min(90, whatIfDelayDays))}
                   onChange={(e) => setWhatIfDelayDays(Number(e.target.value))}
-                  className="flex-1 accent-amber-500"
+                  className="flex-1 accent-[#F97316]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-400">
+              <label className="mb-1 block text-[11px] font-bold text-[var(--ag-ink-muted)]">
                 Target Vendor
               </label>
               <select
                 value={whatIfVendorId}
                 onChange={(e) => setWhatIfVendorId(e.target.value)}
-                className="w-full rounded-lg border border-slate-700/80 bg-[#090d16] px-2.5 py-1.5 text-white focus:border-amber-400 focus:outline-none"
+                className="ag-input w-full px-2.5 py-1.5 font-semibold"
               >
                 <option value="">All Vendors</option>
                 {(report?.vendor_simulations ?? []).map((s) => (
@@ -248,13 +281,13 @@ export function ScheduleRiskPage({
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 text-xs">
-            <span className="text-[11px] text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[var(--ag-border)] pt-3 text-xs">
+            <span className="text-[11px] font-medium text-[var(--ag-ink-muted)]">
               Scenario estimates require user-provided daily delay rates and never invent $0
               exposure when costs are unknown.
             </span>
             <Button
-              variant="secondary"
+              variant="primary"
               size="xs"
               loading={analyzing}
               disabled={scheduleDocs.length === 0}
@@ -316,7 +349,7 @@ export function ScheduleRiskPage({
             <ul className="mt-1 list-disc space-y-1 pl-4">
               {report.validation_issues.map((iss) => (
                 <li key={iss.issue_id}>
-                  <span className="font-mono font-semibold">{iss.issue_type}:</span>{" "}
+                  <span className="font-mono font-bold">{iss.issue_type}:</span>{" "}
                   {iss.message}{" "}
                   {iss.affected_task_ids.length > 0 &&
                     `[${iss.affected_task_ids.join(", ")}]`}
@@ -377,14 +410,14 @@ export function ScheduleRiskPage({
           <Card>
             <CardHeader
               eyebrow="Float vs. Completion Impact"
-              title="Vendor Delivery Commitments &amp; Project Completion Forecast"
+              title="Vendor Delivery Commitments & Project Completion Forecast"
               subtitle="Clearly separates equipment arrival delta from baseline project slip and contractual target overrun."
             />
 
             <DataTableWrapper className="mt-4">
               <table className="w-full min-w-[980px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-[#0b101b] text-[11px] text-slate-400 uppercase">
+                  <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                     <th className="px-3 py-2.5">Vendor</th>
                     <th className="px-3 py-2.5">Quoted &amp; Arrival</th>
                     <th className="px-3 py-2.5">Branch Float / Absorbed</th>
@@ -395,20 +428,22 @@ export function ScheduleRiskPage({
                     <th className="px-3 py-2.5 text-right">DAG</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-[var(--ag-border-soft)]">
                   {report.vendor_simulations.map((sim) => {
                     const isOverlay =
                       graphScope === sim.vendor_id && activeSim?.vendor_id === sim.vendor_id;
                     return (
                       <tr
                         key={sim.vendor_id}
-                        className={`hover:bg-slate-800/30 ${
-                          isOverlay ? "bg-amber-500/5" : ""
+                        className={`transition-colors hover:bg-[var(--ag-surface-muted)]/60 ${
+                          isOverlay ? "bg-[var(--ag-yellow-tint)]" : ""
                         }`}
                       >
                         <td className="px-3 py-3 align-top">
-                          <div className="font-semibold text-white">{sim.vendor_name}</div>
-                          <div className="font-mono text-[11px] text-slate-400">
+                          <div className="font-display font-bold text-[var(--ag-ink)]">
+                            {sim.vendor_name}
+                          </div>
+                          <div className="font-mono text-[11px] text-[var(--ag-ink-subtle)]">
                             {sim.vendor_id}
                           </div>
                         </td>
@@ -418,10 +453,10 @@ export function ScheduleRiskPage({
                             <StatusBadge tone="rose" label="MISSING COMMITMENT" />
                           ) : (
                             <>
-                              <div className="text-white">
+                              <div className="font-bold text-[var(--ag-ink)]">
                                 Arrival Day {sim.commitment.predicted_site_arrival_days}
                               </div>
-                              <div className="text-[11px] text-slate-400">
+                              <div className="text-[11px] text-[var(--ag-ink-muted)]">
                                 Quoted: {sim.commitment.quoted_delivery_days}d (
                                 {sim.commitment.incoterms || "N/A"})
                               </div>
@@ -430,10 +465,10 @@ export function ScheduleRiskPage({
                         </td>
 
                         <td className="px-3 py-3 align-top font-mono">
-                          <div className="text-slate-200">
+                          <div className="font-semibold text-[var(--ag-ink)]">
                             Float: {sim.available_branch_float_days ?? "—"}d
                           </div>
-                          <div className="text-[11px] text-emerald-300">
+                          <div className="text-[11px] font-bold text-[var(--ag-emerald-text)]">
                             Absorbed: {sim.delay_absorbed_by_float_days ?? "—"}d
                           </div>
                         </td>
@@ -442,21 +477,23 @@ export function ScheduleRiskPage({
                           {sim.revised_project_duration_days !== null &&
                           sim.revised_project_duration_days !== undefined ? (
                             <>
-                              <div className="text-white">
+                              <div className="font-bold text-[var(--ag-ink)]">
                                 D{sim.baseline_project_duration_days} -&gt; D
                                 {sim.revised_project_duration_days}
                               </div>
-                              <div className="text-[11px] text-slate-400">
+                              <div className="text-[11px] text-[var(--ag-ink-muted)]">
                                 Baseline Slip: +{sim.project_delay_vs_baseline_days ?? 0}d
                               </div>
                               {sim.critical_path_shifted && (
-                                <span className="mt-1 inline-block text-[10px] font-semibold text-amber-300">
+                                <span className="mt-1 inline-block rounded border border-[var(--ag-border)] bg-[#FFCC00] px-1.5 py-0.2 text-[10px] font-bold text-[#202020]">
                                   CRITICAL PATH SHIFTED
                                 </span>
                               )}
                             </>
                           ) : (
-                            <span className="text-rose-300">UNSIMULATED</span>
+                            <span className="font-bold text-[var(--ag-rose-text)]">
+                              UNSIMULATED
+                            </span>
                           )}
                         </td>
 
@@ -464,13 +501,13 @@ export function ScheduleRiskPage({
                           <div
                             className={
                               (sim.project_delay_vs_target_days ?? 0) > 0
-                                ? "font-semibold text-rose-300"
-                                : "text-emerald-300"
+                                ? "font-bold text-[var(--ag-rose-text)]"
+                                : "font-bold text-[var(--ag-emerald-text)]"
                             }
                           >
                             Overrun: +{sim.project_delay_vs_target_days ?? "—"}d
                           </div>
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[var(--ag-ink-muted)]">
                             Margin:{" "}
                             {sim.revised_schedule_margin_days !== null &&
                             sim.revised_schedule_margin_days !== undefined
@@ -480,10 +517,10 @@ export function ScheduleRiskPage({
                         </td>
 
                         <td className="px-3 py-3 align-top">
-                          <div className="font-mono font-semibold text-amber-300">
+                          <div className="font-mono font-bold text-[var(--ag-amber-text)]">
                             {usdFmt(sim.estimated_financial_exposure_vs_target_usd)}
                           </div>
-                          <div className="mt-0.5 max-w-[180px] text-[10px] text-slate-400">
+                          <div className="mt-0.5 max-w-[180px] text-[10px] text-[var(--ag-ink-muted)]">
                             {sim.financial_exposure_note}
                           </div>
                         </td>
@@ -508,7 +545,7 @@ export function ScheduleRiskPage({
                                     requirementContext: `${sim.vendor_name} Delivery Commitment`,
                                   })
                                 }
-                                className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300 hover:bg-amber-500/20"
+                                className="ag-btn cursor-pointer rounded-md bg-[#FFCC00] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#202020]"
                               >
                                 p.{cit.page_number}
                               </button>
@@ -535,8 +572,8 @@ export function ScheduleRiskPage({
 
           {/* Scenario Overlay Switcher + Zoom/Pan DAG */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-[#0d1422] px-4 py-2.5 text-xs">
-              <span className="font-medium text-slate-300">Graph Scenario Overlay:</span>
+            <div className="ag-card flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+              <span className="font-bold text-[var(--ag-ink)]">Graph Scenario Overlay:</span>
               <div className="flex flex-wrap gap-1.5">
                 <Button
                   variant={graphScope === "BASELINE" ? "primary" : "secondary"}
@@ -593,7 +630,7 @@ export function ScheduleRiskPage({
                   subtitle="Subsequent activities whose earliest start or completion shifts."
                 />
                 {activeSim.affected_downstream_activities.length === 0 ? (
-                  <div className="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-200">
+                  <div className="mt-4 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-emerald-bg)] p-4 text-xs font-semibold text-[var(--ag-emerald-text)]">
                     No downstream activities delayed relative to baseline (absorbed within
                     available float or missing commitment).
                   </div>
@@ -601,34 +638,32 @@ export function ScheduleRiskPage({
                   <DataTableWrapper className="mt-4">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-slate-800 bg-[#0b101b] text-slate-400">
+                        <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] font-bold text-[var(--ag-ink)]">
                           <th className="px-3 py-2">Activity</th>
                           <th className="px-3 py-2">Baseline</th>
                           <th className="px-3 py-2">Revised</th>
                           <th className="px-3 py-2 text-right">Slip</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/60">
+                      <tbody className="divide-y divide-[var(--ag-border-soft)]">
                         {activeSim.affected_downstream_activities.map((a) => (
                           <tr key={a.task_id}>
                             <td className="px-3 py-2">
-                              <span className="font-mono font-semibold text-white">
+                              <span className="font-mono font-bold text-[var(--ag-ink)]">
                                 {a.task_id}
                               </span>{" "}
-                              <span className="text-slate-300">{a.name}</span>
+                              <span className="text-[var(--ag-ink-muted)]">{a.name}</span>
                             </td>
-                            <td className="px-3 py-2 font-mono text-slate-400">
+                            <td className="px-3 py-2 font-mono text-[var(--ag-ink-muted)]">
                               D{a.baseline_early_start_day}..D{a.baseline_early_finish_day}
                             </td>
-                            <td className="px-3 py-2 font-mono text-amber-300">
+                            <td className="px-3 py-2 font-mono font-bold text-[var(--ag-amber-text)]">
                               D{a.revised_early_start_day}..D{a.revised_early_finish_day}
                             </td>
-                            <td className="px-3 py-2 text-right font-mono font-semibold text-rose-300">
+                            <td className="px-3 py-2 text-right font-mono font-bold text-[var(--ag-rose-text)]">
                               +{a.finish_slip_days}d
                               {a.became_critical && (
-                                <div className="text-[10px] text-amber-400">
-                                  BECAME CRITICAL
-                                </div>
+                                <div className="text-[10px] text-[#F97316]">BECAME CRITICAL</div>
                               )}
                             </td>
                           </tr>
@@ -647,17 +682,17 @@ export function ScheduleRiskPage({
                 />
                 <div className="mt-4 space-y-2.5">
                   {activeSim.mitigation_options.length === 0 ? (
-                    <div className="rounded-lg border border-slate-800 bg-[#090d16] p-4 text-xs text-slate-400">
+                    <div className="ag-card-subtle p-4 text-xs font-medium text-[var(--ag-ink-muted)]">
                       No mitigation actions triggered for this vendor delivery scenario.
                     </div>
                   ) : (
                     activeSim.mitigation_options.map((m) => (
                       <div
                         key={m.mitigation_id}
-                        className="rounded-lg border border-amber-500/25 bg-[#090d16] p-3 text-xs"
+                        className="rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-3 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-white">{m.title}</span>
+                          <span className="font-bold text-[var(--ag-ink)]">{m.title}</span>
                           {m.potential_days_recoverable !== null &&
                             m.potential_days_recoverable !== undefined && (
                               <StatusBadge
@@ -666,8 +701,8 @@ export function ScheduleRiskPage({
                               />
                             )}
                         </div>
-                        <p className="mt-1 text-slate-300">{m.description}</p>
-                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                        <p className="mt-1 text-[var(--ag-ink-muted)]">{m.description}</p>
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ag-ink-subtle)]">
                           <span>Basis: {m.evidence_basis}</span>
                           <div className="flex flex-wrap gap-1">
                             {m.citations.map((cit) => (
@@ -680,7 +715,7 @@ export function ScheduleRiskPage({
                                     requirementContext: m.title,
                                   })
                                 }
-                                className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300 hover:bg-amber-500/20"
+                                className="ag-btn cursor-pointer rounded-md bg-[#FFCC00] px-2 py-0.5 font-mono text-[10px] font-bold text-[#202020]"
                               >
                                 {cit.document_name} p.{cit.page_number}
                               </button>

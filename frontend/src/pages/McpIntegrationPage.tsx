@@ -131,11 +131,11 @@ export function McpIntegrationPage({
                 return (
                   <div
                     key={tool.name}
-                    className="rounded-xl border border-slate-800/80 bg-[#090d16] p-3.5 text-xs"
+                    className="ag-card-subtle p-3.5 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono font-semibold text-amber-300">
+                        <span className="font-mono font-bold text-[#2563A6]">
                           {tool.name}
                         </span>
                         {tool.canonical_phase5 ? (
@@ -145,26 +145,26 @@ export function McpIntegrationPage({
                         )}
                       </div>
                       <Button
-                        variant="ghost"
+                        variant={isOpen ? "primary" : "secondary"}
                         size="xs"
                         onClick={() => setExpandedTool(isOpen ? null : tool.name)}
                       >
                         {isOpen ? "Hide Schema" : "Inspect Schema"}
                       </Button>
                     </div>
-                    <p className="mt-1.5 text-slate-300">{tool.description}</p>
+                    <p className="mt-1.5 font-medium text-[var(--ag-ink)]">{tool.description}</p>
                     {OUTPUT_SUMMARIES[tool.name] && (
-                      <p className="mt-1 text-[11px] text-slate-500">
+                      <p className="mt-1 text-[11px] text-[var(--ag-ink-muted)]">
                         Output: {OUTPUT_SUMMARIES[tool.name]}
                       </p>
                     )}
 
                     {isOpen && (
-                      <div className="mt-3 border-t border-slate-800 pt-2.5">
-                        <div className="mb-1 text-[10px] font-semibold text-slate-400 uppercase">
+                      <div className="mt-3 border-t-2 border-[var(--ag-border)] pt-2.5">
+                        <div className="mb-1 text-[10px] font-bold uppercase text-[var(--ag-ink-muted)]">
                           JSON Input Parameters Schema
                         </div>
-                        <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-[#0b101b] p-3 font-mono text-[11px] text-slate-300">
+                        <pre className="overflow-x-auto rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] p-3 font-mono text-[11px] text-[var(--ag-ink)]">
                           {JSON.stringify(tool.parameters, null, 2)}
                         </pre>
                       </div>
@@ -184,15 +184,17 @@ export function McpIntegrationPage({
           />
 
           <div className="mt-4 space-y-4 text-xs">
-            <div className="rounded-xl border border-slate-800 bg-[#090d16] p-3.5">
+            <div className="ag-card-subtle p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-white">Standalone Stdio Command</span>
+                <span className="font-display font-bold text-[var(--ag-ink)]">
+                  Standalone Stdio Command
+                </span>
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="xs"
                   icon={
                     copiedKey === "cmd" ? (
-                      <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                      <CheckIcon className="h-3.5 w-3.5 text-[var(--ag-emerald-text)]" />
                     ) : (
                       <CopyIcon className="h-3.5 w-3.5" />
                     )
@@ -202,21 +204,23 @@ export function McpIntegrationPage({
                   {copiedKey === "cmd" ? "Copied" : "Copy"}
                 </Button>
               </div>
-              <pre className="mt-2 overflow-x-auto rounded-lg border border-slate-800 bg-[#0b101b] p-2.5 font-mono text-[11px] text-amber-300">
+              <pre className="mt-2 overflow-x-auto rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] p-2.5 font-mono text-[11px] font-bold text-[var(--ag-ink)]">
                 {stdioCommand}
               </pre>
             </div>
 
             {clientConfigJson && (
-              <div className="rounded-xl border border-slate-800 bg-[#090d16] p-3.5">
+              <div className="ag-card-subtle p-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-white">Client JSON Config</span>
+                  <span className="font-display font-bold text-[var(--ag-ink)]">
+                    Client JSON Config
+                  </span>
                   <Button
-                    variant="ghost"
+                    variant="secondary"
                     size="xs"
                     icon={
                       copiedKey === "json" ? (
-                        <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                        <CheckIcon className="h-3.5 w-3.5 text-[var(--ag-emerald-text)]" />
                       ) : (
                         <CopyIcon className="h-3.5 w-3.5" />
                       )
@@ -226,7 +230,7 @@ export function McpIntegrationPage({
                     {copiedKey === "json" ? "Copied" : "Copy"}
                   </Button>
                 </div>
-                <pre className="mt-2 overflow-x-auto rounded-lg border border-slate-800 bg-[#0b101b] p-2.5 font-mono text-[11px] text-slate-200">
+                <pre className="mt-2 overflow-x-auto rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] p-2.5 font-mono text-[11px] text-[var(--ag-ink)]">
                   {clientConfigJson}
                 </pre>
               </div>
@@ -244,7 +248,7 @@ export function McpIntegrationPage({
         />
 
         {mcpExecutions.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-slate-800 bg-[#090d16] p-5 text-xs text-slate-400">
+          <div className="ag-card-subtle mt-4 border-dashed p-5 text-xs font-medium text-[var(--ag-ink-muted)]">
             No MCP client tool calls have been recorded for this project yet. Connect an MCP
             client using the configuration above and invoke any tool to verify live
             execution telemetry here.
@@ -253,7 +257,7 @@ export function McpIntegrationPage({
           <DataTableWrapper className="mt-4">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-[#0b101b] text-[11px] text-slate-400 uppercase">
+                <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                   <th className="px-3 py-2">Timestamp</th>
                   <th className="px-3 py-2">MCP Tool Actor</th>
                   <th className="px-3 py-2">Action</th>
@@ -261,18 +265,22 @@ export function McpIntegrationPage({
                   <th className="px-3 py-2">Result Metadata</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[var(--ag-border-soft)]">
                 {mcpExecutions.map((log) => (
                   <tr key={log.log_id}>
-                    <td className="px-3 py-2 font-mono text-[11px] text-slate-400">
+                    <td className="px-3 py-2 font-mono text-[11px] text-[var(--ag-ink-muted)]">
                       {new Date(log.created_at).toLocaleString()}
                     </td>
-                    <td className="px-3 py-2 font-mono text-amber-300">{log.actor}</td>
-                    <td className="px-3 py-2 font-mono text-slate-200">{log.action}</td>
+                    <td className="px-3 py-2 font-mono font-bold text-[#2563A6]">
+                      {log.actor}
+                    </td>
+                    <td className="px-3 py-2 font-mono font-semibold text-[var(--ag-ink)]">
+                      {log.action}
+                    </td>
                     <td className="px-3 py-2">
                       <StatusBadge tone="emerald" label={log.status} />
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-slate-400">
+                    <td className="px-3 py-2 font-mono text-[11px] text-[var(--ag-ink-muted)]">
                       {JSON.stringify(log.details)}
                     </td>
                   </tr>

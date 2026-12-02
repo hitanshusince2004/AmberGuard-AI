@@ -54,6 +54,15 @@ export function App() {
   const [activeRoute, setActiveRoute] = useState<AppRouteKey>(() =>
     resolveRouteFromLocation()
   );
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    try {
+      const saved = window.localStorage?.getItem("amberguard-theme");
+      return saved === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  });
   const [projectId, setProjectId] = useState<string>("dc-ph2-swg-2026");
   const [knownProjects, setKnownProjects] = useState<string[]>(["dc-ph2-swg-2026"]);
   const [dailyDelayCostInput, setDailyDelayCostInput] = useState<string>("");
@@ -160,6 +169,19 @@ export function App() {
       });
     loadMcpCatalog();
   }, [loadMcpCatalog]);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage?.setItem("amberguard-theme", theme);
+      } catch {
+        // Ignore storage write restriction
+      }
+    }
+  }, [theme]);
 
   useEffect(() => {
     refreshProjectState(projectId);
@@ -489,6 +511,9 @@ export function App() {
             loading={workspaceLoading}
             runningWorkflow={runningWorkflow}
             loadingSample={loadingSample}
+            analyzingBid={analyzingBid}
+            analyzingTech={analyzingTech}
+            analyzingSchedule={analyzingSchedule}
             documents={documents}
             bidReport={bidReport}
             techReport={techReport}
@@ -498,6 +523,14 @@ export function App() {
             onNavigate={navigate}
             onLoadSamplePackage={handleLoadSamplePackage}
             onRunCompleteAnalysis={handleRunCompleteAnalysis}
+            onRunBidAnalysis={handleRunBidAnalysis}
+            onRunTechnicalAnalysis={handleRunTechnicalAnalysis}
+            onRunScheduleAnalysis={() =>
+              handleRunScheduleAnalysis({
+                dailyDelayCostUsd: parsedDailyCost,
+                whatIfDelayDays: 0,
+              })
+            }
             onInspectEvidence={setEvidenceTarget}
           />
         );
@@ -625,6 +658,8 @@ export function App() {
         workflowStatusBadge={workflowReport?.status ?? null}
         onRunCompleteAnalysis={handleRunCompleteAnalysis}
         onDismissError={() => setGlobalError(null)}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
       >
         {renderActivePage()}
       </AppShell>

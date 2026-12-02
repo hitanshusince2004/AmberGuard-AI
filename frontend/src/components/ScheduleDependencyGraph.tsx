@@ -25,8 +25,8 @@ interface PositionedNode {
   y: number;
 }
 
-const NODE_W = 194;
-const NODE_H = 68;
+const NODE_W = 198;
+const NODE_H = 70;
 const COL_GAP = 64;
 const ROW_GAP = 18;
 const PAD = 24;
@@ -47,7 +47,12 @@ export function ScheduleDependencyGraph({
   );
   const [zoom, setZoom] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const draggingRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
+  const draggingRef = useRef<{
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
   const movedRef = useRef(false);
 
   const affectedSet = useMemo(() => new Set(affectedTaskIds), [affectedTaskIds]);
@@ -221,7 +226,7 @@ export function ScheduleDependencyGraph({
   return (
     <Card>
       <CardHeader
-        eyebrow="NetworkX Dependency Graph &amp; CPM"
+        eyebrow="NetworkX Dependency Graph & CPM"
         title={title}
         subtitle="Drag canvas to pan, adjust zoom level, or click any node to inspect ES/EF/LS/LF, float, and dependency edges."
         actions={
@@ -237,26 +242,26 @@ export function ScheduleDependencyGraph({
       />
 
       {/* Critical Path Strip */}
-      <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090d16] px-3 py-2 text-xs">
-        <span className="mr-1 font-semibold text-amber-400">Critical Path:</span>
+      <div className="ag-card-subtle mt-4 flex flex-wrap items-center gap-1.5 px-3 py-2 text-xs">
+        <span className="mr-1 font-bold text-[var(--ag-ink)]">Critical Path:</span>
         {criticalPathIds.length === 0 ? (
-          <span className="text-slate-400">Unavailable</span>
+          <span className="text-[var(--ag-ink-muted)]">Unavailable</span>
         ) : (
           criticalPathIds.map((cid, idx) => (
             <span key={cid} className="inline-flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSelectedTaskId(cid)}
-                className={`rounded px-2 py-0.5 font-mono text-[11px] font-semibold transition-colors ${
+                className={`cursor-pointer rounded-md border-2 border-[var(--ag-border)] px-2 py-0.5 font-mono text-[11px] font-bold transition-colors ${
                   effectiveSelectedId === cid
-                    ? "bg-amber-400 text-slate-950"
-                    : "bg-amber-500/15 text-amber-300 hover:bg-amber-500/25"
+                    ? "bg-[#FFCC00] text-[#202020] shadow-[var(--ag-shadow-sm)]"
+                    : "bg-[var(--ag-surface)] text-[var(--ag-ink)] hover:bg-[var(--ag-yellow-tint)]"
                 }`}
               >
                 {cid}
               </button>
               {idx < criticalPathIds.length - 1 && (
-                <span className="text-slate-600">-&gt;</span>
+                <span className="font-mono font-bold text-[var(--ag-ink-subtle)]">-&gt;</span>
               )}
             </span>
           ))
@@ -266,39 +271,39 @@ export function ScheduleDependencyGraph({
       {viewMode === "dag" ? (
         <div className="mt-3 space-y-2">
           {/* Zoom & Pan Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[var(--ag-ink-muted)]">
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs border border-amber-400 bg-amber-500/30" />
+                <span className="h-3 w-3 rounded border-2 border-[var(--ag-border)] bg-[#FFCC00]" />
                 Critical
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs border border-rose-400 bg-rose-500/30" />
+                <span className="h-3 w-3 rounded border-2 border-[var(--ag-border)] bg-[#FEE2E2]" />
                 Slipped / Affected
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs border border-sky-400 bg-sky-500/30" />
+                <span className="h-3 w-3 rounded border-2 border-[#2563A6] bg-[#DBEAFE]" />
                 Delivery Milestone
               </span>
             </div>
 
-            <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-[#090d16] p-1">
+            <div className="flex items-center gap-1 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-1">
               <button
                 type="button"
                 aria-label="Zoom out graph"
                 onClick={() => setZoom((z) => Math.max(0.55, +(z - 0.15).toFixed(2)))}
-                className="rounded px-2 py-0.5 font-mono text-slate-300 hover:bg-slate-800"
+                className="cursor-pointer rounded-md px-2 py-0.5 font-mono text-[var(--ag-ink)] hover:bg-[var(--ag-surface)]"
               >
                 -
               </button>
-              <span className="px-1.5 font-mono text-slate-200 tabular-nums">
+              <span className="px-1.5 font-mono text-[var(--ag-ink)] tabular-nums">
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 type="button"
                 aria-label="Zoom in graph"
                 onClick={() => setZoom((z) => Math.min(1.8, +(z + 0.15).toFixed(2)))}
-                className="rounded px-2 py-0.5 font-mono text-slate-300 hover:bg-slate-800"
+                className="cursor-pointer rounded-md px-2 py-0.5 font-mono text-[var(--ag-ink)] hover:bg-[var(--ag-surface)]"
               >
                 +
               </button>
@@ -308,7 +313,7 @@ export function ScheduleDependencyGraph({
                   setZoom(1);
                   setPan({ x: 0, y: 0 });
                 }}
-                className="ml-1 rounded border-l border-slate-800 px-2 py-0.5 text-slate-400 hover:text-white"
+                className="ml-1 cursor-pointer border-l-2 border-[var(--ag-border)] px-2 py-0.5 text-[var(--ag-ink)] hover:underline"
               >
                 Reset
               </button>
@@ -320,7 +325,7 @@ export function ScheduleDependencyGraph({
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            className="relative h-[380px] cursor-grab overflow-hidden rounded-xl border border-slate-800 bg-[#090d16] active:cursor-grabbing"
+            className="relative h-[380px] cursor-grab overflow-hidden rounded-2xl border-2 border-[var(--ag-border)] bg-[var(--ag-graph-bg)] active:cursor-grabbing"
           >
             <div
               style={{
@@ -344,7 +349,7 @@ export function ScheduleDependencyGraph({
                     markerHeight="6"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#52504A" />
                   </marker>
                   <marker
                     id="arrow-crit"
@@ -355,7 +360,7 @@ export function ScheduleDependencyGraph({
                     markerHeight="6"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
                   </marker>
                   <marker
                     id="arrow-aff"
@@ -366,7 +371,7 @@ export function ScheduleDependencyGraph({
                     markerHeight="6"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
                   </marker>
                 </defs>
 
@@ -377,10 +382,10 @@ export function ScheduleDependencyGraph({
                   const y2 = to.y + NODE_H / 2;
                   const dx = Math.max(24, (x2 - x1) * 0.5);
                   const stroke = isAffectedEdge
-                    ? "#f43f5e"
+                    ? "#DC2626"
                     : isCriticalEdge
-                    ? "#f59e0b"
-                    : "#475569";
+                    ? "#D97706"
+                    : "#6F6C64";
                   const marker = isAffectedEdge
                     ? "url(#arrow-aff)"
                     : isCriticalEdge
@@ -393,10 +398,10 @@ export function ScheduleDependencyGraph({
                       d={`M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`}
                       fill="none"
                       stroke={stroke}
-                      strokeWidth={isCriticalEdge || isAffectedEdge ? 2.1 : 1.3}
-                      strokeDasharray={dep.dependency_type === "FS" ? undefined : "4 3"}
+                      strokeWidth={isCriticalEdge || isAffectedEdge ? 2.6 : 1.7}
+                      strokeDasharray={dep.dependency_type === "FS" ? undefined : "5 4"}
                       markerEnd={marker}
-                      opacity={isCriticalEdge || isAffectedEdge ? 0.95 : 0.65}
+                      opacity={0.95}
                     />
                   );
                 })}
@@ -406,21 +411,27 @@ export function ScheduleDependencyGraph({
                   const isHighlighted = highlightedTaskId === task.task_id;
                   const isAffected = affectedSet.has(task.task_id);
 
-                  let fill = "#0e1524";
-                  let stroke = "#334155";
+                  let fill = "var(--ag-graph-node)";
+                  let stroke = "#202020";
+                  let badgeFill = "#ECE7CF";
                   if (task.is_critical) {
-                    fill = "#2a1608";
-                    stroke = "#f59e0b";
+                    fill = "#FFF3B8";
+                    badgeFill = "#FFCC00";
                   }
                   if (isAffected) {
-                    fill = "#2d0b16";
-                    stroke = "#f43f5e";
+                    fill = "#FEE2E2";
+                    stroke = "#DC2626";
+                    badgeFill = "#FCA5A5";
                   }
                   if (isHighlighted) {
-                    stroke = "#38bdf8";
+                    stroke = "#2563A6";
+                    if (!isAffected && !task.is_critical) {
+                      fill = "#DBEAFE";
+                      badgeFill = "#93C5FD";
+                    }
                   }
                   if (isSelected) {
-                    stroke = "#fbbf24";
+                    stroke = "#202020";
                   }
 
                   const shortName =
@@ -435,19 +446,36 @@ export function ScheduleDependencyGraph({
                       }}
                       className="cursor-pointer"
                     >
+                      {/* Hard offset shadow rect */}
+                      <rect
+                        x={3}
+                        y={3}
+                        width={NODE_W}
+                        height={NODE_H}
+                        rx={10}
+                        fill="#202020"
+                      />
                       <rect
                         width={NODE_W}
                         height={NODE_H}
-                        rx={8}
+                        rx={10}
                         fill={fill}
                         stroke={stroke}
-                        strokeWidth={isSelected || isHighlighted ? 2.3 : 1.3}
+                        strokeWidth={isSelected || isHighlighted ? 3 : 2}
+                      />
+                      <rect
+                        x={6}
+                        y={6}
+                        width={NODE_W - 12}
+                        height={18}
+                        rx={5}
+                        fill={badgeFill}
                       />
                       <text
-                        x={10}
-                        y={18}
-                        fill={task.is_critical ? "#fcd34d" : "#f8fafc"}
-                        fontSize={11}
+                        x={11}
+                        y={19}
+                        fill="#202020"
+                        fontSize={10.5}
                         fontWeight="bold"
                         fontFamily="ui-monospace, SFMono-Regular, monospace"
                       >
@@ -455,23 +483,25 @@ export function ScheduleDependencyGraph({
                         {task.is_delivery_milestone ? " [DELIV]" : ""}
                       </text>
                       <text
-                        x={NODE_W - 10}
-                        y={18}
+                        x={NODE_W - 11}
+                        y={19}
                         textAnchor="end"
-                        fill={task.total_float_days <= 0 ? "#fbbf24" : "#94a3b8"}
+                        fill={task.total_float_days <= 0 ? "#991B1B" : "#202020"}
                         fontSize={10}
+                        fontWeight="bold"
                         fontFamily="ui-monospace, SFMono-Regular, monospace"
                       >
                         TF:{task.total_float_days}d
                       </text>
-                      <text x={10} y={36} fill="#e2e8f0" fontSize={11}>
+                      <text x={10} y={39} fill="#202020" fontSize={11} fontWeight="bold">
                         {shortName}
                       </text>
                       <text
                         x={10}
-                        y={54}
-                        fill="#94a3b8"
+                        y={56}
+                        fill="#4B4943"
                         fontSize={10}
+                        fontWeight="600"
                         fontFamily="ui-monospace, SFMono-Regular, monospace"
                       >
                         D:{task.duration_days}d | ES:{task.early_start_day} EF:
@@ -485,8 +515,8 @@ export function ScheduleDependencyGraph({
           </div>
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-800 bg-[#090d16] p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between text-xs text-slate-400">
+        <div className="ag-card-subtle mt-4 overflow-x-auto p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between text-xs font-semibold text-[var(--ag-ink-muted)]">
             <span>
               Timeline: Day 0 to Day {maxTimelineDay}
               {targetCompletionDay !== null && targetCompletionDay !== undefined
@@ -523,34 +553,36 @@ export function ScheduleDependencyGraph({
                     key={t.task_id}
                     type="button"
                     onClick={() => setSelectedTaskId(t.task_id)}
-                    className={`grid w-full grid-cols-12 items-center gap-3 rounded-md px-2 py-1.5 text-left text-xs transition-colors ${
+                    className={`grid w-full cursor-pointer grid-cols-12 items-center gap-3 rounded-xl border-2 px-2.5 py-1.5 text-left text-xs transition-colors ${
                       effectiveSelectedId === t.task_id
-                        ? "bg-slate-800/80 ring-1 ring-amber-400/50"
-                        : "hover:bg-slate-900"
+                        ? "border-[var(--ag-border)] bg-[#FFCC00]/45"
+                        : "border-transparent hover:border-[var(--ag-border)] hover:bg-[var(--ag-surface)]"
                     }`}
                   >
                     <div className="col-span-4 truncate">
-                      <span className="font-mono font-semibold text-white">{t.task_id}</span>{" "}
-                      <span className="text-slate-300">{t.name}</span>
+                      <span className="font-mono font-bold text-[var(--ag-ink)]">
+                        {t.task_id}
+                      </span>{" "}
+                      <span className="font-medium text-[var(--ag-ink-muted)]">{t.name}</span>
                     </div>
 
-                    <div className="relative col-span-6 h-5 rounded bg-slate-900 ring-1 ring-slate-800">
+                    <div className="relative col-span-6 h-5 rounded-md border-2 border-[var(--ag-border)] bg-[var(--ag-surface)]">
                       {targetPct !== null && (
                         <div
-                          className="absolute top-0 bottom-0 z-10 border-l-2 border-dashed border-sky-400/70"
+                          className="absolute top-0 bottom-0 z-10 border-l-2 border-dashed border-[#2563A6]"
                           style={{ left: `${targetPct}%` }}
                           title={`Target Completion Day ${targetCompletionDay}`}
                         />
                       )}
                       <div
-                        className={`absolute top-1 bottom-1 rounded-xs ${
+                        className={`absolute top-0.5 bottom-0.5 rounded-xs border border-[var(--ag-border)] ${
                           isAff
-                            ? "bg-rose-500"
+                            ? "bg-[#DC2626]"
                             : t.is_critical
-                            ? "bg-amber-500"
+                            ? "bg-[#FFCC00]"
                             : t.is_delivery_milestone
-                            ? "bg-sky-500"
-                            : "bg-slate-500"
+                            ? "bg-[#2563A6]"
+                            : "bg-[#6F6C64]"
                         }`}
                         style={{
                           left: `${Math.min(98.5, startPct)}%`,
@@ -559,7 +591,7 @@ export function ScheduleDependencyGraph({
                       />
                       {floatPct > 0 && (
                         <div
-                          className="absolute top-1.5 bottom-1.5 rounded-r-xs border border-dashed border-slate-500 bg-slate-700/40"
+                          className="absolute top-1 bottom-1 rounded-r-xs border border-dashed border-[var(--ag-border)] bg-[var(--ag-surface-muted)]"
                           style={{
                             left: `${Math.min(99, startPct + durPct)}%`,
                             width: `${floatPct}%`,
@@ -568,15 +600,15 @@ export function ScheduleDependencyGraph({
                       )}
                     </div>
 
-                    <div className="col-span-2 text-right font-mono text-[11px] text-slate-300 tabular-nums">
+                    <div className="col-span-2 text-right font-mono text-[11px] font-bold text-[var(--ag-ink)] tabular-nums">
                       D{t.early_start_day}-D{t.early_finish_day}{" "}
                       <span
                         className={
                           t.total_float_days < 0
-                            ? "text-rose-300"
+                            ? "text-[var(--ag-rose-text)]"
                             : t.total_float_days === 0
-                            ? "text-amber-300"
-                            : "text-emerald-300"
+                            ? "text-[var(--ag-amber-text)]"
+                            : "text-[var(--ag-emerald-text)]"
                         }
                       >
                         (TF:{t.total_float_days}d)
@@ -591,13 +623,15 @@ export function ScheduleDependencyGraph({
 
       {/* Selected Activity Node Inspector */}
       {selectedTask && (
-        <div className="mt-4 rounded-xl border border-slate-800 bg-[#090d16] p-4">
+        <div className="ag-card-subtle mt-4 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono text-xs font-bold text-amber-400">
+              <span className="font-mono text-xs font-bold text-[#2563A6]">
                 {selectedTask.task_id}
               </span>{" "}
-              <span className="text-xs font-semibold text-white">{selectedTask.name}</span>
+              <span className="font-display text-xs font-bold text-[var(--ag-ink)]">
+                {selectedTask.name}
+              </span>
               {selectedTask.equipment_ref && (
                 <StatusBadge
                   tone="sky"
@@ -636,10 +670,12 @@ export function ScheduleDependencyGraph({
             ].map(([lbl, val]) => (
               <div
                 key={lbl}
-                className="rounded-lg border border-slate-800/80 bg-[#0d1422] p-2.5"
+                className="rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] p-2.5"
               >
-                <div className="text-[10px] text-slate-400">{lbl}</div>
-                <div className="mt-0.5 font-mono font-semibold text-white tabular-nums">
+                <div className="text-[10px] font-bold uppercase text-[var(--ag-ink-subtle)]">
+                  {lbl}
+                </div>
+                <div className="mt-0.5 font-mono font-bold text-[var(--ag-ink)] tabular-nums">
                   {val}
                 </div>
               </div>

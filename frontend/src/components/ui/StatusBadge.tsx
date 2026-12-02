@@ -2,20 +2,25 @@ import { Tooltip } from "./Overlays";
 
 export type BadgeTone = "emerald" | "amber" | "rose" | "sky" | "slate";
 
-const BADGE_CLASSES: Record<BadgeTone, string> = {
-  emerald: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30",
-  amber: "bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/35",
-  rose: "bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/35",
-  sky: "bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/30",
-  slate: "bg-slate-800/90 text-slate-300 ring-1 ring-slate-700/80",
+const BADGE_STYLE_VARS: Record<BadgeTone, string> = {
+  emerald:
+    "bg-[var(--ag-emerald-bg)] text-[var(--ag-emerald-text)] border-[var(--ag-border)]",
+  amber:
+    "bg-[var(--ag-yellow-tint)] text-[var(--ag-amber-text)] border-[var(--ag-border)]",
+  rose:
+    "bg-[var(--ag-rose-bg)] text-[var(--ag-rose-text)] border-[var(--ag-border)]",
+  sky:
+    "bg-[var(--ag-sky-bg)] text-[var(--ag-sky-text)] border-[var(--ag-border)]",
+  slate:
+    "bg-[var(--ag-slate-bg)] text-[var(--ag-slate-text)] border-[var(--ag-border)]",
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {
-  emerald: "bg-emerald-400",
-  amber: "bg-amber-400",
-  rose: "bg-rose-400",
-  sky: "bg-sky-400",
-  slate: "bg-slate-400",
+  emerald: "bg-[var(--ag-emerald-bar)]",
+  amber: "bg-[#FFCC00]",
+  rose: "bg-[var(--ag-rose-bar)]",
+  sky: "bg-[var(--ag-sky-bar)]",
+  slate: "bg-[var(--ag-ink-subtle)]",
 };
 
 interface StatusBadgeProps {
@@ -33,9 +38,13 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${BADGE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${BADGE_STYLE_VARS[tone]} ${className}`}
     >
-      {dot && <span className={`h-1.5 w-1.5 rounded-full ${DOT_CLASSES[tone]}`} />}
+      {dot && (
+        <span
+          className={`h-2 w-2 rounded-full border border-[var(--ag-border)] ${DOT_CLASSES[tone]}`}
+        />
+      )}
       <span>{label}</span>
     </span>
   );
@@ -67,6 +76,7 @@ export function toneForEpistemic(status: string | null | undefined): BadgeTone {
     case "ESTIMATED":
     case "UNCERTAIN":
     case "PARTIAL":
+    case "PARTIAL_UNKNOWN_COSTS":
     case "CONDITIONAL_REVIEW":
     case "HOLD_MISSING_INFO":
     case "OPEN":
@@ -100,17 +110,25 @@ export function ConfidenceMeter({
 }: ConfidenceMeterProps) {
   const pct = Math.max(0, Math.min(100, Math.round(score * 100)));
   const fill =
-    pct >= 80 ? "bg-emerald-400" : pct >= 60 ? "bg-amber-400" : "bg-rose-400";
+    pct >= 80
+      ? "bg-[var(--ag-emerald-bar)]"
+      : pct >= 60
+      ? "bg-[#FFCC00]"
+      : "bg-[var(--ag-rose-bar)]";
 
   return (
     <Tooltip content={label}>
       <div className="inline-flex flex-col gap-1">
         <div className="flex items-center gap-2 text-xs tabular-nums">
-          <span className="font-mono font-medium text-slate-200">{pct}%</span>
-          {!compact && <span className="text-[10px] text-slate-500">evidence</span>}
+          <span className="font-mono font-bold text-[var(--ag-ink)]">{pct}%</span>
+          {!compact && (
+            <span className="text-[10px] font-semibold uppercase text-[var(--ag-ink-subtle)]">
+              evidence
+            </span>
+          )}
         </div>
-        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-800">
-          <div className={`h-full rounded-full ${fill}`} style={{ width: `${pct}%` }} />
+        <div className="h-2.5 w-24 overflow-hidden rounded-full border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)]">
+          <div className={`h-full ${fill}`} style={{ width: `${pct}%` }} />
         </div>
       </div>
     </Tooltip>

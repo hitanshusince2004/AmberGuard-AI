@@ -96,7 +96,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
       setCopiedQuote(true);
       setTimeout(() => setCopiedQuote(false), 1800);
     } catch {
-      // Ignore clipboard failures in restricted frames
+      // Ignore clipboard failures
     }
   }
 
@@ -108,7 +108,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
     return (
       <>
         {fullText.slice(0, idx)}
-        <mark className="rounded bg-amber-500/30 px-0.5 text-amber-100 ring-1 ring-amber-400/50">
+        <mark className="rounded border border-[#202020] bg-[#FFCC00] px-1 font-bold text-[#202020]">
           {fullText.slice(idx, idx + clean.length)}
         </mark>
         {fullText.slice(idx + clean.length)}
@@ -157,14 +157,14 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
         <div className="space-y-5">
           {/* Structured Evidence Context Cards */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-slate-800 bg-[#090d16] p-3">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">
+            <div className="ag-card p-3">
+              <div className="text-[10px] font-bold uppercase text-[var(--ag-ink-subtle)]">
                 Document &amp; Version
               </div>
-              <div className="mt-1 truncate text-xs font-semibold text-white">
+              <div className="font-display mt-1 truncate text-xs font-bold text-[var(--ag-ink)]">
                 {citation.document_name}
               </div>
-              <div className="mt-0.5 font-mono text-[11px] text-amber-300">
+              <div className="mt-0.5 font-mono text-[11px] font-bold text-[#2563A6]">
                 v{docMeta?.document_version ?? 1} •{" "}
                 {activeSheet
                   ? activeSheet.sheet_name
@@ -172,26 +172,26 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#090d16] p-3">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">
+            <div className="ag-card p-3">
+              <div className="text-[10px] font-bold uppercase text-[var(--ag-ink-subtle)]">
                 Procurement Requirement
               </div>
-              <div className="mt-1 truncate text-xs font-semibold text-white">
+              <div className="font-display mt-1 truncate text-xs font-bold text-[var(--ag-ink)]">
                 {target?.requirementContext || citation.section_or_table || "General Clause"}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">
+              <div className="mt-0.5 text-[11px] text-[var(--ag-ink-muted)]">
                 Extractor: {citation.extraction_source}
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#090d16] p-3">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">
+            <div className="ag-card p-3">
+              <div className="text-[10px] font-bold uppercase text-[var(--ag-ink-subtle)]">
                 Extracted Value
               </div>
-              <div className="mt-1 truncate font-mono text-xs font-semibold text-slate-100">
+              <div className="mt-1 truncate font-mono text-xs font-bold text-[var(--ag-ink)]">
                 {target?.extractedValue || "Verbatim Quote Anchor"}
               </div>
-              <div className="mt-0.5 font-mono text-[10px] text-slate-500">
+              <div className="mt-0.5 font-mono text-[10px] text-[var(--ag-ink-subtle)]">
                 {citation.bbox
                   ? `PDF BBox (${Math.round(citation.bbox.x0)}, ${Math.round(
                       citation.bbox.y0
@@ -200,8 +200,8 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#090d16] p-3">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">
+            <div className="ag-card p-3">
+              <div className="text-[10px] font-bold uppercase text-[var(--ag-ink-subtle)]">
                 Verification Score
               </div>
               <div className="mt-1 flex items-center gap-2">
@@ -215,45 +215,51 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                   }
                 />
               </div>
-              <div className="mt-1 text-[10px] text-slate-500">
+              <div className="mt-1 text-[10px] text-[var(--ag-ink-subtle)]">
                 Grounded source check only
               </div>
             </div>
           </div>
 
           {/* Exact Quoted Snippet */}
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+          <div className="ag-card bg-[var(--ag-yellow-tint)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold tracking-wider text-amber-400 uppercase">
+              <span className="rounded border border-[var(--ag-border)] bg-[#FFCC00] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase text-[#202020]">
                 Exact Source Snippet
               </span>
               <Button
-                variant="ghost"
+                variant="secondary"
                 size="xs"
-                icon={copiedQuote ? <CheckIcon className="h-3.5 w-3.5 text-emerald-400" /> : <CopyIcon className="h-3.5 w-3.5" />}
+                icon={
+                  copiedQuote ? (
+                    <CheckIcon className="h-3.5 w-3.5 text-[var(--ag-emerald-text)]" />
+                  ) : (
+                    <CopyIcon className="h-3.5 w-3.5" />
+                  )
+                }
                 onClick={handleCopyQuote}
               >
                 {copiedQuote ? "Copied" : "Copy Quote"}
               </Button>
             </div>
-            <blockquote className="mt-2 rounded-lg border border-slate-800/80 bg-[#090d16] p-3 font-mono text-xs leading-relaxed break-words text-white">
+            <blockquote className="mt-2 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] p-3 font-mono text-xs font-semibold leading-relaxed break-words text-[var(--ag-ink)]">
               &ldquo;{citation.quoted_text}&rdquo;
             </blockquote>
             {citation.bbox && (
-              <div className="mt-2 font-mono text-[11px] text-slate-400">
+              <div className="mt-2 font-mono text-[11px] font-semibold text-[#202020]">
                 Coordinates (PDF pts top-left): x0={citation.bbox.x0}, y0={citation.bbox.y0},
                 x1={citation.bbox.x1}, y1={citation.bbox.y1}
               </div>
             )}
             {verificationResult && (
               <div
-                className={`mt-3 rounded-lg border px-3 py-2 text-xs ${
+                className={`mt-3 rounded-xl border-2 border-[var(--ag-border)] px-3 py-2 text-xs font-semibold ${
                   verificationResult.verified
-                    ? "border-emerald-500/35 bg-emerald-950/30 text-emerald-200"
-                    : "border-rose-500/40 bg-rose-950/30 text-rose-200"
+                    ? "bg-[var(--ag-emerald-bg)] text-[var(--ag-emerald-text)]"
+                    : "bg-[var(--ag-rose-bg)] text-[var(--ag-rose-text)]"
                 }`}
               >
-                <span className="font-semibold">{verificationResult.outcome}:</span>{" "}
+                <span className="font-bold">{verificationResult.outcome}:</span>{" "}
                 {verificationResult.reason}
                 {verificationResult.bbox_overlap_ratio !== null &&
                   verificationResult.bbox_overlap_ratio !== undefined && (
@@ -267,13 +273,13 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
           </div>
 
           {loading && (
-            <div className="rounded-xl border border-slate-800 bg-[#090d16] p-8 text-center text-xs text-slate-400">
+            <div className="ag-card p-8 text-center text-xs font-semibold text-[var(--ag-ink-muted)]">
               Loading extracted document geometry and source spans...
             </div>
           )}
 
           {loadError && (
-            <div className="rounded-xl border border-rose-500/40 bg-rose-950/20 p-4 text-xs text-rose-200">
+            <div className="rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-rose-bg)] p-4 text-xs font-bold text-[var(--ag-rose-text)]">
               {loadError}
             </div>
           )}
@@ -281,9 +287,9 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
           {/* Split-Screen PDF Geometry + Text / Spreadsheet Viewer */}
           {extracted && (activePage || activeSheet) && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#090d16] px-3 py-2 text-xs">
+              <div className="ag-card flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-400">
+                  <span className="font-bold text-[var(--ag-ink)]">
                     Viewing {activeSheet ? "Sheet" : "Page"} {viewPageNumber} of{" "}
                     {totalPagesOrSheets}
                   </span>
@@ -292,7 +298,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                       type="button"
                       disabled={viewPageNumber <= 1}
                       onClick={() => setViewPageNumber((p) => Math.max(1, p - 1))}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40"
+                      className="ag-btn inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--ag-surface)] text-[var(--ag-ink)] disabled:opacity-40"
                     >
                       <ChevronLeftIcon className="h-3.5 w-3.5" />
                     </button>
@@ -302,7 +308,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                       onClick={() =>
                         setViewPageNumber((p) => Math.min(totalPagesOrSheets, p + 1))
                       }
-                      className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40"
+                      className="ag-btn inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--ag-surface)] text-[var(--ag-ink)] disabled:opacity-40"
                     >
                       <ChevronRightIcon className="h-3.5 w-3.5" />
                     </button>
@@ -311,16 +317,18 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
 
                 {activePage && (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-slate-400">Map Zoom:</span>
+                    <span className="text-[11px] font-bold text-[var(--ag-ink-muted)]">
+                      Map Zoom:
+                    </span>
                     {[1, 1.5, 2].map((lvl) => (
                       <button
                         key={lvl}
                         type="button"
                         onClick={() => setZoom(lvl)}
-                        className={`rounded px-2 py-0.5 font-mono text-[11px] ${
+                        className={`cursor-pointer rounded-md border-2 border-[var(--ag-border)] px-2 py-0.5 font-mono text-[11px] font-bold ${
                           zoom === lvl
-                            ? "bg-amber-500 font-semibold text-slate-950"
-                            : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                            ? "bg-[#FFCC00] text-[#202020]"
+                            : "bg-[var(--ag-surface)] text-[var(--ag-ink)]"
                         }`}
                       >
                         {lvl}x
@@ -332,12 +340,14 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
 
               {activePage && (
                 <div className="grid gap-4 lg:grid-cols-2">
-                  <div className="overflow-auto rounded-xl border border-slate-800 bg-[#090d16] p-3">
-                    <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
-                      <span className="font-semibold text-slate-200">
+                  <div className="ag-card overflow-auto p-3">
+                    <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--ag-ink-muted)]">
+                      <span className="font-bold text-[var(--ag-ink)]">
                         PDF Coordinate Bounding-Box Map
                       </span>
-                      <span>Amber = Cited Region • Blue = Tables</span>
+                      <span className="font-semibold">
+                        Yellow = Cited • Blue = Tables
+                      </span>
                     </div>
                     <div
                       style={{
@@ -347,7 +357,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                     >
                       <svg
                         viewBox={`0 0 ${activePage.width} ${activePage.height}`}
-                        className="max-h-[420px] w-full rounded border border-slate-800 bg-[#0d1422]"
+                        className="max-h-[420px] w-full rounded-xl border-2 border-[var(--ag-border)] bg-[#FFFEF8]"
                       >
                         {activePage.tables.map((tbl) => (
                           <rect
@@ -356,9 +366,9 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                             y={tbl.bbox.y0}
                             width={Math.max(1, tbl.bbox.x1 - tbl.bbox.x0)}
                             height={Math.max(1, tbl.bbox.y1 - tbl.bbox.y0)}
-                            fill="rgba(56, 189, 248, 0.05)"
-                            stroke="rgba(56, 189, 248, 0.3)"
-                            strokeWidth={1}
+                            fill="rgba(37, 99, 166, 0.08)"
+                            stroke="#2563A6"
+                            strokeWidth={1.2}
                           />
                         ))}
                         {activePage.spans.map((sp) => (
@@ -368,7 +378,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                             y={sp.bbox.y0}
                             width={Math.max(1, sp.bbox.x1 - sp.bbox.x0)}
                             height={Math.max(1, sp.bbox.y1 - sp.bbox.y0)}
-                            fill="rgba(148, 163, 184, 0.10)"
+                            fill="rgba(32, 32, 32, 0.09)"
                           />
                         ))}
                         {citation.bbox && viewPageNumber === citation.page_number && (
@@ -377,8 +387,8 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                             y={citation.bbox.y0}
                             width={Math.max(4, citation.bbox.x1 - citation.bbox.x0)}
                             height={Math.max(4, citation.bbox.y1 - citation.bbox.y0)}
-                            fill="rgba(245, 158, 11, 0.25)"
-                            stroke="#f59e0b"
+                            fill="rgba(255, 204, 0, 0.45)"
+                            stroke="#202020"
                             strokeWidth={2.5}
                           />
                         )}
@@ -386,16 +396,16 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-[#090d16] p-3">
-                    <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
-                      <span className="font-semibold text-slate-200">
+                  <div className="ag-card p-3">
+                    <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--ag-ink-muted)]">
+                      <span className="font-bold text-[var(--ag-ink)]">
                         Extracted Text (Page {activePage.page_number})
                       </span>
-                      <span>
+                      <span className="font-mono font-semibold">
                         {activePage.span_count} spans • {activePage.table_count} tables
                       </span>
                     </div>
-                    <pre className="max-h-[420px] overflow-y-auto whitespace-pre-wrap rounded-lg bg-[#0b101b] p-3 font-mono text-[11px] leading-relaxed text-slate-300">
+                    <pre className="max-h-[420px] overflow-y-auto whitespace-pre-wrap rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-3 font-mono text-[11px] leading-relaxed text-[var(--ag-ink)]">
                       {renderHighlightedText(activePage.full_text, citation.quoted_text)}
                     </pre>
                   </div>
@@ -403,21 +413,21 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
               )}
 
               {activeSheet && (
-                <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#090d16] p-3">
-                  <div className="mb-2 text-xs font-semibold text-slate-200">
+                <div className="ag-card overflow-x-auto p-3">
+                  <div className="mb-2 text-xs font-bold text-[var(--ag-ink)]">
                     Spreadsheet Sheet: {activeSheet.sheet_name} ({activeSheet.row_count} rows)
                   </div>
                   <table className="w-full border-collapse text-left font-mono text-[11px]">
                     <thead>
-                      <tr className="border-b border-slate-800 text-slate-400">
+                      <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] font-bold text-[var(--ag-ink)]">
                         {activeSheet.headers.map((h, idx) => (
-                          <th key={idx} className="px-2.5 py-1.5 font-medium">
+                          <th key={idx} className="px-2.5 py-1.5">
                             {h}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-[var(--ag-border-soft)]">
                       {activeSheet.rows.slice(0, 60).map((row, rIdx) => {
                         const rowJoined = row
                           .map((c) => (c === null || c === undefined ? "" : String(c)))
@@ -429,7 +439,11 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
                         return (
                           <tr
                             key={rIdx}
-                            className={rowHit ? "bg-amber-500/15 text-amber-100" : "text-slate-300"}
+                            className={
+                              rowHit
+                                ? "bg-[#FFCC00]/50 font-bold text-[#202020]"
+                                : "text-[var(--ag-ink)]"
+                            }
                           >
                             {row.map((cell, cIdx) => (
                               <td key={cIdx} className="px-2.5 py-1.5">

@@ -201,7 +201,7 @@ export function HumanReviewPage({
                 onChange={(e) =>
                   setSeverityFilter(e.target.value as "ALL" | RiskSeverity)
                 }
-                className="h-8 rounded-lg border border-slate-700/80 bg-[#090d16] px-2.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+                className="ag-input h-8 px-2.5 text-xs font-bold"
               >
                 <option value="ALL">All Severities</option>
                 <option value="CRITICAL">CRITICAL</option>
@@ -214,7 +214,7 @@ export function HumanReviewPage({
                 aria-label="Filter by vendor"
                 value={vendorFilter}
                 onChange={(e) => setVendorFilter(e.target.value)}
-                className="h-8 rounded-lg border border-slate-700/80 bg-[#090d16] px-2.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+                className="ag-input h-8 px-2.5 text-xs font-bold"
               >
                 <option value="ALL">All Vendors</option>
                 {vendorsInQueue.map(([vid, vname]) => (
@@ -245,19 +245,19 @@ export function HumanReviewPage({
                 return (
                   <div
                     key={item.queue_item_id}
-                    className={`rounded-xl border p-3.5 text-xs transition-colors ${
+                    className={`rounded-2xl border-2 border-[var(--ag-border)] p-3.5 text-xs transition-all ${
                       isSelected
-                        ? "border-amber-400/70 bg-[#121a2d]"
-                        : "border-slate-800/80 bg-[#090d16] hover:border-slate-700"
+                        ? "bg-[var(--ag-yellow-tint)] shadow-[var(--ag-shadow-sm)]"
+                        : "bg-[var(--ag-surface-muted)]"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge tone="slate" label={item.source_agent} />
-                        <span className="font-semibold text-white">
+                        <span className="font-display font-bold text-[var(--ag-ink)]">
                           {item.vendor_name}
                         </span>
-                        <span className="font-mono text-[11px] text-slate-400">
+                        <span className="font-mono text-[11px] text-[var(--ag-ink-subtle)]">
                           {item.vendor_id}
                         </span>
                       </div>
@@ -274,11 +274,11 @@ export function HumanReviewPage({
                       </div>
                     </div>
 
-                    <div className="mt-1.5 font-semibold text-slate-100">{item.title}</div>
-                    <p className="mt-1 text-slate-300">{item.reason}</p>
-                    <div className="mt-1.5 text-[11px] text-slate-400">
+                    <div className="mt-1.5 font-bold text-[var(--ag-ink)]">{item.title}</div>
+                    <p className="mt-1 text-[var(--ag-ink-muted)]">{item.reason}</p>
+                    <div className="mt-1.5 text-[11px] font-semibold text-[var(--ag-ink-muted)]">
                       Original Extracted Value:{" "}
-                      <span className="font-mono text-slate-200">
+                      <span className="font-mono font-bold text-[var(--ag-ink)]">
                         {item.original_extracted_value || "MISSING"}
                       </span>
                     </div>
@@ -296,7 +296,7 @@ export function HumanReviewPage({
                                 requirementContext: item.title,
                               })
                             }
-                            className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300 hover:bg-amber-500/20"
+                            className="ag-btn cursor-pointer rounded-md bg-[var(--ag-surface)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ag-ink)]"
                           >
                             {cit.document_name} p.{cit.page_number}
                           </button>
@@ -324,22 +324,22 @@ export function HumanReviewPage({
         <Card className="lg:col-span-5">
           <CardHeader
             eyebrow="Evidence Verification"
-            title="Reviewer Clarification &amp; Recalculation"
+            title="Reviewer Clarification & Recalculation"
             subtitle="Requires documented engineering reasoning and verified citation quotes. Mandatory failures cannot be arbitrarily approved."
           />
 
           {!activeItem ? (
-            <div className="mt-4 rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">
+            <div className="mt-4 rounded-2xl border-2 border-dashed border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-6 text-center text-xs font-medium text-[var(--ag-ink-muted)]">
               Select any item in the inbox to submit a verified correction, confirm a hold, or
               record formal vendor rejection.
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-4 space-y-3 text-xs">
-              <div className="rounded-xl border border-slate-800 bg-[#090d16] p-3">
-                <div className="font-semibold text-amber-300">
+              <div className="ag-card-subtle p-3">
+                <div className="font-display font-bold text-[var(--ag-ink)]">
                   {activeItem.vendor_name} • {activeItem.target_type}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[var(--ag-ink-muted)]">
                   Key: {activeItem.target_key} • Orig:{" "}
                   {activeItem.original_extracted_value || "MISSING"}
                 </div>
@@ -474,7 +474,7 @@ export function HumanReviewPage({
           )}
 
           {reviewNotice && (
-            <div className="mt-3 rounded-lg border border-emerald-500/35 bg-emerald-950/25 px-3 py-2 text-xs text-emerald-200">
+            <div className="mt-3 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-emerald-bg)] px-3 py-2 text-xs font-semibold text-[var(--ag-emerald-text)]">
               {reviewNotice}
             </div>
           )}
@@ -485,19 +485,19 @@ export function HumanReviewPage({
       <Card>
         <CardHeader
           eyebrow="Preserved Ledger"
-          title={`Human Review &amp; Policy Enforcement History (${reviews.length})`}
+          title={`Human Review & Policy Enforcement History (${reviews.length})`}
           subtitle="Tracks original extracted facts alongside verified reviewer submissions and recalculated workflow runs."
         />
 
         {reviews.length === 0 ? (
-          <div className="mt-4 rounded-lg border border-slate-800 bg-[#090d16] p-4 text-xs text-slate-400">
+          <div className="ag-card-subtle mt-4 p-4 text-xs font-medium text-[var(--ag-ink-muted)]">
             No human review decisions recorded yet for this project.
           </div>
         ) : (
           <DataTableWrapper className="mt-4">
             <table className="w-full min-w-[840px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-[#0b101b] text-[11px] text-slate-400 uppercase">
+                <tr className="border-b-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                   <th className="px-3 py-2">Reviewer / Time</th>
                   <th className="px-3 py-2">Vendor &amp; Target</th>
                   <th className="px-3 py-2">Original Preserved</th>
@@ -506,25 +506,25 @@ export function HumanReviewPage({
                   <th className="px-3 py-2">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[var(--ag-border-soft)]">
                 {reviews.map((rev) => (
                   <tr key={rev.review_id}>
                     <td className="px-3 py-2.5 align-top">
-                      <div className="font-medium text-white">{rev.reviewer_name}</div>
-                      <div className="font-mono text-[10px] text-slate-400">
+                      <div className="font-bold text-[var(--ag-ink)]">{rev.reviewer_name}</div>
+                      <div className="font-mono text-[10px] text-[var(--ag-ink-subtle)]">
                         {new Date(rev.created_at).toLocaleString()}
                       </div>
                     </td>
                     <td className="px-3 py-2.5 align-top font-mono text-[11px]">
-                      <div className="text-amber-300">{rev.vendor_id}</div>
-                      <div className="text-slate-400">
+                      <div className="font-bold text-[#2563A6]">{rev.vendor_id}</div>
+                      <div className="text-[var(--ag-ink-muted)]">
                         {rev.target_type} ({rev.target_key})
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 align-top font-mono text-[11px] text-slate-300">
+                    <td className="px-3 py-2.5 align-top font-mono text-[11px] text-[var(--ag-ink-muted)]">
                       {JSON.stringify(rev.original_value_json)}
                     </td>
-                    <td className="px-3 py-2.5 align-top font-mono text-[11px] text-slate-200">
+                    <td className="px-3 py-2.5 align-top font-mono text-[11px] font-semibold text-[var(--ag-ink)]">
                       {JSON.stringify(rev.corrected_value_json)}
                     </td>
                     <td className="px-3 py-2.5 align-top">
@@ -533,17 +533,17 @@ export function HumanReviewPage({
                         label={rev.status}
                       />
                       {rev.recalculated_workflow_id && (
-                        <div className="mt-1 font-mono text-[10px] text-slate-400">
+                        <div className="mt-1 font-mono text-[10px] text-[var(--ag-ink-subtle)]">
                           WF: {rev.recalculated_workflow_id}
                         </div>
                       )}
                       {rev.policy_block_reason && (
-                        <div className="mt-1 text-[10px] text-rose-300">
+                        <div className="mt-1 text-[10px] font-bold text-[var(--ag-rose-text)]">
                           {rev.policy_block_reason}
                         </div>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 align-top text-slate-300">{rev.reason}</td>
+                    <td className="px-3 py-2.5 align-top text-[var(--ag-ink-muted)]">{rev.reason}</td>
                   </tr>
                 ))}
               </tbody>
