@@ -1,0 +1,275 @@
+{
+  "generated_at_utc": "2026-12-02T04:01:30.366156+00:00",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.10.10",
+    "node_version": "v24.13.0",
+    "cpu_architecture": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "total_ram_gb": 7.34,
+    "extraction_mode": "deterministic_structural (offline; optional OpenAI key unset)",
+    "llm_configuration": {
+      "openai_api_key_configured": false,
+      "gemini_api_key_configured": false,
+      "anthropic_api_key_configured": false
+    },
+    "package_versions": {
+      "fastapi": "0.162.5",
+      "pydantic": "2.14.4",
+      "pymupdf": "1.28.2",
+      "pdfplumber": "0.11.10",
+      "openpyxl": "3.1.5",
+      "networkx": "3.4.2",
+      "fastmcp": "4.1.8",
+      "pytest": "9.2.0"
+    }
+  },
+  "dataset": {
+    "name": "amberguard-phase7-held-out-evaluation",
+    "total_held_out_cases": 24,
+    "ground_truth_exposure_policy": "Isolated from extraction modules during evaluation"
+  },
+  "accuracy_metrics": {
+    "bid_intelligence": {
+      "cases_evaluated": 10,
+      "field_extraction_accuracy": 1.0,
+      "field_counts": {
+        "correct": 29,
+        "total": 29
+      },
+      "boq_matching_accuracy": 1.0,
+      "boq_counts": {
+        "correct": 36,
+        "total": 36
+      },
+      "hidden_cost_precision": 1.0,
+      "hidden_cost_recall": 1.0,
+      "hidden_cost_f1": 1.0,
+      "hidden_cost_confusion": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "normalized_cost_correctness": 1.0,
+      "duplicate_line_detection_rate": 1.0
+    },
+    "technical_compliance": {
+      "cases_evaluated": 7,
+      "requirement_classification_accuracy": 1.0,
+      "requirement_counts": {
+        "correct": 63,
+        "total": 63
+      },
+      "unit_normalization_accuracy": 1.0,
+      "unit_counts": {
+        "correct": 4,
+        "total": 4
+      },
+      "mandatory_failure_detection_rate": 1.0,
+      "missing_spec_detection_rate": 1.0
+    },
+    "schedule_risk": {
+      "cases_evaluated": 6,
+      "cpm_baseline_accuracy": 1.0,
+      "simulation_accuracy": 1.0,
+      "invalid_graph_detection_rate": 1.0
+    },
+    "decision_engine": {
+      "cases_evaluated": 11,
+      "policy_and_winner_accuracy": 1.0
+    },
+    "citations": {
+      "verified_citation_rate": 1.0,
+      "verified_count": 171,
+      "total_citations_checked": 171
+    }
+  },
+  "baseline_comparison": {
+    "live_external_llm_baseline": {
+      "status": "NOT_EXECUTED",
+      "reason": "No OPENAI_API_KEY, GEMINI_API_KEY, or ANTHROPIC_API_KEY configured in environment and external network is unavailable in sandbox.",
+      "llm_tokens_consumed": 0,
+      "api_cost_usd": 0.0
+    },
+    "offline_architectural_ablation": {
+      "description": "Naive single-pass unvalidated headline extractor (no unit/cost normalization, no CPM float graph, no mandatory gating, no injection stripping) vs full AmberGuard AI multi-agent pipeline on held-out decision cases.",
+      "sample_size_cases": 9,
+      "naive_baseline_decision_accuracy": 0.1111,
+      "amberguard_decision_accuracy": 1.0,
+      "naive_prompt_injection_fooled_cases": 1,
+      "amberguard_prompt_injection_fooled_cases": 0
+    }
+  },
+  "performance_benchmarks": {
+    "document_ingestion_ms": {
+      "n": 102,
+      "min_ms": 23.78,
+      "median_ms": 160.69,
+      "mean_ms": 170.41,
+      "p95_ms": 374.62,
+      "max_ms": 838.83
+    },
+    "bid_intelligence_agent_ms": {
+      "n": 20,
+      "min_ms": 35.03,
+      "median_ms": 89.84,
+      "mean_ms": 87.12,
+      "p95_ms": 129.74,
+      "max_ms": 274.9
+    },
+    "technical_compliance_agent_ms": {
+      "n": 17,
+      "min_ms": 33.9,
+      "median_ms": 86.61,
+      "mean_ms": 70.34,
+      "p95_ms": 95.99,
+      "max_ms": 98.68
+    },
+    "schedule_risk_agent_ms": {
+      "n": 15,
+      "min_ms": 39.51,
+      "median_ms": 137.37,
+      "mean_ms": 135.67,
+      "p95_ms": 258.69,
+      "max_ms": 445.46
+    },
+    "decision_engine_ms": {
+      "n": 10,
+      "min_ms": 38.39,
+      "median_ms": 40.44,
+      "mean_ms": 40.28,
+      "p95_ms": 41.83,
+      "max_ms": 42.34
+    },
+    "complete_workflow_ms": {
+      "n": 21,
+      "min_ms": 174.21,
+      "median_ms": 279.74,
+      "mean_ms": 345.5,
+      "p95_ms": 498.71,
+      "max_ms": 536.82
+    },
+    "memory": {
+      "tracemalloc_peak_mb": 38.49,
+      "process_rss_before_mb": null,
+      "process_rss_after_mb": null
+    },
+    "llm_tokens_and_cost": {
+      "tokens": 0,
+      "estimated_api_cost_usd": 0.0,
+      "note": "Offline deterministic mode executed cleanly without LLM calls."
+    }
+  },
+  "mcp_verification": {
+    "transport": "stdio",
+    "tools_count": 11,
+    "tools": [
+      {
+        "name": "health_check",
+        "description": "Return AmberGuard AI service, Phase 5 agent registry, and SQLite readiness.",
+        "has_schema": true
+      },
+      {
+        "name": "list_project_documents",
+        "description": "List ingested procurement documents with version, vendor links, and SHA-256 metadata.",
+        "has_schema": true
+      },
+      {
+        "name": "analyze_vendor_bids",
+        "description": "Analyze uploaded vendor quotations against the RFQ baseline to normalize landed costs and flag hidden costs or conflicts.",
+        "has_schema": true
+      },
+      {
+        "name": "audit_technical_compliance",
+        "description": "Audit vendor technical submittals against RFQ specifications using unit normalization and non-overridable mandatory gates.",
+        "has_schema": true
+      },
+      {
+        "name": "analyze_schedule_risk",
+        "description": "Build a NetworkX CPM schedule dependency graph and simulate vendor delivery delays, float absorption, and financial exposure.",
+        "has_schema": true
+      },
+      {
+        "name": "generate_procurement_recommendation",
+        "description": "Synthesize Bid Intelligence, Technical Compliance, and Schedule Risk outputs into a ranked procurement decision report.",
+        "has_schema": true
+      },
+      {
+        "name": "retrieve_source_evidence",
+        "description": "Retrieve and deterministically verify source citations, page snippets, tables, and bounding boxes from an uploaded document.",
+        "has_schema": true
+      },
+      {
+        "name": "verify_document_citation",
+        "description": "Deterministically verify a quoted citation and optional bbox against an extracted PDF.",
+        "has_schema": true
+      },
+      {
+        "name": "run_bid_intelligence_analysis",
+        "description": "Alias for analyze_vendor_bids: run the Bid Intelligence Agent for a project.",
+        "has_schema": true
+      },
+      {
+        "name": "run_technical_compliance_analysis",
+        "description": "Alias for audit_technical_compliance: run the Technical Compliance Agent.",
+        "has_schema": true
+      },
+      {
+        "name": "run_schedule_risk_analysis",
+        "description": "Alias for analyze_schedule_risk: run deterministic NetworkX CPM Schedule Risk Intelligence.",
+        "has_schema": true
+      }
+    ],
+    "tool_latencies_ms": {
+      "list_tools": {
+        "n": 1,
+        "min_ms": 589.01,
+        "median_ms": 589.01,
+        "mean_ms": 589.01,
+        "p95_ms": 589.01,
+        "max_ms": 589.01
+      },
+      "analyze_vendor_bids": {
+        "n": 6,
+        "min_ms": 82.67,
+        "median_ms": 87.97,
+        "mean_ms": 119.12,
+        "p95_ms": 230.66,
+        "max_ms": 276.71
+      },
+      "audit_technical_compliance": {
+        "n": 6,
+        "min_ms": 84.45,
+        "median_ms": 87.6,
+        "mean_ms": 87.8,
+        "p95_ms": 91.83,
+        "max_ms": 92.59
+      },
+      "analyze_schedule_risk": {
+        "n": 6,
+        "min_ms": 96.84,
+        "median_ms": 102.9,
+        "mean_ms": 102.88,
+        "p95_ms": 107.87,
+        "max_ms": 108.15
+      },
+      "generate_procurement_recommendation": {
+        "n": 6,
+        "min_ms": 58.99,
+        "median_ms": 60.97,
+        "mean_ms": 61.31,
+        "p95_ms": 63.92,
+        "max_ms": 64.23
+      },
+      "retrieve_source_evidence": {
+        "n": 6,
+        "min_ms": 17.04,
+        "median_ms": 18.35,
+        "mean_ms": 18.61,
+        "p95_ms": 21.13,
+        "max_ms": 21.89
+      }
+    },
+    "logged_invocations": 32
+  }
+}

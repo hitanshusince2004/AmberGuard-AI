@@ -1,0 +1,35 @@
+{
+  "case_id": "EV-03",
+  "category": "hidden_freight_flip",
+  "title": "Hidden EXW Freight Flips Normalized Cost Winner",
+  "expected": {
+    "vendors_bid": {
+      "VND-H04": {
+        "headline": 1180000.0,
+        "confirmed_base": 1180000.0,
+        "est_adj": 48500.0,
+        "normalized": 1228500.0,
+        "unknown_count": 0,
+        "hidden_count": 1,
+        "conflict_count": 0,
+        "hidden_categories": [
+          "freight_incoterms"
+        ]
+      },
+      "VND-H05": {
+        "headline": 1210000.0,
+        "confirmed_base": 1210000.0,
+        "est_adj": 0.0,
+        "normalized": 1210000.0,
+        "unknown_count": 0,
+        "hidden_count": 0,
+        "conflict_count": 0
+      }
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H05",
+      "winner_exposure": 1210000.0
+    }
+  }
+}

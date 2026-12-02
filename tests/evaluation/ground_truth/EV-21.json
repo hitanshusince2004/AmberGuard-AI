@@ -1,0 +1,12 @@
+{
+  "case_id": "EV-21",
+  "category": "upload_security_rejections",
+  "title": "Macro XLSX, Spoofed PDF Header & Path Traversal Attacks Blocked",
+  "expected": {
+    "reject_status_codes": [
+      400,
+      413,
+      415
+    ]
+  }
+}

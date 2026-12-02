@@ -1,0 +1,14 @@
+{
+  "case_id": "EV-19",
+  "category": "invalid_cyclic_schedule",
+  "title": "Cyclic Dependencies, Missing Predecessors & Negative Durations Rejected",
+  "expected": {
+    "cyclic_issue_types": [
+      "CYCLIC_DEPENDENCY"
+    ],
+    "bad_pred_issue_types": [
+      "MISSING_PREDECESSOR",
+      "INVALID_DURATION"
+    ]
+  }
+}

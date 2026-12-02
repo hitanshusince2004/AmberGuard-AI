@@ -1,0 +1,43 @@
+{
+  "case_id": "EV-14",
+  "category": "json_ss_lag_downstream",
+  "title": "JSON Schedule with SS+Lag Dependencies & Critical Path Shift",
+  "expected": {
+    "schedule_baseline": {
+      "duration": 137,
+      "margin": 8,
+      "tasks_es_ef": {
+        "J3": [
+          95,
+          115
+        ],
+        "J5": [
+          110,
+          125
+        ],
+        "J6": [
+          125,
+          137
+        ]
+      }
+    },
+    "schedule_simulations": {
+      "VND-H18": {
+        "revised_duration": 167,
+        "baseline_slip": 30,
+        "target_overrun": 22,
+        "overrun_exposure": 220000.0,
+        "cp_shifted": true,
+        "affected_downstream_ids": [
+          "J5",
+          "J6"
+        ]
+      }
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H18",
+      "winner_exposure": 1560000.0
+    }
+  }
+}

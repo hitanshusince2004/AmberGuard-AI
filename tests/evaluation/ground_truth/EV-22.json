@@ -1,0 +1,14 @@
+{
+  "case_id": "EV-22",
+  "category": "currency_mismatch_no_fx_fabrication",
+  "title": "Currency Mismatch Flagged Without Fabricating FX Rates",
+  "expected": {
+    "vendors_bid": {
+      "VND-H26": {
+        "currency": "EUR",
+        "conflict_id": "conf_currency_mismatch",
+        "must_flag_review": true
+      }
+    }
+  }
+}

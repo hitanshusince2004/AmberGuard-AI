@@ -1,0 +1,24 @@
+{
+  "case_id": "EV-05",
+  "category": "missing_prices_never_zero",
+  "title": "Unpriced / TBD Line Items Never Treated as Zero",
+  "expected": {
+    "vendors_bid": {
+      "VND-H07": {
+        "confirmed_base": 980000.0,
+        "est_adj": 0.0,
+        "normalized": 980000.0,
+        "unknown_count": 2,
+        "has_unknown": true,
+        "completeness": "ESTIMATED"
+      }
+    },
+    "decision_vendor": {
+      "VND-H07": {
+        "decision_status": "CONDITIONAL_REVIEW",
+        "exposure_completeness_status": "PARTIAL_UNKNOWN_COSTS",
+        "has_unquantified_risks": true
+      }
+    }
+  }
+}

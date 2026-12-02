@@ -1,0 +1,4 @@
+# target_completion_day=120
+task_id,wbs_code,name,duration_days,predecessors,equipment_ref,is_delivery_milestone
+M1,1.1,Start,10,GHOST_TASK,,false
+M2,1.2,Neg Duration,-5,M1,,false

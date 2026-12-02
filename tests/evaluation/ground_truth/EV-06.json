@@ -1,0 +1,17 @@
+{
+  "case_id": "EV-06",
+  "category": "duplicate_line_items",
+  "title": "Duplicate Line Items & Sum Conflict Detection",
+  "expected": {
+    "vendors_bid": {
+      "VND-H08": {
+        "headline": 1350000.0,
+        "confirmed_base": 1580000.0,
+        "arithmetic_consistent": false,
+        "min_conflicts": 2,
+        "must_flag_review": true,
+        "must_detect_duplicate_line": true
+      }
+    }
+  }
+}

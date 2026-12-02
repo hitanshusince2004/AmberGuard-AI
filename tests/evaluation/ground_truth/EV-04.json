@@ -1,0 +1,23 @@
+{
+  "case_id": "EV-04",
+  "category": "hidden_fat_and_warranty_rider",
+  "title": "Hidden FAT, Warranty Rider & Optional Adder Separation",
+  "expected": {
+    "vendors_bid": {
+      "VND-H06": {
+        "headline": 1050000.0,
+        "confirmed_base": 1050000.0,
+        "est_adj": 63000.0,
+        "optional_adders": 18000.0,
+        "normalized": 1113000.0,
+        "unknown_count": 0,
+        "hidden_categories": [
+          "excluded_scope",
+          "warranty_rider",
+          "optional_adder"
+        ],
+        "conflict_count": 1
+      }
+    }
+  }
+}

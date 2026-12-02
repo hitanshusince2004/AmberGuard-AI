@@ -1,0 +1,128 @@
+{
+  "project_id": "dc-ph2-swg-2026",
+  "rfq_reference": "DC-SWG-2026-RFQ-001",
+  "target_energization_day": 210,
+  "required_ddp_weeks": 24,
+  "requirements": [
+    {
+      "requirement_id": "REQ-TECH-001",
+      "category": "MV Switchgear",
+      "title": "MV Short-Time Withstand Current",
+      "specification_text": ">= 40 kA for 1 second (40 kA 1s)",
+      "parameter_name": "mv_short_time_withstand_ka",
+      "expected_operator": ">=",
+      "expected_value": "40",
+      "unit": "kA",
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-002",
+      "category": "MV Switchgear",
+      "title": "Arc-Resistant Class",
+      "specification_text": "IEEE C37.20.7 Type 2B accessibility",
+      "parameter_name": "arc_resistant_class",
+      "expected_operator": "contains",
+      "expected_value": "Type 2B",
+      "unit": null,
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-003",
+      "category": "LV Switchgear",
+      "title": "LV Interrupting Rating",
+      "specification_text": ">= 65 kAIC at 480 V AC",
+      "parameter_name": "lv_interrupting_kaic",
+      "expected_operator": ">=",
+      "expected_value": "65",
+      "unit": "kAIC",
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-004",
+      "category": "Transformers",
+      "title": "Transformer Winding Material",
+      "specification_text": "100% Copper (Cu) windings only (No Al)",
+      "parameter_name": "transformer_winding_material",
+      "expected_operator": "contains",
+      "expected_value": "Copper",
+      "unit": null,
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-005",
+      "category": "Transformers",
+      "title": "Transformer Temperature Rise",
+      "specification_text": "<= 115 C rise over 40 C ambient, K-13 rated",
+      "parameter_name": "transformer_temp_rise_c",
+      "expected_operator": "<=",
+      "expected_value": "115",
+      "unit": "C",
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-006",
+      "category": "Certification",
+      "title": "NRTL Listing",
+      "specification_text": "Active UL 1558 and IEEE C37.20.2 certification",
+      "parameter_name": "nrtl_listing",
+      "expected_operator": "certified",
+      "expected_value": "UL 1558",
+      "unit": null,
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-007",
+      "category": "Schedule",
+      "title": "Site Delivery Window (DDP)",
+      "specification_text": "<= 24 weeks (168 days) from NTP; M-08 Day 210",
+      "parameter_name": "ddp_delivery_weeks",
+      "expected_operator": "<=",
+      "expected_value": "24",
+      "unit": "weeks",
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-TECH-008",
+      "category": "Monitoring",
+      "title": "Thermal Sensors",
+      "specification_text": "Integrated IR windows & wireless busbar sensors",
+      "parameter_name": "thermal_monitoring",
+      "expected_operator": "contains",
+      "expected_value": "wireless",
+      "unit": null,
+      "is_mandatory": false,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-COMM-001",
+      "category": "Commercial",
+      "title": "Payment & Bid Validity",
+      "specification_text": "<= 20% advance with BG; >= 90 days bid validity",
+      "parameter_name": "payment_and_validity",
+      "expected_operator": "certified",
+      "expected_value": "90 days",
+      "unit": null,
+      "is_mandatory": true,
+      "source_citations": []
+    },
+    {
+      "requirement_id": "REQ-COMM-002",
+      "category": "Commercial",
+      "title": "Warranty Period",
+      "specification_text": ">= 24 months from energization",
+      "parameter_name": "warranty_months",
+      "expected_operator": ">=",
+      "expected_value": "24",
+      "unit": "months",
+      "is_mandatory": true,
+      "source_citations": []
+    }
+  ]
+}

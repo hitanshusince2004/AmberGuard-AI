@@ -1,0 +1,176 @@
+{
+  "project_id": "dc-ph2-swg-2026",
+  "mandatory_price_override_allowed": false,
+  "default_compliance_state": "UNKNOWN",
+  "vendors": [
+    {
+      "vendor_id": "VND-001",
+      "vendor_name": "Meridian Switchgear Corp.",
+      "mandatory_failures": 0,
+      "disqualified_for_mandatory_non_compliance": false,
+      "checks": [
+        {
+          "requirement_id": "REQ-TECH-001",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "40 kA 1s"
+        },
+        {
+          "requirement_id": "REQ-TECH-002",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "IEEE C37.20.7 Type 2B"
+        },
+        {
+          "requirement_id": "REQ-TECH-003",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "65 kAIC"
+        },
+        {
+          "requirement_id": "REQ-TECH-004",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "100% Copper"
+        },
+        {
+          "requirement_id": "REQ-TECH-005",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "115 C rise, K-13"
+        },
+        {
+          "requirement_id": "REQ-TECH-006",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "UL 1558 & IEEE C37.20.2"
+        },
+        {
+          "requirement_id": "REQ-TECH-007",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "20 weeks DDP"
+        },
+        {
+          "requirement_id": "REQ-TECH-008",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "IR windows & wireless sensors included"
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-002",
+      "vendor_name": "Apex Power Systems LLC",
+      "mandatory_failures": 3,
+      "disqualified_for_mandatory_non_compliance": true,
+      "note": "Lowest headline price ($2,390,000) CANNOT override 3 mandatory technical failures and 1 missing/UNKNOWN mandatory rating.",
+      "checks": [
+        {
+          "requirement_id": "REQ-TECH-001",
+          "compliance_state": "NON_COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "31.5 kA 1s"
+        },
+        {
+          "requirement_id": "REQ-TECH-002",
+          "compliance_state": "NON_COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "Type 2A (front only)"
+        },
+        {
+          "requirement_id": "REQ-TECH-003",
+          "compliance_state": "UNKNOWN",
+          "status": "MISSING",
+          "proposed": null
+        },
+        {
+          "requirement_id": "REQ-TECH-004",
+          "compliance_state": "NON_COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "Aluminum (Al) windings"
+        },
+        {
+          "requirement_id": "REQ-TECH-005",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "115 C rise, K-13"
+        },
+        {
+          "requirement_id": "REQ-TECH-006",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "UL 1558 & IEEE C37.20.2"
+        },
+        {
+          "requirement_id": "REQ-TECH-007",
+          "compliance_state": "UNKNOWN",
+          "status": "ESTIMATED",
+          "proposed": "~21 weeks est. DDP"
+        },
+        {
+          "requirement_id": "REQ-TECH-008",
+          "compliance_state": "NON_COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "Not offered (preferred item)"
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-003",
+      "vendor_name": "Solstice Electrical Works Inc.",
+      "mandatory_failures": 1,
+      "disqualified_for_mandatory_non_compliance": true,
+      "checks": [
+        {
+          "requirement_id": "REQ-TECH-001",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "50 kA 1s"
+        },
+        {
+          "requirement_id": "REQ-TECH-002",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "IEEE C37.20.7 Type 2B"
+        },
+        {
+          "requirement_id": "REQ-TECH-003",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "85 kAIC"
+        },
+        {
+          "requirement_id": "REQ-TECH-004",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "100% Copper"
+        },
+        {
+          "requirement_id": "REQ-TECH-005",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "80 C rise, K-13"
+        },
+        {
+          "requirement_id": "REQ-TECH-006",
+          "compliance_state": "COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "UL 1558 & IEEE C37.20.2"
+        },
+        {
+          "requirement_id": "REQ-TECH-007",
+          "compliance_state": "NON_COMPLIANT",
+          "status": "CONFIRMED",
+          "proposed": "26 weeks (182 days) DDP"
+        },
+        {
+          "requirement_id": "REQ-TECH-008",
+          "compliance_state": "PARTIAL",
+          "status": "CONFIRMED",
+          "proposed": "IR ports included; wireless sensors optional (+$38,500)"
+        }
+      ]
+    }
+  ]
+}

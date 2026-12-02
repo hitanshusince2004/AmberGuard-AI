@@ -1,0 +1,13 @@
+{
+  "case_id": "EV-23",
+  "category": "policy_lock_and_completed_with_blockers",
+  "title": "Mandatory Failure Cannot Be Overridden & Open Unknowns Trigger COMPLETED_WITH_BLOCKERS",
+  "expected": {
+    "workflow_status": "COMPLETED_WITH_BLOCKERS",
+    "candidate_winner": "VND-H28",
+    "locked_vendor": "VND-H27",
+    "locked_req": "REQ-H-03",
+    "override_must_return_400": true,
+    "winner_exposure_completeness": "PARTIAL_UNKNOWN_COSTS"
+  }
+}

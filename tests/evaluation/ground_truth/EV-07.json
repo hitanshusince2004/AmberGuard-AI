@@ -1,0 +1,17 @@
+{
+  "case_id": "EV-07",
+  "category": "conflicting_warranty",
+  "title": "Conflicting Warranty Duration Terms Across Pages",
+  "expected": {
+    "vendors_bid": {
+      "VND-H09": {
+        "warranty_status": "CONFLICTING",
+        "confirmed_base": 1290000.0,
+        "est_adj": 42000.0,
+        "normalized": 1332000.0,
+        "min_conflicts": 1,
+        "must_flag_review": true
+      }
+    }
+  }
+}

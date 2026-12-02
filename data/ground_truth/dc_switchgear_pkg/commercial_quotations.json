@@ -1,0 +1,84 @@
+{
+  "project_id": "dc-ph2-swg-2026",
+  "currency": "USD",
+  "vendors": [
+    {
+      "vendor_id": "VND-001",
+      "vendor_name": "Meridian Switchgear Corp.",
+      "quoted_subtotal": 2845000.0,
+      "normalized_total_ddp": 2845000.0,
+      "arithmetic_consistent": true,
+      "incoterms": "DDP Project Site (Ashburn, VA)",
+      "incoterms_status": "CONFIRMED",
+      "warranty_months": 24,
+      "warranty_status": "CONFIRMED",
+      "bid_validity_days": 90,
+      "quoted_lead_time_weeks": 20.0,
+      "estimated_additions": [],
+      "conflicts": [],
+      "missing_items": [],
+      "overall_status": "CONFIRMED"
+    },
+    {
+      "vendor_id": "VND-002",
+      "vendor_name": "Apex Power Systems LLC",
+      "quoted_subtotal": 2390000.0,
+      "normalized_total_ddp": 2565000.0,
+      "arithmetic_consistent": true,
+      "incoterms": "EXW Factory Floor (Houston, TX)",
+      "incoterms_status": "CONFIRMED",
+      "warranty_months": null,
+      "warranty_status": "CONFLICTING",
+      "bid_validity_days": 90,
+      "quoted_lead_time_weeks": 18.0,
+      "estimated_additions": [
+        {
+          "item": "Estimated DDP Freight & Insurance",
+          "amount": 68000.0,
+          "status": "ESTIMATED"
+        },
+        {
+          "item": "Excluded FAT Lab & Witness Allowance",
+          "amount": 45000.0,
+          "status": "ESTIMATED"
+        },
+        {
+          "item": "Extended 24-Month Warranty Rider",
+          "amount": 62000.0,
+          "status": "CONFLICTING"
+        }
+      ],
+      "conflicts": [
+        "Page 1 Summary states '24 months from delivery' while Section 3.3 fine print restricts standard warranty to 12 months unless $62,000 rider is purchased."
+      ],
+      "missing_items": [
+        "Guaranteed DDP arrival date",
+        "Bank Guarantee for 20% advance"
+      ],
+      "overall_status": "CONFLICTING"
+    },
+    {
+      "vendor_id": "VND-003",
+      "vendor_name": "Solstice Electrical Works Inc.",
+      "quoted_subtotal": 3120000.0,
+      "normalized_total_ddp": 3120000.0,
+      "arithmetic_consistent": true,
+      "incoterms": "DDP Project Site (Ashburn, VA)",
+      "incoterms_status": "CONFIRMED",
+      "warranty_months": 36,
+      "warranty_status": "CONFIRMED",
+      "bid_validity_days": 120,
+      "quoted_lead_time_weeks": 26.0,
+      "estimated_additions": [
+        {
+          "item": "Optional Wireless Busbar Sensors (OPT-01)",
+          "amount": 38500.0,
+          "status": "ESTIMATED"
+        }
+      ],
+      "conflicts": [],
+      "missing_items": [],
+      "overall_status": "CONFIRMED"
+    }
+  ]
+}

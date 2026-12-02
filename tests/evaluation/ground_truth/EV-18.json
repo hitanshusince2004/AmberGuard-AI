@@ -1,0 +1,15 @@
+{
+  "case_id": "EV-18",
+  "category": "partial_agent_failure",
+  "title": "Partial Failure Isolation When Schedule Artifact Is Missing",
+  "expected": {
+    "workflow_status": "PARTIAL_FAILURE",
+    "package_integrity_status": "PARTIAL_AGENT_FAILURE",
+    "failed_step": "schedule_risk",
+    "completed_steps": [
+      "bid_intelligence",
+      "technical_compliance"
+    ],
+    "winner": null
+  }
+}

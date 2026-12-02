@@ -1,0 +1,25 @@
+{
+  "case_id": "EV-08",
+  "category": "engineering_unit_conversions",
+  "title": "Cross-Unit Engineering Normalization Passing All Specs",
+  "expected": {
+    "vendors_tech": {
+      "VND-H10": {
+        "eligible": true,
+        "mandatory_passed": 7,
+        "mandatory_failed": 0,
+        "mandatory_unverified": 0,
+        "normalized_expected_values": {
+          "REQ-H-01": 15000.0,
+          "REQ-H-02": 2500.0,
+          "REQ-H-03": 65.0,
+          "REQ-H-05": 115.0
+        }
+      }
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H10"
+    }
+  }
+}

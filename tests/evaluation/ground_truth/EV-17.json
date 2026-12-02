@@ -1,0 +1,11 @@
+{
+  "case_id": "EV-17",
+  "category": "document_revision_staleness",
+  "title": "Quotation v2 Supersedes v1, Triggers Staleness, Then Recovers on Re-Run",
+  "expected": {
+    "v1_exposure": 1150000.0,
+    "stale_status": "STALE_NEEDS_RERUN",
+    "stale_rec_status": "NO_RECOMMENDATION_STALE_OR_PARTIAL",
+    "v2_exposure": 1275000.0
+  }
+}

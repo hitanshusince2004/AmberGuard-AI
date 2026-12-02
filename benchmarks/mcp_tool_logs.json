@@ -1,0 +1,425 @@
+[
+  {
+    "timestamp_utc": "2026-12-02T04:01:27.731507+00:00",
+    "tool": "analyze_vendor_bids",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 276.71,
+    "status": "ok",
+    "summary": {
+      "run_id": "bidrun_92c150f3bd23"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:27.826406+00:00",
+    "tool": "audit_technical_compliance",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 92.59,
+    "status": "ok",
+    "summary": {
+      "run_id": "techrun_869684845c7b"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:27.935988+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 108.15,
+    "status": "ok",
+    "summary": {
+      "run_id": "schedrun_cdfb296b72f7",
+      "graph_valid": true
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.001438+00:00",
+    "tool": "generate_procurement_recommendation",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 64.23,
+    "status": "ok",
+    "summary": {
+      "run_id": "decrun_5191bac9374a",
+      "recommendation_status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "recommended_vendor_id": "VND-001"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.023536+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "doc_85dfedaac47b",
+      "query_text": "13.8 kV"
+    },
+    "latency_ms": 21.89,
+    "status": "ok",
+    "summary": {
+      "match_count": 1
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.110172+00:00",
+    "tool": "analyze_vendor_bids",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 86.89,
+    "status": "ok",
+    "summary": {
+      "run_id": "bidrun_7994ff6ebdb2"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.196228+00:00",
+    "tool": "audit_technical_compliance",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 84.45,
+    "status": "ok",
+    "summary": {
+      "run_id": "techrun_908bde109845"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.297945+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 99.48,
+    "status": "ok",
+    "summary": {
+      "run_id": "schedrun_c915e8e73ab1",
+      "graph_valid": true
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.357933+00:00",
+    "tool": "generate_procurement_recommendation",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 59.75,
+    "status": "ok",
+    "summary": {
+      "run_id": "decrun_c81ae5c484fb",
+      "recommendation_status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "recommended_vendor_id": "VND-001"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.376496+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "doc_85dfedaac47b",
+      "query_text": "13.8 kV"
+    },
+    "latency_ms": 18.15,
+    "status": "ok",
+    "summary": {
+      "match_count": 1
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.463513+00:00",
+    "tool": "analyze_vendor_bids",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 86.97,
+    "status": "ok",
+    "summary": {
+      "run_id": "bidrun_fc065a899275"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.552988+00:00",
+    "tool": "audit_technical_compliance",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 87.51,
+    "status": "ok",
+    "summary": {
+      "run_id": "techrun_d8bdf367fb0a"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.661908+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 107.04,
+    "status": "ok",
+    "summary": {
+      "run_id": "schedrun_4b22b0159809",
+      "graph_valid": true
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.725409+00:00",
+    "tool": "generate_procurement_recommendation",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 62.98,
+    "status": "ok",
+    "summary": {
+      "run_id": "decrun_8a8743a9297a",
+      "recommendation_status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "recommended_vendor_id": "VND-001"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.744971+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "doc_85dfedaac47b",
+      "query_text": "13.8 kV"
+    },
+    "latency_ms": 18.84,
+    "status": "ok",
+    "summary": {
+      "match_count": 1
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.834646+00:00",
+    "tool": "analyze_vendor_bids",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 88.97,
+    "status": "ok",
+    "summary": {
+      "run_id": "bidrun_249eb2d02376"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:28.923166+00:00",
+    "tool": "audit_technical_compliance",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 87.69,
+    "status": "ok",
+    "summary": {
+      "run_id": "techrun_4a8d2e364c21"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.029428+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 104.51,
+    "status": "ok",
+    "summary": {
+      "run_id": "schedrun_ba988c0f99b4",
+      "graph_valid": true
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.091237+00:00",
+    "tool": "generate_procurement_recommendation",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 60.54,
+    "status": "ok",
+    "summary": {
+      "run_id": "decrun_9ca08e1047ce",
+      "recommendation_status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "recommended_vendor_id": "VND-001"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.108576+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "doc_85dfedaac47b",
+      "query_text": "13.8 kV"
+    },
+    "latency_ms": 17.04,
+    "status": "ok",
+    "summary": {
+      "match_count": 1
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.191560+00:00",
+    "tool": "analyze_vendor_bids",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 82.67,
+    "status": "ok",
+    "summary": {
+      "run_id": "bidrun_11b476be4a9c"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.278622+00:00",
+    "tool": "audit_technical_compliance",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 84.99,
+    "status": "ok",
+    "summary": {
+      "run_id": "techrun_6cc003ac1d4b"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.380999+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 101.28,
+    "status": "ok",
+    "summary": {
+      "run_id": "schedrun_f1f66e3ad2fd",
+      "graph_valid": true
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.443134+00:00",
+    "tool": "generate_procurement_recommendation",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 61.39,
+    "status": "ok",
+    "summary": {
+      "run_id": "decrun_d490a7bcfd12",
+      "recommendation_status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "recommended_vendor_id": "VND-001"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.462545+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "doc_85dfedaac47b",
+      "query_text": "13.8 kV"
+    },
+    "latency_ms": 18.55,
+    "status": "ok",
+    "summary": {
+      "match_count": 1
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.555762+00:00",
+    "tool": "analyze_vendor_bids",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 92.5,
+    "status": "ok",
+    "summary": {
+      "run_id": "bidrun_f717f847cc88"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.646363+00:00",
+    "tool": "audit_technical_compliance",
+    "arguments": {
+      "project_id": "bench-swg-pkg"
+    },
+    "latency_ms": 89.55,
+    "status": "ok",
+    "summary": {
+      "run_id": "techrun_3c85b3915519"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.745491+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 96.84,
+    "status": "ok",
+    "summary": {
+      "run_id": "schedrun_6925a712400a",
+      "graph_valid": true
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.804694+00:00",
+    "tool": "generate_procurement_recommendation",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": 20000.0
+    },
+    "latency_ms": 58.99,
+    "status": "ok",
+    "summary": {
+      "run_id": "decrun_961d49a0049f",
+      "recommendation_status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "recommended_vendor_id": "VND-001"
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.823177+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "doc_85dfedaac47b",
+      "query_text": "13.8 kV"
+    },
+    "latency_ms": 17.17,
+    "status": "ok",
+    "summary": {
+      "match_count": 1
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.833186+00:00",
+    "tool": "analyze_schedule_risk",
+    "arguments": {
+      "project_id": "bench-swg-pkg",
+      "daily_delay_cost_usd": -100.0
+    },
+    "latency_ms": 10.61,
+    "status": "error_handled",
+    "summary": {
+      "error_code": "SCHEDULE_RISK_FAILED",
+      "detail": "daily_delay_cost_usd must be a finite non-negative number."
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-02T04:01:29.845204+00:00",
+    "tool": "retrieve_source_evidence",
+    "arguments": {
+      "document_id": "nonexistent_doc_999"
+    },
+    "latency_ms": 12.18,
+    "status": "error_handled",
+    "summary": {
+      "error_code": "DOCUMENT_NOT_FOUND",
+      "detail": "No extracted artifact found for document_id 'nonexistent_doc_999'."
+    }
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "target_completion_day": 145,
+  "calendar_unit": "calendar_days",
+  "tasks": [
+    {
+      "task_id": "J1",
+      "wbs_code": "1.0",
+      "name": "Notice to Proceed",
+      "duration_days": 0
+    },
+    {
+      "task_id": "J2",
+      "wbs_code": "2.0",
+      "name": "Civil Building Structure",
+      "duration_days": 110,
+      "predecessors": [
+        "J1"
+      ]
+    },
+    {
+      "task_id": "J3",
+      "wbs_code": "2.1",
+      "name": "Architectural Finishing",
+      "duration_days": 20,
+      "predecessors": [
+        {
+          "predecessor_id": "J2",
+          "dependency_type": "SS",
+          "lag_days": 95
+        }
+      ]
+    },
+    {
+      "task_id": "J4",
+      "wbs_code": "3.0",
+      "name": "UPS & Switchgear Freight Delivery",
+      "duration_days": 90,
+      "predecessors": [
+        "J1"
+      ],
+      "equipment_ref": "SWB-480V",
+      "is_delivery_milestone": true
+    },
+    {
+      "task_id": "J5",
+      "wbs_code": "3.1",
+      "name": "Electrical Installation",
+      "duration_days": 15,
+      "predecessors": [
+        "J2",
+        "J4"
+      ]
+    },
+    {
+      "task_id": "J6",
+      "wbs_code": "3.2",
+      "name": "Integrated Load Bank Testing",
+      "duration_days": 12,
+      "predecessors": [
+        "J3",
+        "J5"
+      ]
+    }
+  ]
+}

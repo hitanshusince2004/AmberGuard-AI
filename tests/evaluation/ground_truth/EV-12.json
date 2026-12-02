@@ -1,0 +1,28 @@
+{
+  "case_id": "EV-12",
+  "category": "schedule_exposure_tradeoff",
+  "title": "Higher Base Bidder Achieves Lower Total Procurement Exposure",
+  "expected": {
+    "schedule_simulations": {
+      "VND-H15": {
+        "revised_duration": 160,
+        "baseline_slip": 30,
+        "target_overrun": 25,
+        "overrun_exposure": 500000.0,
+        "cp_shifted": true
+      },
+      "VND-H16": {
+        "revised_duration": 130,
+        "baseline_slip": 0,
+        "target_overrun": 0,
+        "overrun_exposure": 0.0,
+        "cp_shifted": false
+      }
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H16",
+      "winner_exposure": 1620000.0
+    }
+  }
+}

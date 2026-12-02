@@ -1,0 +1,26 @@
+{
+  "case_id": "EV-11",
+  "category": "conflicting_tech_and_human_clarification",
+  "title": "Conflicting Tech Claims + Verified Clarification Recalculation",
+  "expected": {
+    "vendors_tech": {
+      "VND-H14": {
+        "eligible": false,
+        "mandatory_conflicting": 1,
+        "conflicting_req_id": "REQ-H-03"
+      }
+    },
+    "decision_before_review": {
+      "status": "NO_RECOMMENDATION_NO_ELIGIBLE_VENDOR",
+      "winner": null
+    },
+    "human_review_clarification": {
+      "vendor_id": "VND-H14",
+      "target_type": "TECHNICAL_SPEC_VERIFICATION",
+      "target_key": "REQ-H-03",
+      "corrected_value": "50 kA 1s",
+      "supporting_quote": "confirmed 50 kA 1s per UL test report",
+      "post_review_winner": "VND-H14"
+    }
+  }
+}

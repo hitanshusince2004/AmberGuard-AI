@@ -1,0 +1,22 @@
+{
+  "case_id": "EV-13",
+  "category": "float_absorption",
+  "title": "Equipment Delivery Slip Absorbed by Non-Critical Branch Float",
+  "expected": {
+    "schedule_simulations": {
+      "VND-H17": {
+        "deliv_delta": 18,
+        "absorbed_float": 18,
+        "baseline_slip": 0,
+        "target_overrun": 0,
+        "overrun_exposure": 0.0,
+        "revised_duration": 130
+      }
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H17",
+      "winner_exposure": 1300000.0
+    }
+  }
+}

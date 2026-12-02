@@ -1,0 +1,12 @@
+{
+  "case_id": "EV-16",
+  "category": "all_vendors_ineligible",
+  "title": "Zero Eligible Vendors Returns Explicit No-Recommendation",
+  "expected": {
+    "decision": {
+      "status": "NO_RECOMMENDATION_NO_ELIGIBLE_VENDOR",
+      "winner": null,
+      "workflow_status": "COMPLETED_WITH_BLOCKERS"
+    }
+  }
+}

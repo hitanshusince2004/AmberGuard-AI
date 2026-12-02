@@ -1,0 +1,12 @@
+{
+  "case_id": "EV-15",
+  "category": "missing_daily_delay_cost",
+  "title": "Unknown Daily Delay Cost Prevents False Winner Selection",
+  "expected": {
+    "decision": {
+      "status": "NO_RECOMMENDATION_INSUFFICIENT_EVIDENCE",
+      "winner": null,
+      "schedule_exposure_status_H19": "UNKNOWN_DAILY_DELAY_COST"
+    }
+  }
+}

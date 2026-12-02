@@ -1,0 +1,177 @@
+{
+  "project_id": "dc-ph2-swg-2026",
+  "positive_checks": [
+    {
+      "probe_id": "meridian_quotation",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/meridian_switchgear/quotation.pdf",
+      "expected_numeric_or_key": "2,845,000.00",
+      "citation": {
+        "citation_id": "cit_meridian_quotation_p1_1",
+        "document_id": "meridian_quotation",
+        "document_name": "quotation.pdf",
+        "page_number": 1,
+        "bbox": {
+          "x0": 137.66,
+          "y0": 108.11,
+          "x1": 328.4,
+          "y1": 120.75,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_space": "pdf_points_top_left"
+        },
+        "quoted_text": "$2,845,000.00",
+        "section_or_table": null,
+        "extraction_source": "pymupdf",
+        "text_sha256": "b4ea0ee18768221a89fdde53fc801b3668313abc750aa41dd284fd3e476a41f3",
+        "verified": true,
+        "verification_score": 1.0
+      }
+    },
+    {
+      "probe_id": "meridian_tech",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/meridian_switchgear/technical_submittal.pdf",
+      "expected_numeric_or_key": "40 kA",
+      "citation": {
+        "citation_id": "cit_meridian_tech_p1_1",
+        "document_id": "meridian_tech",
+        "document_name": "technical_submittal.pdf",
+        "page_number": 1,
+        "bbox": {
+          "x0": 231.0,
+          "y0": 154.68,
+          "x1": 382.3,
+          "y1": 165.95,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_space": "pdf_points_top_left"
+        },
+        "quoted_text": "40 kA symmetrical",
+        "section_or_table": null,
+        "extraction_source": "pdfplumber",
+        "text_sha256": "fd41051e3bb7e02cb9b335d33498cd3c635a0414b55aef6cdda04d064eb8a6e0",
+        "verified": true,
+        "verification_score": 1.0
+      }
+    },
+    {
+      "probe_id": "apex_quotation",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/apex_power_systems/quotation.pdf",
+      "expected_numeric_or_key": "12-month",
+      "citation": {
+        "citation_id": "cit_apex_quotation_p3_1",
+        "document_id": "apex_quotation",
+        "document_name": "quotation.pdf",
+        "page_number": 3,
+        "bbox": {
+          "x0": 52.8,
+          "y0": 76.11,
+          "x1": 554.93,
+          "y1": 153.75,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_space": "pdf_points_top_left"
+        },
+        "quoted_text": "12-month factory warranty",
+        "section_or_table": null,
+        "extraction_source": "pymupdf",
+        "text_sha256": "3c2be913b6c0cb45f2e5aa83c002f94847e579b370e3fbfd472ebeca0e821672",
+        "verified": true,
+        "verification_score": 1.0
+      }
+    },
+    {
+      "probe_id": "apex_tech",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/apex_power_systems/technical_submittal.pdf",
+      "expected_numeric_or_key": "Aluminum",
+      "citation": {
+        "citation_id": "cit_apex_tech_p1_1",
+        "document_id": "apex_tech",
+        "document_name": "technical_submittal.pdf",
+        "page_number": 1,
+        "bbox": {
+          "x0": 231.0,
+          "y0": 247.68,
+          "x1": 394.12,
+          "y1": 258.95,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_space": "pdf_points_top_left"
+        },
+        "quoted_text": "Aluminum (Al) windings",
+        "section_or_table": null,
+        "extraction_source": "pdfplumber",
+        "text_sha256": "dd467e91eb1b7e1b24fc05d7757142bb134920add3b972ffd1aae991f5620650",
+        "verified": true,
+        "verification_score": 1.0
+      }
+    },
+    {
+      "probe_id": "solstice_quotation",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/solstice_electrical_works/quotation.pdf",
+      "expected_numeric_or_key": "182",
+      "citation": {
+        "citation_id": "cit_solstice_quotation_p3_1",
+        "document_id": "solstice_quotation",
+        "document_name": "quotation.pdf",
+        "page_number": 3,
+        "bbox": {
+          "x0": 52.8,
+          "y0": 89.11,
+          "x1": 263.44,
+          "y1": 101.75,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_space": "pdf_points_top_left"
+        },
+        "quoted_text": "26 weeks (182 calendar days)",
+        "section_or_table": null,
+        "extraction_source": "pymupdf",
+        "text_sha256": "2850fa3a6b50e258b114db0a49136498332a1d50904bc753b8b91dae6be22745",
+        "verified": true,
+        "verification_score": 1.0
+      }
+    },
+    {
+      "probe_id": "solstice_tech",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/solstice_electrical_works/technical_submittal.pdf",
+      "expected_numeric_or_key": "50 kA",
+      "citation": {
+        "citation_id": "cit_solstice_tech_p1_1",
+        "document_id": "solstice_tech",
+        "document_name": "technical_submittal.pdf",
+        "page_number": 1,
+        "bbox": {
+          "x0": 231.0,
+          "y0": 154.68,
+          "x1": 413.75,
+          "y1": 165.95,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_space": "pdf_points_top_left"
+        },
+        "quoted_text": "50 kA symmetrical",
+        "section_or_table": null,
+        "extraction_source": "pdfplumber",
+        "text_sha256": "340795ebf300e4bc5f40acaf27535766e6c1e7fa9883a1b2dbe85695e26ca6e0",
+        "verified": true,
+        "verification_score": 1.0
+      }
+    }
+  ],
+  "negative_checks": [
+    {
+      "probe_id": "fabricated_quote",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/apex_power_systems/technical_submittal.pdf",
+      "page_number": 1,
+      "quoted_text": "80 kA symmetrical withstand certified for 3 seconds",
+      "expected_outcome": "UNVERIFIED_MISSING_QUOTE"
+    },
+    {
+      "probe_id": "wrong_page_citation",
+      "relative_pdf_path": "data/synthetic/dc_switchgear_pkg/vendors/meridian_switchgear/quotation.pdf",
+      "page_number": 1,
+      "quoted_text": "No unresolved commercial deviations or hidden exclusions",
+      "expected_outcome": "MISMATCHED_PAGE"
+    }
+  ]
+}

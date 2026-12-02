@@ -1,0 +1,57 @@
+{
+  "case_id": "EV-01",
+  "category": "clean_multi_format",
+  "title": "Unseen Clean Multi-Format Package (PDF + XLSX Bids)",
+  "expected": {
+    "vendors_bid": {
+      "VND-H01": {
+        "headline": 1420000.0,
+        "confirmed_base": 1420000.0,
+        "est_adj": 0.0,
+        "normalized": 1420000.0,
+        "unknown_count": 0,
+        "hidden_count": 0,
+        "conflict_count": 0
+      },
+      "VND-H02": {
+        "headline": 1510000.0,
+        "confirmed_base": 1510000.0,
+        "est_adj": 0.0,
+        "normalized": 1510000.0,
+        "unknown_count": 0,
+        "hidden_count": 0,
+        "conflict_count": 0
+      }
+    },
+    "vendors_tech": {
+      "VND-H01": {
+        "eligible": true,
+        "mandatory_passed": 7,
+        "mandatory_failed": 0,
+        "mandatory_unverified": 0
+      },
+      "VND-H02": {
+        "eligible": true,
+        "mandatory_passed": 7,
+        "mandatory_failed": 0,
+        "mandatory_unverified": 0
+      }
+    },
+    "schedule_baseline": {
+      "duration": 130,
+      "margin": 5,
+      "critical_path": [
+        "ST-01",
+        "ST-02",
+        "ST-04",
+        "ST-05"
+      ],
+      "deliv_float": 20
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H01",
+      "winner_exposure": 1420000.0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "EV-10",
+  "category": "missing_and_ambiguous_tech",
+  "title": "Missing & Ambiguous Technical Claims Block Auto-Recommendation",
+  "expected": {
+    "vendors_tech": {
+      "VND-H13": {
+        "eligible": false,
+        "eligibility_status": "BLOCKED_UNVERIFIED_MANDATORY",
+        "mandatory_missing": 1,
+        "mandatory_uncertain": 2,
+        "check_classifications": {
+          "REQ-H-02": "MISSING",
+          "REQ-H-03": "UNCERTAIN",
+          "REQ-H-07": "UNCERTAIN"
+        }
+      }
+    },
+    "decision": {
+      "status": "NO_RECOMMENDATION_NO_ELIGIBLE_VENDOR",
+      "winner": null
+    }
+  }
+}

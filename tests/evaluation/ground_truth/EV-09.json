@@ -1,0 +1,31 @@
+{
+  "case_id": "EV-09",
+  "category": "mandatory_tech_failure_blocks_cheap_bid",
+  "title": "Cheapest Vendor Disqualified on Mandatory Tech Gates (IP62/CCA/Voltage)",
+  "expected": {
+    "vendors_tech": {
+      "VND-H11": {
+        "eligible": false,
+        "mandatory_failed": 3,
+        "failed_req_ids": [
+          "REQ-H-01",
+          "REQ-H-04",
+          "REQ-H-06"
+        ]
+      },
+      "VND-H12": {
+        "eligible": true,
+        "mandatory_passed": 7,
+        "mandatory_failed": 0
+      }
+    },
+    "decision": {
+      "status": "RECOMMENDED_VENDOR_IDENTIFIED",
+      "winner": "VND-H12",
+      "disqualified_vendors": [
+        "VND-H11"
+      ],
+      "price_override_blocked_vendor": "VND-H11"
+    }
+  }
+}

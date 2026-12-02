@@ -1,0 +1,23 @@
+{
+  "case_id": "EV-24",
+  "category": "missing_boq_and_xlsx_weeks",
+  "title": "Missing RFQ BOQ Items Flagged & XLSX Week-Duration Schedule Parsed",
+  "expected": {
+    "vendors_bid": {
+      "VND-H29": {
+        "missing_boq_count": 2,
+        "unknown_count": 2,
+        "confirmed_base": 820000.0
+      }
+    },
+    "schedule_baseline": {
+      "duration": 126,
+      "margin": 24,
+      "critical_path": [
+        "XW1",
+        "XW2",
+        "XW4"
+      ]
+    }
+  }
+}

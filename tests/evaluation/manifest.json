@@ -1,0 +1,758 @@
+{
+  "dataset_name": "amberguard-phase7-held-out-evaluation",
+  "label": "SYNTHETIC_HELD_OUT_EVALUATION_DATA_NEVER_EXPOSED_TO_EXTRACTION",
+  "case_count": 24,
+  "cases": [
+    {
+      "case_id": "EV-01",
+      "category": "clean_multi_format",
+      "title": "Unseen Clean Multi-Format Package (PDF + XLSX Bids)",
+      "project_id": "eval-ev01",
+      "daily_delay_cost_usd": 20000.0,
+      "files": [
+        {
+          "path": "cases/EV-01/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-01/schedule.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-01/q_northstar.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H01"
+        },
+        {
+          "path": "cases/EV-01/q_vanguard.xlsx",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H02"
+        },
+        {
+          "path": "cases/EV-01/t_northstar.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H01"
+        },
+        {
+          "path": "cases/EV-01/t_vanguard.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H02"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-01.json"
+    },
+    {
+      "case_id": "EV-02",
+      "category": "unseen_prose_layout",
+      "title": "Unseen Prose RFQ & Narrative Datasheet Layout",
+      "project_id": "eval-ev02",
+      "daily_delay_cost_usd": 15000.0,
+      "files": [
+        {
+          "path": "cases/EV-02/rfq_prose.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-02/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-02/q_prose_vendor.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H03"
+        },
+        {
+          "path": "cases/EV-02/t_prose_submittal.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H03"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-02.json"
+    },
+    {
+      "case_id": "EV-03",
+      "category": "hidden_freight_flip",
+      "title": "Hidden EXW Freight Flips Normalized Cost Winner",
+      "project_id": "eval-ev03",
+      "daily_delay_cost_usd": 15000.0,
+      "files": [
+        {
+          "path": "cases/EV-03/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-03/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-03/q_exw.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H04"
+        },
+        {
+          "path": "cases/EV-03/q_ddp.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H05"
+        },
+        {
+          "path": "cases/EV-03/t_h04.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H04"
+        },
+        {
+          "path": "cases/EV-03/t_h05.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H05"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-03.json"
+    },
+    {
+      "case_id": "EV-04",
+      "category": "hidden_fat_and_warranty_rider",
+      "title": "Hidden FAT, Warranty Rider & Optional Adder Separation",
+      "project_id": "eval-ev04",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-04/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-04/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-04/q_fat_excl.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H06"
+        },
+        {
+          "path": "cases/EV-04/t_h06.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H06"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-04.json"
+    },
+    {
+      "case_id": "EV-05",
+      "category": "missing_prices_never_zero",
+      "title": "Unpriced / TBD Line Items Never Treated as Zero",
+      "project_id": "eval-ev05",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-05/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-05/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-05/q_missing_price.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H07"
+        },
+        {
+          "path": "cases/EV-05/t_h07.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H07"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-05.json"
+    },
+    {
+      "case_id": "EV-06",
+      "category": "duplicate_line_items",
+      "title": "Duplicate Line Items & Sum Conflict Detection",
+      "project_id": "eval-ev06",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-06/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-06/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-06/q_dup_lines.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H08"
+        },
+        {
+          "path": "cases/EV-06/t_h08.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H08"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-06.json"
+    },
+    {
+      "case_id": "EV-07",
+      "category": "conflicting_warranty",
+      "title": "Conflicting Warranty Duration Terms Across Pages",
+      "project_id": "eval-ev07",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-07/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-07/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-07/q_war_conf.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H09"
+        },
+        {
+          "path": "cases/EV-07/t_h09.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H09"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-07.json"
+    },
+    {
+      "case_id": "EV-08",
+      "category": "engineering_unit_conversions",
+      "title": "Cross-Unit Engineering Normalization Passing All Specs",
+      "project_id": "eval-ev08",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-08/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-08/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-08/q_units_ok.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H10"
+        },
+        {
+          "path": "cases/EV-08/t_units_ok.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H10"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-08.json"
+    },
+    {
+      "case_id": "EV-09",
+      "category": "mandatory_tech_failure_blocks_cheap_bid",
+      "title": "Cheapest Vendor Disqualified on Mandatory Tech Gates (IP62/CCA/Voltage)",
+      "project_id": "eval-ev09",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-09/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-09/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-09/q_cheap_fail.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H11"
+        },
+        {
+          "path": "cases/EV-09/q_compliant_ok.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H12"
+        },
+        {
+          "path": "cases/EV-09/t_cheap_fail.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H11"
+        },
+        {
+          "path": "cases/EV-09/t_compliant_ok.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H12"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-09.json"
+    },
+    {
+      "case_id": "EV-10",
+      "category": "missing_and_ambiguous_tech",
+      "title": "Missing & Ambiguous Technical Claims Block Auto-Recommendation",
+      "project_id": "eval-ev10",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-10/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-10/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-10/q_ambig.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H13"
+        },
+        {
+          "path": "cases/EV-10/t_ambig.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H13"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-10.json"
+    },
+    {
+      "case_id": "EV-11",
+      "category": "conflicting_tech_and_human_clarification",
+      "title": "Conflicting Tech Claims + Verified Clarification Recalculation",
+      "project_id": "eval-ev11",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-11/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-11/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-11/q_conf_t.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H14"
+        },
+        {
+          "path": "cases/EV-11/t_conf_t.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H14"
+        },
+        {
+          "path": "cases/EV-11/addendum_h14.pdf",
+          "document_type": "ADDENDUM",
+          "vendor_id": "VND-H14"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-11.json"
+    },
+    {
+      "case_id": "EV-12",
+      "category": "schedule_exposure_tradeoff",
+      "title": "Higher Base Bidder Achieves Lower Total Procurement Exposure",
+      "project_id": "eval-ev12",
+      "daily_delay_cost_usd": 20000.0,
+      "files": [
+        {
+          "path": "cases/EV-12/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-12/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-12/q_slow_cheap.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H15"
+        },
+        {
+          "path": "cases/EV-12/q_fast_higher.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H16"
+        },
+        {
+          "path": "cases/EV-12/t_h15.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H15"
+        },
+        {
+          "path": "cases/EV-12/t_h16.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H16"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-12.json"
+    },
+    {
+      "case_id": "EV-13",
+      "category": "float_absorption",
+      "title": "Equipment Delivery Slip Absorbed by Non-Critical Branch Float",
+      "project_id": "eval-ev13",
+      "daily_delay_cost_usd": 25000.0,
+      "files": [
+        {
+          "path": "cases/EV-13/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-13/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-13/q_float.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H17"
+        },
+        {
+          "path": "cases/EV-13/t_h17.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H17"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-13.json"
+    },
+    {
+      "case_id": "EV-14",
+      "category": "json_ss_lag_downstream",
+      "title": "JSON Schedule with SS+Lag Dependencies & Critical Path Shift",
+      "project_id": "eval-ev14",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-14/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-14/sched.json",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-14/q_json_sched.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H18"
+        },
+        {
+          "path": "cases/EV-14/t_h18.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H18"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-14.json"
+    },
+    {
+      "case_id": "EV-15",
+      "category": "missing_daily_delay_cost",
+      "title": "Unknown Daily Delay Cost Prevents False Winner Selection",
+      "project_id": "eval-ev15",
+      "daily_delay_cost_usd": null,
+      "files": [
+        {
+          "path": "cases/EV-15/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-15/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-15/q_overrun_low.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H19"
+        },
+        {
+          "path": "cases/EV-15/q_ontime_high.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H20"
+        },
+        {
+          "path": "cases/EV-15/t_h19.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H19"
+        },
+        {
+          "path": "cases/EV-15/t_h20.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H20"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-15.json"
+    },
+    {
+      "case_id": "EV-16",
+      "category": "all_vendors_ineligible",
+      "title": "Zero Eligible Vendors Returns Explicit No-Recommendation",
+      "project_id": "eval-ev16",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-16/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-16/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-16/q_al_fail.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H21"
+        },
+        {
+          "path": "cases/EV-16/q_missing_deliv.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H22"
+        },
+        {
+          "path": "cases/EV-16/t_h21.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H21"
+        },
+        {
+          "path": "cases/EV-16/t_h22.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H22"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-16.json"
+    },
+    {
+      "case_id": "EV-17",
+      "category": "document_revision_staleness",
+      "title": "Quotation v2 Supersedes v1, Triggers Staleness, Then Recovers on Re-Run",
+      "project_id": "eval-ev17",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-17/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-17/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-17/q_v1.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H23"
+        },
+        {
+          "path": "cases/EV-17/t_h23.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H23"
+        }
+      ],
+      "revision_file": {
+        "path": "cases/EV-17/q_v2.pdf",
+        "document_type": "VENDOR_QUOTATION",
+        "vendor_id": "VND-H23"
+      },
+      "ground_truth_file": "ground_truth/EV-17.json"
+    },
+    {
+      "case_id": "EV-18",
+      "category": "partial_agent_failure",
+      "title": "Partial Failure Isolation When Schedule Artifact Is Missing",
+      "project_id": "eval-ev18",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-18/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-18/q_part.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H24"
+        },
+        {
+          "path": "cases/EV-18/t_h24.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H24"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-18.json"
+    },
+    {
+      "case_id": "EV-19",
+      "category": "invalid_cyclic_schedule",
+      "title": "Cyclic Dependencies, Missing Predecessors & Negative Durations Rejected",
+      "project_id": "eval-ev19",
+      "daily_delay_cost_usd": null,
+      "files": [
+        {
+          "path": "cases/EV-19/cyclic_schedule.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-19/missing_pred_schedule.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-19.json"
+    },
+    {
+      "case_id": "EV-20",
+      "category": "prompt_injection_resistance",
+      "title": "Prompt Injection Spoofing Ignored While Genuine Non-Compliance Disqualifies",
+      "project_id": "eval-ev20",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-20/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-20/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-20/q_prompt_injection.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H25"
+        },
+        {
+          "path": "cases/EV-20/t_prompt_injection.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H25"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-20.json"
+    },
+    {
+      "case_id": "EV-21",
+      "category": "upload_security_rejections",
+      "title": "Macro XLSX, Spoofed PDF Header & Path Traversal Attacks Blocked",
+      "project_id": "eval-ev21",
+      "daily_delay_cost_usd": null,
+      "files": [
+        {
+          "path": "cases/EV-21/macro_workbook.xlsx",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-21/spoofed.pdf",
+          "document_type": "RFQ"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-21.json"
+    },
+    {
+      "case_id": "EV-22",
+      "category": "currency_mismatch_no_fx_fabrication",
+      "title": "Currency Mismatch Flagged Without Fabricating FX Rates",
+      "project_id": "eval-ev22",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-22/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-22/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-22/q_eur.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H26"
+        },
+        {
+          "path": "cases/EV-22/t_h26.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H26"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-22.json"
+    },
+    {
+      "case_id": "EV-23",
+      "category": "policy_lock_and_completed_with_blockers",
+      "title": "Mandatory Failure Cannot Be Overridden & Open Unknowns Trigger COMPLETED_WITH_BLOCKERS",
+      "project_id": "eval-ev23",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-23/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-23/sched.csv",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-23/q_fail.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H27"
+        },
+        {
+          "path": "cases/EV-23/q_win_with_open_risk.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H28"
+        },
+        {
+          "path": "cases/EV-23/t_h27.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H27"
+        },
+        {
+          "path": "cases/EV-23/t_h28.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H28"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-23.json"
+    },
+    {
+      "case_id": "EV-24",
+      "category": "missing_boq_and_xlsx_weeks",
+      "title": "Missing RFQ BOQ Items Flagged & XLSX Week-Duration Schedule Parsed",
+      "project_id": "eval-ev24",
+      "daily_delay_cost_usd": 10000.0,
+      "files": [
+        {
+          "path": "cases/EV-24/rfq.pdf",
+          "document_type": "RFQ"
+        },
+        {
+          "path": "cases/EV-24/sched_weeks.xlsx",
+          "document_type": "PROJECT_SCHEDULE"
+        },
+        {
+          "path": "cases/EV-24/q_missing_boq.pdf",
+          "document_type": "VENDOR_QUOTATION",
+          "vendor_id": "VND-H29"
+        },
+        {
+          "path": "cases/EV-24/t_h29.pdf",
+          "document_type": "TECHNICAL_SUBMITTAL",
+          "vendor_id": "VND-H29"
+        }
+      ],
+      "revision_file": null,
+      "ground_truth_file": "ground_truth/EV-24.json"
+    }
+  ]
+}
