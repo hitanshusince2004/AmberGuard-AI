@@ -53,7 +53,9 @@ from app.services.technical_extractor import (
     parse_rfq_technical_requirements,
 )
 from app.services.unit_normalizer import (
+    NEMA_SATISFIES,
     extract_normalized_certifications,
+    extract_withstand_duration_s,
     normalize_for_parameter,
 )
 
@@ -247,15 +249,29 @@ def _evaluate_requirement_claim(
     rule_name = "deterministic_unit_comparison"
     explanation = ""
 
-    # 1. Enclosure / Arc-Resistant class check (checked before generic numeric rank branch)
+    # 1. Enclosure / Arc-Resistant class check (explicit superset/compatibility rules; never coerce incompatible classes)
     if norm_exp.dimension == "enclosure_rating":
         rule_name = "enclosure_class_comparison"
-        if norm_prop.dimension == "enclosure_rating" and norm_prop.normalized_label:
-            if (norm_exp.normalized_label or "").startswith("ARC_TYPE_"):
-                passed = norm_prop.normalized_label == norm_exp.normalized_label
+        exp_lbl = norm_exp.normalized_label or ""
+        prop_lbl = norm_prop.normalized_label or ""
+        if norm_prop.dimension == "enclosure_rating" and prop_lbl:
+            if exp_lbl.startswith("ARC_TYPE_") and prop_lbl.startswith("ARC_TYPE_"):
+                passed = prop_lbl == exp_lbl
                 explanation = (
-                    f"Normalized enclosure rating '{norm_prop.normalized_label}' "
-                    f"{'satisfies' if passed else 'does not meet'} required '{norm_exp.normalized_label}'."
+                    f"Normalized arc-resistant rating '{prop_lbl}' "
+                    f"{'satisfies' if passed else 'does not meet'} required '{exp_lbl}'."
+                )
+            elif exp_lbl.startswith("ARC_TYPE_") != prop_lbl.startswith("ARC_TYPE_"):
+                passed = None
+                explanation = (
+                    f"Enclosure attribute '{prop_lbl}' measures a different protection domain than "
+                    f"required '{exp_lbl}'; cross-category comparison requires engineering review."
+                )
+            elif norm_exp.canonical_unit == "ip_partial" or norm_prop.canonical_unit == "ip_partial":
+                passed = None
+                explanation = (
+                    f"Enclosure rating '{prop_lbl}' against '{exp_lbl}' contains an unrated 'X' axis; "
+                    "cannot auto-pass and requires engineering review."
                 )
             elif (
                 norm_exp.canonical_unit == "ip_code"
@@ -267,35 +283,46 @@ def _evaluate_requirement_claim(
                 prop_solid, prop_liquid = divmod(int(norm_prop.numeric_value), 10)
                 passed = prop_solid >= exp_solid and prop_liquid >= exp_liquid
                 explanation = (
-                    f"IEC {norm_prop.normalized_label} (solids={prop_solid}, liquid={prop_liquid}) "
+                    f"IEC {prop_lbl} (solids={prop_solid}, liquid={prop_liquid}) "
                     f"{'satisfies' if passed else 'does not meet'} required "
-                    f"{norm_exp.normalized_label} (solids>={exp_solid}, liquid>={exp_liquid})."
+                    f"{exp_lbl} (solids>={exp_solid}, liquid>={exp_liquid})."
                 )
             elif (
-                norm_exp.numeric_value is not None
-                and norm_prop.numeric_value is not None
-                and norm_exp.canonical_unit == norm_prop.canonical_unit
+                norm_exp.canonical_unit == "nema_rank"
+                and norm_prop.canonical_unit == "nema_rank"
             ):
-                passed = norm_prop.numeric_value >= norm_exp.numeric_value
-                explanation = (
-                    f"Normalized enclosure rating '{norm_prop.normalized_label}' "
-                    f"{'satisfies' if passed else 'does not meet'} required '{norm_exp.normalized_label}'."
-                )
+                if prop_lbl == exp_lbl or exp_lbl in NEMA_SATISFIES.get(prop_lbl, set()):
+                    passed = True
+                    explanation = (
+                        f"Normalized NEMA rating '{prop_lbl}' satisfies required '{exp_lbl}'."
+                    )
+                elif prop_lbl in NEMA_SATISFIES.get(exp_lbl, set()):
+                    passed = False
+                    explanation = (
+                        f"Normalized NEMA rating '{prop_lbl}' is a lower environmental class than "
+                        f"required '{exp_lbl}'."
+                    )
+                else:
+                    passed = None
+                    explanation = (
+                        f"NEMA '{prop_lbl}' and required '{exp_lbl}' protect against non-overlapping "
+                        "indoor/outdoor hazards and cannot be auto-substituted; requires engineering review."
+                    )
             elif norm_exp.canonical_unit != norm_prop.canonical_unit:
                 passed = None
                 explanation = (
-                    f"Enclosure rating '{norm_prop.normalized_label}' uses a different standard "
-                    f"than required '{norm_exp.normalized_label}'; cross-standard equivalence requires engineering review."
+                    f"Enclosure rating '{prop_lbl}' uses a different standard than required "
+                    f"'{exp_lbl}'; IP and NEMA ratings are not universally interchangeable and require engineering review."
                 )
             else:
-                passed = norm_prop.normalized_label == norm_exp.normalized_label
+                passed = prop_lbl == exp_lbl
                 explanation = (
-                    f"Normalized enclosure rating '{norm_prop.normalized_label}' "
-                    f"{'satisfies' if passed else 'does not meet'} required '{norm_exp.normalized_label}'."
+                    f"Normalized enclosure rating '{prop_lbl}' "
+                    f"{'satisfies' if passed else 'does not meet'} required '{exp_lbl}'."
                 )
         else:
             passed = None
-            explanation = f"Enclosure rating '{claim.proposed_raw}' could not be matched to '{norm_exp.normalized_label}'."
+            explanation = f"Enclosure rating '{claim.proposed_raw}' could not be matched to '{exp_lbl}'."
 
     # 2. Numeric engineering dimension check
     elif (
@@ -327,6 +354,29 @@ def _evaluate_requirement_claim(
                 f"Normalized proposed {prop_val:g} {unit_lbl} {'==' if passed else '!='} "
                 f"required {exp_val:g} {unit_lbl}."
             )
+
+        # If requirement specifies short-time withstand duration (e.g. "40 kA 1s"), enforce duration too
+        if norm_exp.dimension == "short_circuit_ka":
+            exp_dur_s = extract_withstand_duration_s(req.specification_text)
+            prop_dur_s = extract_withstand_duration_s(claim.proposed_raw)
+            if exp_dur_s is not None:
+                if prop_dur_s is not None:
+                    if prop_dur_s < (exp_dur_s - 1e-6):
+                        passed = False
+                        rule_name = f"{rule_name}+withstand_duration_mismatch"
+                        explanation += (
+                            f" Short-time withstand duration {prop_dur_s:g}s is shorter than "
+                            f"required {exp_dur_s:g}s."
+                        )
+                    elif passed:
+                        explanation += f" Withstand duration {prop_dur_s:g}s >= {exp_dur_s:g}s confirmed."
+                elif passed:
+                    passed = None
+                    rule_name = f"{rule_name}+missing_withstand_duration"
+                    explanation += (
+                        f" However, required {exp_dur_s:g}s withstand duration was not explicitly "
+                        "confirmed; routing to human review."
+                    )
 
         # If requirement also specifies K-factor (e.g. K-13), verify it when present in spec
         k_req = re.search(r"\b(K-\d+)\b", req.specification_text, re.IGNORECASE)

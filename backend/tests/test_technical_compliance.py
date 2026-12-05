@@ -22,6 +22,7 @@ from app.schemas.verification import EvidenceVerificationRequest
 from app.services.evidence_verifier import verify_citation
 from app.services.storage import load_extracted_document
 from app.services.unit_normalizer import (
+    extract_withstand_duration_s,
     normalize_current_a,
     normalize_duration_weeks,
     normalize_enclosure_rating,
@@ -334,3 +335,183 @@ def test_technical_compliance_mcp_tool_and_no_vendor_hardcoding(
         txt = path.read_text(encoding="utf-8")
         for lit in forbidden:
             assert lit not in txt, f"Hardcoded vendor literal '{lit}' found in {path}"
+
+
+def test_short_circuit_withstand_duration_mismatch_and_unconfirmed_duration(
+    client: TestClient,
+) -> None:
+    """Short-time withstand duration mismatches must fail and missing duration must route to review."""
+    assert extract_withstand_duration_s("40 kA 1s withstand") == 1.0
+    assert extract_withstand_duration_s("40 kA 500 ms") == 0.5
+    assert extract_withstand_duration_s("40 kA 30 cycles") == 0.5
+    assert extract_withstand_duration_s("40 kA symmetrical") is None
+
+    st = getSampleStyleSheet()
+    rfq_tbl = Table(
+        [
+            ["Req ID", "Category", "Parameter", "Required Specification", "Criticality"],
+            ["REQ-SC-01", "Fault", "Short-Time Withstand", ">= 40 kA 1s", "MANDATORY"],
+        ]
+    )
+    rfq_tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    rfq_pdf = _build_pdf([Paragraph("RFQ-SC-DUR-2026", st["Heading1"]), rfq_tbl])
+
+    # Vendor S1: 40 kA but only 0.5s (50% of required duration -> NON_COMPLIANT)
+    s1_tbl = Table(
+        [
+            ["Req ID", "Parameter", "Proposed Specification", "Reference"],
+            ["REQ-SC-01", "Short-Time Withstand", "40 kA 0.5s short-time withstand", "Sec 2.1"],
+        ]
+    )
+    s1_tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    s1_pdf = _build_pdf(
+        [Paragraph("SUBMITTAL - Vendor: HalfSec Gear Ltd (Vendor ID: VND-SC1)", st["Normal"]), s1_tbl]
+    )
+
+    # Vendor S2: 40 kA symmetrical with no withstand duration stated (-> UNCERTAIN, routes to review)
+    s2_tbl = Table(
+        [
+            ["Req ID", "Parameter", "Proposed Specification", "Reference"],
+            ["REQ-SC-01", "Short-Time Withstand", "40 kA symmetrical rated", "Sec 2.1"],
+        ]
+    )
+    s2_tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    s2_pdf = _build_pdf(
+        [Paragraph("SUBMITTAL - Vendor: Unconfirmed Dur Inc (Vendor ID: VND-SC2)", st["Normal"]), s2_tbl]
+    )
+
+    # Vendor S3: 40 kA 3s (-> COMPLIANT)
+    s3_tbl = Table(
+        [
+            ["Req ID", "Parameter", "Proposed Specification", "Reference"],
+            ["REQ-SC-01", "Short-Time Withstand", "40 kA 3s withstand tested", "Sec 2.1"],
+        ]
+    )
+    s3_tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    s3_pdf = _build_pdf(
+        [Paragraph("SUBMITTAL - Vendor: FullDur Electric (Vendor ID: VND-SC3)", st["Normal"]), s3_tbl]
+    )
+
+    project_id = "sc-duration-regression"
+    assert (
+        client.post(
+            "/api/v1/documents/upload",
+            data={"project_id": project_id, "document_type": "RFQ"},
+            files={"file": ("rfq_sc.pdf", rfq_pdf, "application/pdf")},
+        ).status_code
+        == 201
+    )
+    for fname, blob in (("s1.pdf", s1_pdf), ("s2.pdf", s2_pdf), ("s3.pdf", s3_pdf)):
+        assert (
+            client.post(
+                "/api/v1/documents/upload",
+                data={"project_id": project_id, "document_type": "TECHNICAL_SUBMITTAL"},
+                files={"file": (fname, blob, "application/pdf")},
+            ).status_code
+            == 201
+        )
+
+    resp = client.post(
+        f"/api/v1/projects/{project_id}/technical-compliance/analyze",
+        json={"use_llm_if_configured": False},
+    )
+    assert resp.status_code == 200
+    report = TechnicalComplianceReport.model_validate(resp.json())
+    by_id = {v.vendor_id: v for v in report.vendors}
+
+    v1 = by_id["VND-SC1"]
+    assert v1.checks[0].compliance_state == ComplianceState.NON_COMPLIANT
+    assert v1.checks[0].classification == RequirementClassification.NON_COMPLIANT
+    assert v1.auto_recommendation_blocked is True
+
+    v2 = by_id["VND-SC2"]
+    assert v2.checks[0].compliance_state == ComplianceState.UNKNOWN
+    assert v2.checks[0].classification == RequirementClassification.UNCERTAIN
+    assert v2.checks[0].flag_for_human_review is True
+    assert v2.auto_recommendation_blocked is True
+
+    v3 = by_id["VND-SC3"]
+    assert v3.checks[0].compliance_state == ComplianceState.COMPLIANT
+    assert v3.checks[0].classification == RequirementClassification.COMPLIANT
+    assert v3.auto_recommendation_blocked is False
+
+
+def test_enclosure_classification_unsafe_assumptions_routed_to_review(
+    client: TestClient,
+) -> None:
+    """Incomparable NEMA (12 vs 3R), partial IP (IPX5), and IP-vs-NEMA must never auto-pass."""
+    st = getSampleStyleSheet()
+    rfq_tbl = Table(
+        [
+            ["Req ID", "Category", "Parameter", "Required Specification", "Criticality"],
+            ["REQ-ENC-1", "Enclosure", "Outdoor Rain", "NEMA 3R outdoor enclosure", "MANDATORY"],
+            ["REQ-ENC-2", "Enclosure", "Ingress IP", "IP65 enclosure", "MANDATORY"],
+            ["REQ-ENC-3", "Enclosure", "Corrosion", "NEMA 4X stainless enclosure", "MANDATORY"],
+            ["REQ-ENC-4", "Enclosure", "Washdown", "NEMA 4 enclosure", "MANDATORY"],
+        ]
+    )
+    rfq_tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    rfq_pdf = _build_pdf([Paragraph("RFQ-ENC-2026", st["Heading1"]), rfq_tbl])
+
+    sub_tbl = Table(
+        [
+            ["Req ID", "Parameter", "Proposed Specification", "Reference"],
+            ["REQ-ENC-1", "Outdoor Rain", "NEMA 12 indoor dust-tight enclosure", "Sec 3.1"],
+            ["REQ-ENC-2", "Ingress IP", "IPX5 rated housing", "Sec 3.2"],
+            ["REQ-ENC-3", "Corrosion", "NEMA 4 carbon steel painted enclosure", "Sec 3.3"],
+            ["REQ-ENC-4", "Washdown", "IP65 ingress enclosure", "Sec 3.4"],
+        ]
+    )
+    sub_tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    sub_pdf = _build_pdf(
+        [Paragraph("SUBMITTAL - Vendor: CrossClass Enclosure Co (Vendor ID: VND-ENC1)", st["Normal"]), sub_tbl]
+    )
+
+    project_id = "enclosure-safety-regression"
+    assert (
+        client.post(
+            "/api/v1/documents/upload",
+            data={"project_id": project_id, "document_type": "RFQ"},
+            files={"file": ("rfq_enc.pdf", rfq_pdf, "application/pdf")},
+        ).status_code
+        == 201
+    )
+    assert (
+        client.post(
+            "/api/v1/documents/upload",
+            data={"project_id": project_id, "document_type": "TECHNICAL_SUBMITTAL"},
+            files={"file": ("sub_enc.pdf", sub_pdf, "application/pdf")},
+        ).status_code
+        == 201
+    )
+
+    resp = client.post(
+        f"/api/v1/projects/{project_id}/technical-compliance/analyze",
+        json={"use_llm_if_configured": False},
+    )
+    assert resp.status_code == 200
+    report = TechnicalComplianceReport.model_validate(resp.json())
+    vendor = report.vendors[0]
+    checks = {c.requirement_id: c for c in vendor.checks}
+
+    # NEMA 12 proposed vs NEMA 3R required: incompatible indoor/outdoor hazard -> UNCERTAIN review
+    assert checks["REQ-ENC-1"].compliance_state == ComplianceState.UNKNOWN
+    assert checks["REQ-ENC-1"].classification == RequirementClassification.UNCERTAIN
+    assert checks["REQ-ENC-1"].flag_for_human_review is True
+
+    # IPX5 vs IP65: unrated solid ingress axis -> UNCERTAIN review
+    assert checks["REQ-ENC-2"].compliance_state == ComplianceState.UNKNOWN
+    assert checks["REQ-ENC-2"].classification == RequirementClassification.UNCERTAIN
+    assert checks["REQ-ENC-2"].flag_for_human_review is True
+
+    # NEMA 4 vs NEMA 4X: missing corrosion protection -> strict NON_COMPLIANT
+    assert checks["REQ-ENC-3"].compliance_state == ComplianceState.NON_COMPLIANT
+    assert checks["REQ-ENC-3"].classification == RequirementClassification.NON_COMPLIANT
+
+    # IP65 vs NEMA 4: cross-standard comparison -> NEVER universally interchangeable -> UNCERTAIN review
+    assert checks["REQ-ENC-4"].compliance_state == ComplianceState.UNKNOWN
+    assert checks["REQ-ENC-4"].classification == RequirementClassification.UNCERTAIN
+    assert checks["REQ-ENC-4"].flag_for_human_review is True
+
+    assert vendor.auto_recommendation_blocked is True
+

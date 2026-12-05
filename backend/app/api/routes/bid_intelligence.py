@@ -6,8 +6,8 @@ from typing import Optional
 from fastapi import APIRouter, Body, Depends, HTTPException, Query
 
 from app.agents.bid_intelligence import run_bid_intelligence_agent
-from app.api.deps import get_app_settings
-from app.core.config import REPO_ROOT, Settings
+from app.api.deps import get_app_settings, require_public_demo_project_scope
+from app.core.config import Settings
 from app.core.security import SecurityValidationError, validate_safe_identifier
 from app.schemas.bid_intelligence import BidAnalysisRunRequest, BidIntelligenceReport
 from app.schemas.common import DocumentType
@@ -29,7 +29,7 @@ router = APIRouter(prefix="/api/v1", tags=["bid-intelligence"])
 def analyze_project_bids(
     project_id: str,
     payload: Optional[BidAnalysisRunRequest] = Body(default=None),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> BidIntelligenceReport:
     """Run the Bid Intelligence Agent across uploaded RFQ and vendor quotations."""
     req = payload or BidAnalysisRunRequest()
@@ -93,7 +93,7 @@ def load_sample_switchgear_package(
     project_id: str,
     include_technical: bool = Query(default=False),
     include_schedule: bool = Query(default=False),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> DocumentListResponse:
     """Ingest the synthetic switchgear RFQ + vendor PDFs through real document extraction."""
     try:
@@ -101,7 +101,7 @@ def load_sample_switchgear_package(
     except SecurityValidationError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
-    pkg_dir = REPO_ROOT / "data" / "synthetic" / "dc_switchgear_pkg"
+    pkg_dir = settings.resolved_data_dir / "synthetic" / "dc_switchgear_pkg"
     if not pkg_dir.exists():
         raise HTTPException(
             status_code=404,

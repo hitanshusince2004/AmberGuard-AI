@@ -4,7 +4,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 
-from app.api.deps import get_app_settings
+from app.api.deps import get_app_settings, require_public_demo_write_access
 from app.core.config import Settings
 from app.core.security import SecurityValidationError
 from app.schemas.common import DocumentType
@@ -55,7 +55,7 @@ async def upload_document(
     document_type: DocumentType = Form(default=DocumentType.OTHER),
     vendor_id: Optional[str] = Form(default=None),
     file: UploadFile = File(...),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_write_access),
 ) -> DocumentUploadResponse:
     """Validate, store, and extract an untrusted procurement document."""
     try:

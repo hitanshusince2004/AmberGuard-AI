@@ -42,7 +42,7 @@ Generic AI chatbots fail here because they invent `$0` for missing pricing, miss
 
 - **Backend:** Python 3.10, FastAPI, Pydantic v2 (`SecretStr`, strict schema invariants), SQLite (`7` normalized tables + immutable audit trail), PyMuPDF (`fitz`), `pdfplumber`, `openpyxl`, NetworkX (CPM DAG), `httpx` (optional `gpt-4o-mini` JSON fallback guarded by sanitization & citation post-checks), FastMCP `4.1.8`.
 - **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS v4 in an industrial Neubrutalist design (`#FAF6DF` cream, `#FFCC00` safety yellow, `#202020` borders, hard offset shadows) featuring interactive **Bolt, Atlas, and Chrono** robot mascots, SVG CPM critical-path visualization, and slide-over source EvidenceDrawer verification.
-- **Security & Testing:** Path traversal prevention, `25 MiB` bounded upload streaming, VBA macro / PDF JS blocking, Unicode bidi/prompt-injection stripping, `49/49` pytest tests, `7/7` frontend regression tests, and `24` synthetic held-out evaluation cases.
+- **Security & Testing:** Path traversal prevention, `25 MiB` bounded upload streaming, VBA macro / PDF JS blocking, Unicode bidi/prompt-injection stripping, `AMBERGUARD_PUBLIC_DEMO_MODE` access lock, `53/53` pytest tests, `8/8` frontend regression tests, and `24` synthetic held-out evaluation cases.
 
 ## Challenges We Ran Into
 
@@ -51,7 +51,7 @@ Generic AI chatbots fail here because they invent `$0` for missing pricing, miss
 
 ## Accomplishments That We're Proud Of
 
-- **`49 / 49` Backend Tests & `7 / 7` Frontend Regression Tests Passing** cleanly (`0` skipped).
+- **`53 / 53` Backend Tests & `8 / 8` Frontend Regression Tests Passing** cleanly (`0` skipped).
 - **`100%` Accuracy Across `24` Synthetic Held-Out Evaluation Cases:** `29/29` bid fields, `36/36` BOQ line items, `4/4` hidden-cost F1 (`FP=0, FN=0`), `63/63` technical checks, `11/11` decision policy cases (`9/9` vs `1/9` Naive Single-Pass on paired quote-bearing ablation with `0` prompt-injection foolings), and `171/171` verified bounding-box citations.
 - **Zero-Token Deterministic Core + End-to-End FastMCP Proof:** Median full multi-agent workflow latency **`530.91 ms`**, peak traced memory **`38.48 MB`**, and **`32`** logged `StdioTransport` FastMCP calls including graceful invalid-input handling.
 

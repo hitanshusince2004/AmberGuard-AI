@@ -929,3 +929,64 @@ test("Populated specialist workspaces, DAG graph, and executive pipeline render 
   assert.match(overviewFullHtml, /Vendor Completion vs\. Contractual Target/);
   assert.match(overviewFullHtml, /Conditional award candidate/);
 });
+
+test("Public demo mode renders synthetic-only warnings and restricts uploads/review mutations", () => {
+  const shellHtml = renderToStaticMarkup(
+    React.createElement(
+      ui.AppShell,
+      {
+        activeRoute: "documents",
+        onNavigate: () => {},
+        projectId: "dc-ph2-swg-2026",
+        onSelectProject: () => {},
+        knownProjects: ["dc-ph2-swg-2026"],
+        dailyDelayCostInput: "",
+        onDailyDelayCostChange: () => {},
+        health: {
+          status: "ok",
+          service: "amberguard-ai",
+          phase: "phase-1-foundation",
+          version: "0.1.0",
+          environment: "production",
+          timestamp: "2026-12-05T00:00:00Z",
+          public_demo_mode: true,
+          write_access_restricted: true,
+          allowed_demo_project_id: "dc-ph2-swg-2026",
+          extraction_mode: "deterministic_structural",
+          llm_enabled: false,
+          checks: { database: "ok", upload_storage: "ok" },
+          limits: { max_upload_bytes: 26214400, allowed_extensions: [".pdf"] },
+        },
+        healthError: null,
+        openReviewCount: 0,
+        runningWorkflow: false,
+        workflowPhase: null,
+        globalError: null,
+        staleBannerWarnings: [],
+        onRunCompleteAnalysis: noop,
+        onDismissError: () => {},
+      },
+      React.createElement("div", null, "Child")
+    )
+  );
+  assert.match(shellHtml, /Public Demo Mode — Synthetic Procurement Documents Only/);
+  assert.match(shellHtml, /Do not upload confidential/);
+
+  const docsHtml = renderToStaticMarkup(
+    React.createElement(ui.DocumentsPage, {
+      projectId: "dc-ph2-swg-2026",
+      documents: sampleDocs,
+      uploading: false,
+      loadingSample: false,
+      loadingSampleSchedule: false,
+      uploadMessage: null,
+      uploadError: null,
+      onUploadDocument: noop,
+      onLoadSamplePackage: noop,
+      onLoadSampleSchedule: noop,
+      publicDemoRestricted: true,
+    })
+  );
+  assert.match(docsHtml, /Custom Uploads Disabled in Public Demo/);
+  assert.match(docsHtml, /Load Sample Switchgear Data/);
+});

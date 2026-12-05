@@ -36,6 +36,7 @@ interface ScheduleRiskPageProps {
     whatIfVendorId?: string;
   }) => Promise<void>;
   onInspectEvidence: (target: EvidenceInspectionTarget) => void;
+  publicDemoRestricted?: boolean;
 }
 
 function usdFmt(val: number | null | undefined): string {
@@ -61,6 +62,7 @@ export function ScheduleRiskPage({
   onRunAnalysis,
   onSimulateWhatIf,
   onInspectEvidence,
+  publicDemoRestricted = false,
 }: ScheduleRiskPageProps) {
   const [localFile, setLocalFile] = useState<File | null>(null);
   const [selectedDocId, setSelectedDocId] = useState<string>("");
@@ -180,9 +182,9 @@ export function ScheduleRiskPage({
                 variant="secondary"
                 size="xs"
                 loading={uploadingSchedule}
-                disabled={!localFile}
+                disabled={publicDemoRestricted || !localFile}
               >
-                Upload
+                {publicDemoRestricted ? "Restricted (Demo)" : "Upload"}
               </Button>
             </div>
           </form>

@@ -8,7 +8,11 @@ from fastapi import APIRouter, Body, Depends, HTTPException, Query
 
 from app.agents.decision_engine import run_decision_engine
 from app.agents.workflow import run_complete_procurement_workflow
-from app.api.deps import get_app_settings
+from app.api.deps import (
+    get_app_settings,
+    require_public_demo_project_scope,
+    require_public_demo_write_access,
+)
 from app.core.config import REPO_ROOT, Settings
 from app.core.security import SecurityValidationError
 from app.mcp.server import mcp
@@ -43,7 +47,7 @@ router = APIRouter(prefix="/api/v1", tags=["decision-engine-and-workflow"])
 def run_project_complete_workflow(
     project_id: str,
     payload: Optional[CompleteWorkflowRequest] = Body(default=None),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> WorkflowExecutionReport:
     """Execute Document Check -> Bid -> Compliance -> Schedule -> Decision -> Review."""
     try:
@@ -119,7 +123,7 @@ def get_project_workflow_by_id(
 def evaluate_procurement_decision(
     project_id: str,
     payload: Optional[ProcurementDecisionRequest] = Body(default=None),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> ProcurementDecisionReport:
     """Run or re-evaluate the Unified Decision Engine on persisted specialist outputs."""
     req = payload or ProcurementDecisionRequest()
@@ -192,7 +196,7 @@ def get_project_reviews(
 def post_project_review(
     project_id: str,
     payload: HumanReviewSubmissionRequest,
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_write_access),
 ) -> dict[str, object]:
     """Submit a verified human review clarification, hold, or rejection (mandatory gates locked)."""
     try:

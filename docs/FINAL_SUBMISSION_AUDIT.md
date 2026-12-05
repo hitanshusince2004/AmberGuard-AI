@@ -30,7 +30,7 @@
 
 ## 3. Core Procurement Math, Domain Logic & Cross-Agent Integrity
 
-Verified directly across source code and post-edit `49 / 49` `pytest` execution:
+Verified directly across source code and post-edit `53 / 53` `pytest` execution:
 - **Cost Buckets & Missing Value Discipline:** Confirmed Base, Estimated Adjustments, and Unknown Risks stay strictly separated; unquoted prices and unknown daily delay costs stay `None` (`UNKNOWN`) — never coerced to `$0.00`.
 - **Deterministic Engineering Unit Conversion:** `13,800 V == 13.8 kV`, `1,250 A == 1.25 kA`, `168 days == 24 weeks` verified in `tests/test_technical_compliance.py` and `EV-08`; NEMA and IEC IP classes are tracked separately (`cross-standard equivalence requires engineering review`).
 - **NetworkX CPM & Overrun Propagation:** Forward/backward pass computes `ES`, `EF`, `LS`, `LF`, Total Float; non-critical slips absorb float before triggering project delay (`EV-13`); cyclic or missing-predecessor schedules return `graph_valid=False` cleanly (`EV-19`).
@@ -50,10 +50,10 @@ During audit of `benchmarks/run_benchmarks.py:411-458`, we identified a subtle c
 
 ## 5. Fresh Verification Execution Summary (`2026-12-04`)
 
-- **Backend `pytest -v`:** **`49 / 49` PASSED** in `59.61s` (`0` failed, `0` skipped)
+- **Backend `pytest -v`:** **`53 / 53` PASSED** in `47.25s` (`0` failed, `0` skipped)
 - **Frontend `npm run lint` (`tsc -b --noEmit`):** **`EXIT 0` PASS**
-- **Frontend `npm run build` (`vite build`):** **`EXIT 0` PASS** (`55` modules, `1.69s`)
-- **Frontend `node --test tests/ui_regression.mjs`:** **`7 / 7` PASSED** (`0` failed, `0` skipped)
+- **Frontend `npm run build` (`vite build`):** **`EXIT 0` PASS** (`55` modules, `1.32s`)
+- **Frontend `node --test tests/ui_regression.mjs`:** **`8 / 8` PASSED** (`0` failed, `0` skipped, `780.23 ms`)
 - **Benchmark & Live `StdioTransport` FastMCP (`benchmarks/run_benchmarks.py`):** **`EXIT 0` PASS** — `24` synthetic held-out cases (`100%` across Bid, Tech, Schedule, Decision, and `171/171` citations), median complete workflow **`530.91 ms`**, peak traced memory **`38.48 MB`**, `11` FastMCP tools verified across `32` logged invocations (`2` graceful negative error tests included).
 
 ---

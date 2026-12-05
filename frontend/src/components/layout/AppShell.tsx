@@ -472,6 +472,15 @@ export function AppShell({
             />
           )}
 
+          {/* Public Demo Synthetic-Only Safety Notice */}
+          {health?.public_demo_mode && (
+            <AlertBanner
+              tone="amber"
+              title="Public Demo Mode — Synthetic Procurement Documents Only"
+              description="External LLM APIs are disabled and custom uploads/review mutations are restricted. Do not upload confidential, proprietary, or regulated procurement information."
+            />
+          )}
+
           {/* Global Stale Documents Warning */}
           {staleBannerWarnings.length > 0 && (
             <AlertBanner

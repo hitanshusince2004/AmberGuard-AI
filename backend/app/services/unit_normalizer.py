@@ -29,7 +29,11 @@ DURATION_RE = re.compile(
 POWER_RE = re.compile(r"(\d+(?:,\d{3})*(?:\.\d+)?)\s*(MVA|kVA|VA)\b", re.IGNORECASE)
 ARC_TYPE_RE = re.compile(r"\bType\s*(2B|2A|2C|1)\b", re.IGNORECASE)
 NEMA_RE = re.compile(r"\bNEMA\s*(?:Type\s*)?(12|4X|4|3R|3S|3|1)\b", re.IGNORECASE)
-IP_RE = re.compile(r"\bIP\s*(\d{2})\b", re.IGNORECASE)
+IP_RE = re.compile(r"\bIP\s*([0-6X])([0-9X])\b", re.IGNORECASE)
+WITHSTAND_DURATION_RE = re.compile(
+    r"(?:for\s+|@\s*|/\s*|\(\s*|\s+)(\d+(?:\.\d+)?)\s*(seconds?|secs?|sec|s|ms|cycles?)\b",
+    re.IGNORECASE,
+)
 CERT_TOKEN_RE = re.compile(
     r"\b(UL\s*\d+|IEEE\s*C?\d+(?:\.\d+)*|ANSI\s*C?\d+(?:\.\d+)*|IEC\s*\d+(?:-\d+)*|NETA|NRTL|K-\d+)\b",
     re.IGNORECASE,
@@ -43,6 +47,18 @@ NEMA_RANK = {
     "NEMA 12": 4,
     "NEMA 4": 5,
     "NEMA 4X": 6,
+}
+
+# Engineering environmental protection superset graph.
+# Notably, NEMA 12 (indoor dust/drip) and NEMA 3R/3 (outdoor rain/sleet) are NOT mutually compatible.
+NEMA_SATISFIES: dict[str, set[str]] = {
+    "NEMA 1": {"NEMA 1"},
+    "NEMA 3R": {"NEMA 3R", "NEMA 1"},
+    "NEMA 3": {"NEMA 3", "NEMA 3R", "NEMA 1"},
+    "NEMA 3S": {"NEMA 3S", "NEMA 3", "NEMA 3R", "NEMA 1"},
+    "NEMA 12": {"NEMA 12", "NEMA 1"},
+    "NEMA 4": {"NEMA 4", "NEMA 12", "NEMA 3S", "NEMA 3R", "NEMA 3", "NEMA 1"},
+    "NEMA 4X": {"NEMA 4X", "NEMA 4", "NEMA 12", "NEMA 3S", "NEMA 3R", "NEMA 3", "NEMA 1"},
 }
 
 
@@ -108,6 +124,26 @@ def normalize_short_circuit_ka(raw: str) -> Optional[NormalizedSpecValue]:
         normalized_label=f"{ka:g} kA",
         dimension="short_circuit_ka",
     )
+
+
+def extract_withstand_duration_s(raw: str) -> Optional[float]:
+    """Extract short-time withstand duration in seconds (e.g. '40 kA 1s', '40 kA 500 ms', '30 cycles')."""
+    if not raw:
+        return None
+    # Restrict search near kA/short-time/withstand clauses so delivery lead times (weeks) are ignored.
+    if not re.search(r"\b(kA|kAIC|withstand|short[- ]?time|symmetrical)\b", raw, re.IGNORECASE):
+        return None
+    m = WITHSTAND_DURATION_RE.search(raw)
+    if not m:
+        return None
+    val = float(m.group(1))
+    unit = m.group(2).lower()
+    if unit == "ms":
+        return round(val / 1000.0, 4)
+    if unit.startswith("cycle"):
+        # Standard 60 Hz North American power cycle conversion (16.67 ms/cycle); note if uncertain in prose.
+        return round(val / 60.0, 4)
+    return round(val, 4)
 
 
 def normalize_temp_rise_c(raw: str, is_delta: bool = True) -> Optional[NormalizedSpecValue]:
@@ -229,13 +265,23 @@ def normalize_enclosure_rating(raw: str) -> Optional[NormalizedSpecValue]:
         )
     m_ip = IP_RE.search(raw)
     if m_ip:
-        ip_digits = m_ip.group(1)
-        ip_rank = int(ip_digits[0]) * 10 + int(ip_digits[1])
+        solid_ch = m_ip.group(1).upper()
+        liquid_ch = m_ip.group(2).upper()
+        ip_label = f"IP{solid_ch}{liquid_ch}"
+        if solid_ch == "X" or liquid_ch == "X":
+            return NormalizedSpecValue(
+                raw_text=raw,
+                numeric_value=None,
+                canonical_unit="ip_partial",
+                normalized_label=ip_label,
+                dimension="enclosure_rating",
+            )
+        ip_rank = int(solid_ch) * 10 + int(liquid_ch)
         return NormalizedSpecValue(
             raw_text=raw,
             numeric_value=float(ip_rank),
             canonical_unit="ip_code",
-            normalized_label=f"IP{ip_digits}",
+            normalized_label=ip_label,
             dimension="enclosure_rating",
         )
     return None

@@ -43,7 +43,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         allow_origins=settings.cors_origins_list,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "Accept"],
+        allow_headers=["Content-Type", "Accept", "X-AmberGuard-Admin-Token"],
     )
 
     app.include_router(health_router)

@@ -22,6 +22,9 @@ def health_check(settings: Settings = Depends(get_app_settings)) -> dict[str, ob
     storage_ok = upload_dir.exists() and upload_dir.is_dir()
 
     overall_status = "ok" if (db_ok and storage_ok) else "degraded"
+    llm_configured = bool(
+        settings.openai_api_key and settings.openai_api_key.get_secret_value().strip()
+    )
     return {
         "status": overall_status,
         "service": "amberguard-ai",
@@ -29,6 +32,17 @@ def health_check(settings: Settings = Depends(get_app_settings)) -> dict[str, ob
         "version": __version__,
         "environment": settings.amberguard_env,
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "public_demo_mode": settings.amberguard_public_demo_mode,
+        "write_access_restricted": settings.amberguard_public_demo_mode,
+        "allowed_demo_project_id": (
+            settings.amberguard_public_demo_project_id
+            if settings.amberguard_public_demo_mode
+            else None
+        ),
+        "extraction_mode": (
+            "openai_optional_enabled" if llm_configured else "deterministic_structural"
+        ),
+        "llm_enabled": llm_configured,
         "checks": {
             "database": "ok" if db_ok else "error",
             "upload_storage": "ok" if storage_ok else "error",

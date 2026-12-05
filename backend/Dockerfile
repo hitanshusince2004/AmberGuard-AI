@@ -5,15 +5,20 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     AMBERGUARD_ENV=production \
     AMBERGUARD_API_HOST=0.0.0.0 \
     AMBERGUARD_API_PORT=8000 \
+    AMBERGUARD_PUBLIC_DEMO_MODE=true \
+    AMBERGUARD_PUBLIC_DEMO_PROJECT_ID=dc-ph2-swg-2026 \
     AMBERGUARD_SQLITE_PATH=/tmp/amberguard/amberguard.db \
-    AMBERGUARD_UPLOAD_DIR=/tmp/amberguard/uploads
+    AMBERGUARD_UPLOAD_DIR=/tmp/amberguard/uploads \
+    AMBERGUARD_DATA_DIR=/app/data
 
-WORKDIR /app
+WORKDIR /app/backend
 
-COPY requirements.txt ./
+COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app ./app
+COPY backend/app ./app
+COPY backend/scripts ./scripts
+COPY data/synthetic/dc_switchgear_pkg /app/data/synthetic/dc_switchgear_pkg
 
 RUN mkdir -p /tmp/amberguard/uploads
 

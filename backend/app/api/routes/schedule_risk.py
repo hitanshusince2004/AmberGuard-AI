@@ -9,8 +9,8 @@ from app.agents.schedule_risk import (
     build_unified_procurement_summary,
     run_schedule_risk_agent,
 )
-from app.api.deps import get_app_settings
-from app.core.config import REPO_ROOT, Settings
+from app.api.deps import get_app_settings, require_public_demo_project_scope
+from app.core.config import Settings
 from app.core.security import SecurityValidationError, validate_safe_identifier
 from app.schemas.common import DocumentType
 from app.schemas.project import DocumentListResponse
@@ -34,7 +34,7 @@ router = APIRouter(prefix="/api/v1", tags=["schedule-risk"])
 def analyze_project_schedule_risk(
     project_id: str,
     payload: Optional[ScheduleAnalysisRunRequest] = Body(default=None),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> ScheduleRiskReport:
     """Run deterministic NetworkX CPM & vendor schedule risk analysis and persist the run."""
     req = payload or ScheduleAnalysisRunRequest()
@@ -61,7 +61,7 @@ def analyze_project_schedule_risk(
 def simulate_what_if_schedule(
     project_id: str,
     payload: Optional[ScheduleAnalysisRunRequest] = Body(default=None),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> ScheduleRiskReport:
     """Non-destructive interactive what-if simulation for delivery delays & daily delay cost."""
     req = payload or ScheduleAnalysisRunRequest()
@@ -144,7 +144,7 @@ def get_schedule_risk_by_id(
 )
 def load_sample_project_schedule(
     project_id: str,
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> DocumentListResponse:
     """Ingest the synthetic master_project_schedule.xlsx file through real ingestion validation."""
     try:
@@ -153,8 +153,7 @@ def load_sample_project_schedule(
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
     sched_path = (
-        REPO_ROOT
-        / "data"
+        settings.resolved_data_dir
         / "synthetic"
         / "dc_switchgear_pkg"
         / "schedule"

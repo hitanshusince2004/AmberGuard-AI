@@ -20,10 +20,10 @@
   "test_suites": {
     "backend_pytest": {
       "command": "backend/.venv/Scripts/python.exe -m pytest -v",
-      "passed": 49,
+      "passed": 53,
       "failed": 0,
       "skipped": 0,
-      "duration_s": 59.61,
+      "duration_s": 47.25,
       "exit_code": 0
     },
     "frontend_lint": {
@@ -33,17 +33,17 @@
     "frontend_build": {
       "command": "npm run build",
       "modules_transformed": 55,
-      "build_time_s": 1.69,
-      "bundle_js_kb": 462.09,
+      "build_time_s": 1.32,
+      "bundle_js_kb": 463.43,
       "bundle_css_kb": 58.74,
       "exit_code": 0
     },
     "frontend_ui_regression": {
       "command": "node --test tests/ui_regression.mjs",
-      "passed": 7,
+      "passed": 8,
       "failed": 0,
       "skipped": 0,
-      "duration_ms": 1070.98,
+      "duration_ms": 780.23,
       "exit_code": 0
     }
   },

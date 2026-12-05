@@ -27,6 +27,7 @@ interface DocumentsPageProps {
   }) => Promise<void>;
   onLoadSamplePackage: () => Promise<void>;
   onLoadSampleSchedule: () => Promise<void>;
+  publicDemoRestricted?: boolean;
 }
 
 const DOC_ROLES: { value: DocumentType; label: string }[] = [
@@ -51,6 +52,7 @@ export function DocumentsPage({
   onUploadDocument,
   onLoadSamplePackage,
   onLoadSampleSchedule,
+  publicDemoRestricted = false,
 }: DocumentsPageProps) {
   const [docType, setDocType] = useState<DocumentType>("VENDOR_QUOTATION");
   const [vendorId, setVendorId] = useState("");
@@ -158,6 +160,12 @@ export function DocumentsPage({
             subtitle="Validates file signatures, extracts text & bounding boxes, and auto-links vendor IDs."
           />
 
+          <div className="mt-3 rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-amber-bg)] px-3 py-2 text-[11px] font-semibold text-[var(--ag-amber-text)]">
+            {publicDemoRestricted
+              ? "Public Demo Policy: Uses synthetic documents only. Custom uploads are disabled—do not upload confidential procurement data."
+              : "Confidentiality Notice: Built-in evaluations use synthetic data. Do not upload confidential procurement documents to public instances."}
+          </div>
+
           <form onSubmit={handleSubmit} className="mt-4 space-y-3">
             <SelectInput
               label="Document Role"
@@ -230,10 +238,14 @@ export function DocumentsPage({
                 variant="primary"
                 size="sm"
                 loading={uploading}
-                disabled={!selectedFile}
+                disabled={publicDemoRestricted || !selectedFile}
                 className="flex-1"
               >
-                {uploading ? "Processing..." : "Ingest Document"}
+                {publicDemoRestricted
+                  ? "Custom Uploads Disabled in Public Demo"
+                  : uploading
+                  ? "Processing..."
+                  : "Ingest Document"}
               </Button>
             </div>
           </form>

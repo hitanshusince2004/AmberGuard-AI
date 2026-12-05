@@ -119,3 +119,59 @@ def test_fastmcp_foundation_tools_registered() -> None:
     assert {"health_check", "list_project_documents", "verify_document_citation"}.issubset(
         tool_names
     )
+
+
+def test_container_data_dir_sample_package_and_complete_workflow(tmp_path: Path) -> None:
+    """Verify container layout (AMBERGUARD_DATA_DIR + CORS + public demo mode) runs sample workflow end-to-end."""
+    import shutil
+    from app.core.config import Settings
+    from app.main import create_app
+
+    # Mirror backend/Dockerfile copy: /app/data/synthetic/dc_switchgear_pkg + /tmp/amberguard SQLite
+    container_data = tmp_path / "container_app" / "data"
+    shutil.copytree(SYNTHETIC_DIR, container_data / "synthetic" / "dc_switchgear_pkg")
+
+    settings = Settings(
+        amberguard_env="production",
+        amberguard_public_demo_mode=True,
+        amberguard_cors_origins="https://amberguard-ai.vercel.app,http://127.0.0.1:5173",
+        amberguard_sqlite_path=tmp_path / "tmp_storage" / "amberguard.db",
+        amberguard_upload_dir=tmp_path / "tmp_storage" / "uploads",
+        amberguard_data_dir=container_data,
+    )
+    app = create_app(custom_settings=settings)
+    with TestClient(app) as tc:
+        # Preflight / CORS origin validation for hosted Vercel frontend
+        cors_resp = tc.options(
+            "/api/v1/health",
+            headers={
+                "Origin": "https://amberguard-ai.vercel.app",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "Content-Type,X-AmberGuard-Admin-Token",
+            },
+        )
+        assert cors_resp.status_code == 200
+        assert (
+            cors_resp.headers.get("access-control-allow-origin")
+            == "https://amberguard-ai.vercel.app"
+        )
+
+        # Load synthetic sample switchgear package inside container layout & run complete workflow
+        load_resp = tc.post(
+            "/api/v1/projects/dc-ph2-swg-2026/load-sample-switchgear",
+            params={"include_technical": True, "include_schedule": True},
+        )
+        assert load_resp.status_code == 200
+        assert load_resp.json()["count"] == 8
+
+        wf_resp = tc.post(
+            "/api/v1/projects/dc-ph2-swg-2026/workflow/run",
+            json={"daily_delay_cost_usd": 20000.0, "use_llm_if_configured": False},
+        )
+        assert wf_resp.status_code == 200
+        wf_body = wf_resp.json()
+        assert wf_body["status"] == "COMPLETED_WITH_BLOCKERS"
+        assert wf_body["decision_report"]["recommended_vendor_id"] == "VND-001"
+        assert len(wf_body["bid_report"]["vendors"]) == 3
+        assert len(wf_body["technical_report"]["vendors"]) == 3
+

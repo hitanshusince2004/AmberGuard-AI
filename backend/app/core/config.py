@@ -25,11 +25,15 @@ class Settings(BaseSettings):
     amberguard_api_port: int = Field(default=8000, ge=1, le=65535)
     amberguard_sqlite_path: Path = Field(default=Path("./data/amberguard.db"))
     amberguard_upload_dir: Path = Field(default=Path("./data/uploads"))
+    amberguard_data_dir: Optional[Path] = Field(default=None)
     amberguard_max_upload_mb: int = Field(default=25, ge=1, le=100)
     amberguard_allowed_extensions: str = Field(default=".pdf,.xlsx,.csv,.json")
     amberguard_cors_origins: str = Field(
         default="http://localhost:5173,http://127.0.0.1:5173"
     )
+    amberguard_public_demo_mode: bool = Field(default=False)
+    amberguard_public_demo_project_id: str = Field(default="dc-ph2-swg-2026")
+    amberguard_demo_write_token: Optional[SecretStr] = Field(default=None)
 
     # Optional future LLM keys kept strictly wrapped in SecretStr and never exposed.
     openai_api_key: Optional[SecretStr] = Field(default=None)
@@ -67,6 +71,17 @@ class Settings(BaseSettings):
         if self.amberguard_upload_dir.is_absolute():
             return self.amberguard_upload_dir
         return (BACKEND_ROOT / self.amberguard_upload_dir).resolve()
+
+    @property
+    def resolved_data_dir(self) -> Path:
+        if self.amberguard_data_dir is not None:
+            if self.amberguard_data_dir.is_absolute():
+                return self.amberguard_data_dir
+            return (BACKEND_ROOT / self.amberguard_data_dir).resolve()
+        for candidate in (REPO_ROOT / "data", BACKEND_ROOT / "data"):
+            if candidate.exists():
+                return candidate
+        return (REPO_ROOT / "data").resolve()
 
 
 @lru_cache(maxsize=1)

@@ -10,7 +10,7 @@ from app.agents.technical_compliance import (
     build_integrated_summary,
     run_technical_compliance_agent,
 )
-from app.api.deps import get_app_settings
+from app.api.deps import get_app_settings, require_public_demo_project_scope
 from app.core.config import Settings
 from app.core.security import SecurityValidationError
 from app.schemas.technical_compliance import (
@@ -38,7 +38,7 @@ router = APIRouter(prefix="/api/v1", tags=["technical-compliance"])
 def analyze_technical_compliance(
     project_id: str,
     payload: Optional[TechnicalAnalysisRunRequest] = Body(default=None),
-    settings: Settings = Depends(get_app_settings),
+    settings: Settings = Depends(require_public_demo_project_scope),
 ) -> TechnicalComplianceReport:
     """Run the Technical Compliance Agent against uploaded RFQ & vendor technical submittals."""
     req = payload or TechnicalAnalysisRunRequest()

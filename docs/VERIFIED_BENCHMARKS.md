@@ -10,10 +10,10 @@
 
 | Suite | Command | Result | Scope / Caveat |
 |---|---|---|---|
-| **Backend Unit, Security, Agent, Schema & MCP Tests** | `backend/.venv/Scripts/python.exe -m pytest -v` | **`49 / 49` PASSED** (`0` failed, `0` skipped, `59.61s`) | Covers schemas, PDF/XLSX/CSV/JSON extraction, Bid, Tech, Schedule CPM, Decision, Human Review, Security, and live `StdioTransport` FastMCP calls. |
+| **Backend Unit, Security, Agent, Schema & MCP Tests** | `backend/.venv/Scripts/python.exe -m pytest -v` | **`53 / 53` PASSED** (`0` failed, `0` skipped, `47.25s`) | Covers schemas, PDF/XLSX/CSV/JSON extraction, Bid, Tech (incl. withstand duration & enclosure guards), Schedule CPM, Decision, Human Review, Security/Public-Demo locks, and live `StdioTransport` FastMCP calls. |
 | **Frontend TypeScript Lint** | `npm run lint` (`tsc -b --noEmit`) | **`EXIT 0` PASS** | Strict TypeScript type-check across all frontend routes, schemas, and components. |
-| **Frontend Production Build** | `npm run build` (`tsc -b && vite build`) | **`EXIT 0` PASS** (`55` modules, `1.69s`) | Outputs `dist/assets/index-*.js` (`462.09 kB`) and CSS (`58.74 kB`). |
-| **Frontend UI & Component Regression** | `node --test tests/ui_regression.mjs` | **`7 / 7` PASSED** (`0` failed, `0` skipped, `1070.98 ms`) | Server-side React render checks covering all 9 routes, empty/stale/partial states, mandatory locks, mascot states, and EvidenceDrawer. |
+| **Frontend Production Build** | `npm run build` (`tsc -b && vite build`) | **`EXIT 0` PASS** (`55` modules, `1.32s`) | Outputs `dist/assets/index-*.js` (`463.43 kB`) and CSS (`58.74 kB`). |
+| **Frontend UI & Component Regression** | `node --test tests/ui_regression.mjs` | **`8 / 8` PASSED** (`0` failed, `0` skipped, `780.23 ms`) | Server-side React render checks covering all 9 routes, empty/stale/partial states, public-demo warnings, mandatory locks, mascot states, and EvidenceDrawer. |
 
 ---
 

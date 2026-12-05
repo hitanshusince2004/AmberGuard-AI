@@ -12,7 +12,7 @@
    - **Core Crew:** **Bolt** (Bid Commercials), **Atlas** (Technical Compliance), **Chrono** (CPM Schedule Risk)
    - **Guarantee:** Every cost, pass/fail gate, and schedule slip traces to verified source bounding boxes
 4. **Visual / Screenshot Suggestion:** Full-bleed Landing Hero (`docs/assets/01_landing_hero.png`) showcasing Bolt, Atlas, and Chrono side-by-side.
-5. **Live Data / Metrics:** `11` MCP Tools | `49/49` Tests Passing | `171/171` Verified Citations (`0` LLM tokens required offline).
+5. **Live Data / Metrics:** `11` MCP Tools | `53/53` Tests Passing | `171/171` Verified Citations (`0` LLM tokens required offline).
 6. **Animation / Design Guidance:** Dark `#202020` top badge pill + yellow `#FFCC00` CTA sticker with crisp offset shadow; staggered left-to-right entrance of the three robot mascots.
 7. **Speaker Notes:** *"Construction and industrial buyers rarely lose money on the headline bid — they lose it on what's buried on page 19. Meet AmberGuard AI: three specialist procurement agents built for Track 03 Vertical Agents."*
 
@@ -127,14 +127,14 @@
 1. **Slide Title:** Measured Speed, Citation Proof, and 11 Live MCP Tools
 2. **Key Message:** Reproducible offline benchmarks and live `StdioTransport` FastMCP verification prove agent reliability in sub-second workflows.
 3. **Bullet Points:**
-   - **Test Suites Passing:** `49/49` backend `pytest` (`0` skips) + `7/7` frontend SSR regression (`npm run build` clean)
+   - **Test Suites Passing:** `53/53` backend `pytest` (`0` skips) + `8/8` frontend SSR regression (`npm run build` clean)
    - **Held-Out Synthetic Accuracy (`24` cases):** `100%` across Bid (`29/29` fields, `36/36` BOQ), Technical (`63/63`), Schedule CPM (`6/6`), Decision (`11/11`), Citations (`171/171`)
    - **Paired Ablation (`N=9` quote-bearing):** **`9/9` (`100%`)** vs Naive Single-Pass **`1/9` (`11.1%`)**
    - **FastMCP (`StdioTransport`):** `11` registered tools (`5` canonical), `32` logged calls including graceful negative error handling; warm calls `< 100 ms` (`18.5–98.9 ms` on demo DB; `871 ms` cold `list_tools`)
 4. **Visual / Screenshot Suggestion:** `docs/assets/24_mcp_registry_schema.png` + `docs/assets/07_overview_kpis.png` benchmark summary bar.
 5. **Live Data / Metrics:** `530.91 ms` median workflow | `38.48 MB` peak memory | `171/171` verified citations | `32` logged MCP runs.
 6. **Animation / Design Guidance:** Crisp KPI grid with clear footnotes disclosing synthetic dataset scope, `$0` offline mode, and paired `N=9` vs full `N=11` denominators.
-7. **Speaker Notes:** *"Every claim in our deck traces to fresh test logs run today: 49 backend tests, 7 frontend regression checks, 171/171 verified citations, and 11 live FastMCP tools verified via external `StdioTransport`."*
+7. **Speaker Notes:** *"Every claim in our deck traces to fresh test logs run today: 53 backend tests, 8 frontend regression checks, 171/171 verified citations, and 11 live FastMCP tools verified via external `StdioTransport`."*
 
 ---
 

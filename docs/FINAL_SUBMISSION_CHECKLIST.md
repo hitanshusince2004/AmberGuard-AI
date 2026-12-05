@@ -7,15 +7,15 @@
 
 ## Part A — Code, Tests, Security & Audit Deliverables (Completed & Verified)
 
-- [x] **Backend Regression Suite:** `backend/.venv/Scripts/python.exe -m pytest -v` -> **`49 / 49` PASSED** (`0` skipped, `0` failed, `59.61s`)
+- [x] **Backend Regression Suite:** `backend/.venv/Scripts/python.exe -m pytest -v` -> **`53 / 53` PASSED** (`0` skipped, `0` failed, `47.25s`)
 - [x] **Frontend TypeScript Check:** `npm run lint` (`tsc -b --noEmit`) -> **`EXIT 0` PASS**
-- [x] **Frontend Production Build:** `npm run build` (`vite build`) -> **`EXIT 0` PASS** (`55` modules, `1.69s`)
-- [x] **Frontend UI Regression Tests:** `node --test tests/ui_regression.mjs` -> **`7 / 7` PASSED** (`0` skipped, `0` failed)
+- [x] **Frontend Production Build:** `npm run build` (`vite build`) -> **`EXIT 0` PASS** (`55` modules, `1.32s`)
+- [x] **Frontend UI Regression Tests:** `node --test tests/ui_regression.mjs` -> **`8 / 8` PASSED** (`0` skipped, `0` failed)
 - [x] **24-Case Synthetic Held-Out Evaluation + Ablation:** `benchmarks/run_benchmarks.py` -> **`100%`** (`29/29` bid fields, `36/36` BOQ lines, `4/4` hidden costs `F1=1.0`, `63/63` technical checks, `6/6` schedule cases, `11/11` decision suite, `9/9` vs `1/9` paired offline heuristic ablation, `171/171` verified citations)
 - [x] **Consolidated Benchmark Ledger:** Generated [benchmarks/verified_results.json](../benchmarks/verified_results.json) alongside [benchmarks/results.json](../benchmarks/results.json) and [benchmarks/summary.csv](../benchmarks/summary.csv)
 - [x] **Standalone FastMCP Verification:** Verified `11` registered tools & `32` `StdioTransport` calls (`2` handled negative error cases) cleanly logged in SQLite `audit_logs` and [benchmarks/mcp_tool_logs.json](../benchmarks/mcp_tool_logs.json)
 - [x] **Repo Hygiene & Secret Protection:** `.gitignore` excludes `.env*` (preserving `.env.example` templates), `*.db`, local video/audio/subtitle directories & artifacts, Playwright traces, `*.tsbuildinfo`, and local state; zero API keys present
-- [x] **Deployment Configs Created:** [backend/Dockerfile](../backend/Dockerfile), [render.yaml](../render.yaml), [frontend/vercel.json](../frontend/vercel.json), updated [.env.example](../.env.example) and [backend/.env.example](../backend/.env.example)
+- [x] **Deployment Configs Created:** [backend/Dockerfile](../backend/Dockerfile), [.dockerignore](../.dockerignore), [render.yaml](../render.yaml), [frontend/vercel.json](../frontend/vercel.json), [.gitattributes](../.gitattributes), updated [.env.example](../.env.example) and [backend/.env.example](../backend/.env.example)
 - [x] **Complete Documentation Suite:**
   - [README.md](../README.md) (+ UI screenshots in `docs/assets/`)
   - [docs/FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md)

@@ -2,31 +2,33 @@ services:
   - type: web
     name: amberguard-ai-api
     runtime: docker
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: backend/Dockerfile
     plan: free
     healthCheckPath: /api/v1/health
     envVars:
       - key: AMBERGUARD_ENV
         value: production
-      # Set this in Render Dashboard to your deployed Vercel/Cloudflare Pages origin
+      # Keep public demo restricted to the built-in synthetic switchgear package
+      - key: AMBERGUARD_PUBLIC_DEMO_MODE
+        value: "true"
+      - key: AMBERGUARD_PUBLIC_DEMO_PROJECT_ID
+        value: dc-ph2-swg-2026
+      # Optional admin token header (X-AmberGuard-Admin-Token) if maintainer needs custom upload writes
+      - key: AMBERGUARD_DEMO_WRITE_TOKEN
+        sync: false
+      # Set this in Render Dashboard to your exact deployed Vercel frontend origin (comma-separated, no trailing slash)
       - key: AMBERGUARD_CORS_ORIGINS
         value: https://amberguard-ai.vercel.app,http://127.0.0.1:5173
       - key: AMBERGUARD_SQLITE_PATH
         value: /tmp/amberguard/amberguard.db
       - key: AMBERGUARD_UPLOAD_DIR
         value: /tmp/amberguard/uploads
+      - key: AMBERGUARD_DATA_DIR
+        value: /app/data
       - key: AMBERGUARD_MAX_UPLOAD_MB
         value: "25"
       - key: AMBERGUARD_ALLOWED_EXTENSIONS
         value: .pdf,.xlsx,.csv,.json
-      # Optional: leave blank for deterministic offline extraction ($0 LLM spend)
-      - key: OPENAI_API_KEY
-        sync: false
-    # NOTE: Render's `free` plan uses an ephemeral filesystem (restarts reset SQLite/uploads;
-    # re-load the built-in switchgear demo package via POST /api/v1/documents/load-sample-switchgear).
-    # For persistent SQLite + uploaded PDFs across restarts, upgrade `plan: starter` and mount:
-    # disk:
-    #   name: amberguard-data
-    #   mountPath: /data/amberguard
-    #   sizeGB: 1
+    # NOTE: Leave external LLM keys (OPENAI_API_KEY, etc.) unset on the public demo so execution stays
+    # 100% deterministic offline ($0 API spend). Render `free` uses ephemeral `/tmp` storage; click
+    # "Load Sample Switchgear Package" after cold wakeups to re-ingest the bundled synthetic PDFs.

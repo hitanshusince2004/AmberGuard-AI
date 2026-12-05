@@ -36,6 +36,7 @@ interface HumanReviewPageProps {
   reviewNotice: string | null;
   onSubmitReview: (submission: HumanReviewSubmissionRequest) => Promise<void>;
   onInspectEvidence: (target: EvidenceInspectionTarget) => void;
+  publicDemoRestricted?: boolean;
 }
 
 type StatusFilter =
@@ -54,6 +55,7 @@ export function HumanReviewPage({
   reviewNotice,
   onSubmitReview,
   onInspectEvidence,
+  publicDemoRestricted = false,
 }: HumanReviewPageProps) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
   const [severityFilter, setSeverityFilter] = useState<"ALL" | RiskSeverity>("ALL");
@@ -484,15 +486,25 @@ export function HumanReviewPage({
                 placeholder="Document technical evidence or commercial clarification rationale..."
               />
 
+              {publicDemoRestricted && (
+                <AlertBanner
+                  tone="amber"
+                  title="Review Mutations Locked in Public Demo"
+                  description="Anonymous review writes require an authorized X-AmberGuard-Admin-Token. Mandatory gate locks remain inspectable."
+                />
+              )}
+
               <Button
                 type="submit"
                 variant="primary"
                 size="md"
                 loading={submitting}
-                disabled={reason.trim().length < 5}
+                disabled={publicDemoRestricted || reason.trim().length < 5}
                 className="w-full"
               >
-                {submitting
+                {publicDemoRestricted
+                  ? "Review Modifications Restricted (Public Demo)"
+                  : submitting
                   ? "Verifying & Recalculating..."
                   : "Submit Review & Recalculate Pipeline"}
               </Button>

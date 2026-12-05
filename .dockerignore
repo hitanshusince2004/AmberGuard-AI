@@ -1,0 +1,26 @@
+.git
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.venv
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+node_modules
+frontend
+docs
+Explain Video
+Final Demo
+benchmarks
+tests
+backend/data
+data/uploads
+*.db
+*.sqlite*
+*.mp4
+*.webm
+*.wav
+*.srt

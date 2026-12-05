@@ -6,8 +6,8 @@
 *Three Specialized Vertical AI Agents. One Deterministic Decision Engine. Zero Hallucinated Costs or Safety Overrides.*
 
 [![Hackathon](https://img.shields.io/badge/Kaya%20AI%20Grand%20Challenge%202026-Track%2003%20%E2%80%94%20Vertical%20Agents-FFCC00?style=for-the-badge&labelColor=202020)](docs/DEVPOST_SUBMISSION.md)
-[![Backend Tests](https://img.shields.io/badge/Pytest-49%2F49%20Passing-16A34A?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
-[![Frontend Checks](https://img.shields.io/badge/Frontend%20UI%20Tests-7%2F7%20Passing-2563A6?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
+[![Backend Tests](https://img.shields.io/badge/Pytest-53%2F53%20Passing-16A34A?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
+[![Frontend Checks](https://img.shields.io/badge/Frontend%20UI%20Tests-8%2F8%20Passing-2563A6?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
 [![MCP Protocol](https://img.shields.io/badge/FastMCP%204.1.8-11%20Verified%20Tools-F97316?style=for-the-badge&labelColor=202020)](docs/MCP_VERIFICATION.md)
 [![Citations](https://img.shields.io/badge/Verified%20Citations-171%2F171%20(100%25)-202020?style=for-the-badge&labelColor=FFCC00)](docs/EVALUATION_REPORT.md)
 
@@ -118,8 +118,8 @@ All numbers below were freshly executed after final code/config changes on **syn
 
 | Verification Dimension | Result | Scope & Exact Denominator |
 |---|---|---|
-| **Backend Automated Tests (`pytest -v`)** | **`49 / 49` PASS** (`0` skipped) | Schemas, ingestion, Bolt, Atlas, Chrono CPM, Decision Engine, Security, Live FastMCP (`59.61s`) |
-| **Frontend Lint, Build & UI Regression** | **`EXIT 0` + `7 / 7` PASS** | `tsc -b --noEmit`, `vite build` (`55` modules), `node --test tests/ui_regression.mjs` |
+| **Backend Automated Tests (`pytest -v`)** | **`53 / 53` PASS** (`0` skipped) | Schemas, ingestion, Bolt, Atlas (`kA` withstand duration + NEMA/IP safety), Chrono CPM, Decision Engine, Security/Public-Demo locks, Live FastMCP (`47.25s`) |
+| **Frontend Lint, Build & UI Regression** | **`EXIT 0` + `8 / 8` PASS** | `tsc -b --noEmit`, `vite build` (`55` modules), `node --test tests/ui_regression.mjs` |
 | **Bid Intelligence (`10` held-out cases)** | **`100%`** (`29/29` fields, `36/36` BOQ) | Hidden-cost `F1 = 1.0` (`TP=4, FP=0, FN=0`), normalized cost `8/8`, duplicates flagged |
 | **Technical Compliance (`7` held-out cases)** | **`100%`** (`63/63` checks, `4/4` units) | Mandatory failures & missing specs `1.0`; unit conversions deterministic (cross-standard IP vs NEMA routed to review) |
 | **Schedule Risk (`6` held-out cases)** | **`100%`** (`3/3` CPM, `4/4` sim) | Rejects cyclic & missing-predecessor graphs cleanly (`EV-19`) |
@@ -138,7 +138,8 @@ All numbers below were freshly executed after final code/config changes on **syn
 
 - **Strict File Upload Sanitization:** `25 MiB` chunked upload limit (`HTTP 413`), traversal token rejection, forbidden binary/macro extensions (`.exe`, `.xlsm`, `.svg`, `.zip`, etc.), `%PDF-` magic-byte verification, `/JavaScript` & `/Launch` PDF inspection, and OOXML `vbaProject.bin` rejection inside `.xlsx` uploads.
 - **Prompt Injection Defense (`EV-20`):** Strips control chars, Unicode bidi overrides (`\u202a–\u202e`), and hijack directives before parsing; deterministic Python decision gates cannot be altered by supplier prose.
-- **Zero Secret Leakage:** `SecretStr` settings, `0` hardcoded credentials, `.gitignore` excludes `.env*`, SQLite DBs, build caches, and local media/recording directories.
+- **Public Demo Guardrails:** Setting `AMBERGUARD_PUBLIC_DEMO_MODE=true` restricts anonymous public execution to the synthetic `dc-ph2-swg-2026` package, disables custom file uploads and review state mutations (`HTTP 403`), keeps external LLM API keys unset, and surfaces explicit confidentiality warnings in the UI (`X-AmberGuard-Admin-Token` via constant-time `hmac.compare_digest` for maintainer writes).
+- **Zero Secret Leakage:** `SecretStr` settings, `0` hardcoded credentials, `.gitignore` excludes `.env*`, SQLite DBs, build caches, and local media/recording directories. `.gitattributes` keeps `.pdf`/`.xlsx`/`.png` binary-safe across clean clones.
 
 Read full details in [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md).
 
@@ -193,9 +194,13 @@ python -m app.mcp.server
 python -m app.mcp.server --transport streamable-http --host 127.0.0.1 --port 8001
 
 # Run all verification suites (from <REPO_ROOT>)
-backend/.venv/Scripts/python.exe -m pytest -v            # 49/49 tests
+backend/.venv/Scripts/python.exe -m pytest -v            # 53/53 tests
 backend/.venv/Scripts/python.exe benchmarks/run_benchmarks.py
 cd frontend && npm run lint && npm run build && node --test tests/ui_regression.mjs
+
+# Build & run backend container from <REPO_ROOT> (includes /app/data/synthetic/dc_switchgear_pkg)
+docker build -f backend/Dockerfile -t amberguard-backend .
+docker run -p 8000:8000 -e AMBERGUARD_CORS_ORIGINS=http://127.0.0.1:5173 amberguard-backend
 ```
 
 ---

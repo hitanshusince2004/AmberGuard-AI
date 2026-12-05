@@ -110,6 +110,11 @@ export interface HealthStatusResponse {
   version: string;
   environment: string;
   timestamp: string;
+  public_demo_mode?: boolean;
+  write_access_restricted?: boolean;
+  allowed_demo_project_id?: string | null;
+  extraction_mode?: string;
+  llm_enabled?: boolean;
   checks: {
     database: string;
     upload_storage: string;

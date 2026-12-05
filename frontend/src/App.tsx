@@ -551,6 +551,7 @@ export function App() {
             onUploadDocument={handleUploadDocument}
             onLoadSamplePackage={handleLoadSamplePackage}
             onLoadSampleSchedule={handleLoadSampleSchedule}
+            publicDemoRestricted={Boolean(health?.public_demo_mode)}
           />
         );
       case "bid":
@@ -592,6 +593,7 @@ export function App() {
             onRunAnalysis={handleRunScheduleAnalysis}
             onSimulateWhatIf={handleSimulateWhatIf}
             onInspectEvidence={setEvidenceTarget}
+            publicDemoRestricted={Boolean(health?.public_demo_mode)}
           />
         );
       case "decision":
@@ -619,6 +621,7 @@ export function App() {
             reviewNotice={reviewNotice}
             onSubmitReview={handleSubmitReview}
             onInspectEvidence={setEvidenceTarget}
+            publicDemoRestricted={Boolean(health?.public_demo_mode)}
           />
         );
       case "audit":
