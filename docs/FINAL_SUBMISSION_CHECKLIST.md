@@ -15,7 +15,7 @@
 - [x] **Consolidated Benchmark Ledger:** Generated [benchmarks/verified_results.json](../benchmarks/verified_results.json) alongside [benchmarks/results.json](../benchmarks/results.json) and [benchmarks/summary.csv](../benchmarks/summary.csv)
 - [x] **Standalone FastMCP Verification:** Verified `11` registered tools & `32` `StdioTransport` calls (`2` handled negative error cases) cleanly logged in SQLite `audit_logs` and [benchmarks/mcp_tool_logs.json](../benchmarks/mcp_tool_logs.json)
 - [x] **Repo Hygiene & Secret Protection:** `.gitignore` excludes `.env*` (preserving `.env.example` templates), `*.db`, local video/audio/subtitle directories & artifacts, Playwright traces, `*.tsbuildinfo`, and local state; zero API keys present
-- [x] **Deployment Configs Created:** [backend/Dockerfile](../backend/Dockerfile), [.dockerignore](../.dockerignore), [render.yaml](../render.yaml), [frontend/vercel.json](../frontend/vercel.json), [.gitattributes](../.gitattributes), updated [.env.example](../.env.example) and [backend/.env.example](../backend/.env.example)
+- [x] **Deployment Configs Created:** [backend/Dockerfile](../backend/Dockerfile), [.dockerignore](../.dockerignore), [render.yaml](../render.yaml), [frontend/vercel.json](../frontend/vercel.json), [.gitattributes](../.gitattributes), [backend/.env.example](../backend/.env.example), and [frontend/.env.example](../frontend/.env.example)
 - [x] **Complete Documentation Suite:**
   - [README.md](../README.md) (+ UI screenshots in `docs/assets/`)
   - [docs/FINAL_SUBMISSION_AUDIT.md](FINAL_SUBMISSION_AUDIT.md)
