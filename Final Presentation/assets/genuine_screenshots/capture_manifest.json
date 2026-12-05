@@ -1,0 +1,108 @@
+{
+  "source_url": "https://amberguard-ai.vercel.app/",
+  "captured_at_utc": "2026-12-05T17:06:35Z",
+  "shots": [
+    {
+      "filename": "01_live_landing_hero.png",
+      "label": "Live Vercel Landing Hero (Bolt, Atlas, Chrono Standby/Live)",
+      "url": "https://amberguard-ai.vercel.app/",
+      "scroll_y": 0
+    },
+    {
+      "filename": "02_live_agent_explorer.png",
+      "label": "Interactive Specialist Character Explorer",
+      "url": "https://amberguard-ai.vercel.app/",
+      "scroll_y": 640
+    },
+    {
+      "filename": "03_live_overview_kpis.png",
+      "label": "Executive Procurement Overview KPIs & Agent Pipeline",
+      "url": "https://amberguard-ai.vercel.app/overview",
+      "scroll_y": 0
+    },
+    {
+      "filename": "04_live_overview_charts.png",
+      "label": "Executive Overview Cost & Schedule Comparison Charts",
+      "url": "https://amberguard-ai.vercel.app/overview",
+      "scroll_y": 680
+    },
+    {
+      "filename": "05_live_bid_summary.png",
+      "label": "Bolt Bid Intelligence Normalized Landed Cost",
+      "url": "https://amberguard-ai.vercel.app/bid-intelligence",
+      "scroll_y": 0
+    },
+    {
+      "filename": "06_live_bid_exclusions.png",
+      "label": "Bolt Hidden Commercial Exclusions & Conflicts",
+      "url": "https://amberguard-ai.vercel.app/bid-intelligence",
+      "scroll_y": 620
+    },
+    {
+      "filename": "07_live_evidence_drawer.png",
+      "label": "Slide-over Source Evidence Inspector with Verified BBox",
+      "url": "https://amberguard-ai.vercel.app/bid-intelligence",
+      "scroll_y": 620
+    },
+    {
+      "filename": "08_live_tech_summary.png",
+      "label": "Atlas Technical Compliance Vendor Cards & Gates",
+      "url": "https://amberguard-ai.vercel.app/technical-compliance",
+      "scroll_y": 0
+    },
+    {
+      "filename": "09_live_tech_failed_gates.png",
+      "label": "Atlas Mandatory Failed Gates & Missing Spec Audit",
+      "url": "https://amberguard-ai.vercel.app/technical-compliance",
+      "scroll_y": 400
+    },
+    {
+      "filename": "10_live_schedule_baseline.png",
+      "label": "Chrono Schedule Risk Baseline & Vendor Forecast",
+      "url": "https://amberguard-ai.vercel.app/schedule-risk",
+      "scroll_y": 0
+    },
+    {
+      "filename": "11_live_schedule_whatif.png",
+      "label": "Chrono Interactive What-If (+20d @ $20K/d) Simulation",
+      "url": "https://amberguard-ai.vercel.app/schedule-risk",
+      "scroll_y": 0
+    },
+    {
+      "filename": "12_live_schedule_dag.png",
+      "label": "Chrono NetworkX Critical Path DAG (T-01..T-12)",
+      "url": "https://amberguard-ai.vercel.app/schedule-risk",
+      "scroll_y": 1340
+    },
+    {
+      "filename": "13_live_decision_top.png",
+      "label": "Unified Decision Engine Conditional Recommendation",
+      "url": "https://amberguard-ai.vercel.app/decision-intelligence",
+      "scroll_y": 0
+    },
+    {
+      "filename": "14_live_decision_matrix.png",
+      "label": "Decision Matrix Expanded with Low-Price Override Lock",
+      "url": "https://amberguard-ai.vercel.app/decision-intelligence",
+      "scroll_y": 430
+    },
+    {
+      "filename": "15_live_human_review.png",
+      "label": "Human Review Mandatory Safety Locks & Open Queue",
+      "url": "https://amberguard-ai.vercel.app/human-review",
+      "scroll_y": 360
+    },
+    {
+      "filename": "16_live_audit_trail.png",
+      "label": "Document Versioning & Chronological Audit Trail",
+      "url": "https://amberguard-ai.vercel.app/audit-trail",
+      "scroll_y": 260
+    },
+    {
+      "filename": "17_live_mcp_registry.png",
+      "label": "FastMCP 11-Tool Registry & Live JSON Parameter Schema",
+      "url": "https://amberguard-ai.vercel.app/mcp-integration",
+      "scroll_y": 0
+    }
+  ]
+}
