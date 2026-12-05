@@ -207,7 +207,7 @@ docker run -p 8000:8000 -e AMBERGUARD_CORS_ORIGINS=http://127.0.0.1:5173 ambergu
 
 ## 10. Demo Video & Team Details
 
-- **Product Demo Video (External Link):** [Watch AmberGuard AI Demo on YouTube (Link Coming Soon)](YOUR_YOUTUBE_URL_HERE)
+- **Product Demo Video (External Link):** [Watch AmberGuard AI Demo on YouTube (Link Coming Soon)](https://youtu.be/tz4S4gMNxM8)
 - **Competition:** Kaya AI Grand Challenge 2026 — **Track 03: Vertical Agents**
 - **Repository:** `https://github.com/hitanshusince2004/AmberGuard-AI`
 - **Built By:** Hitanshu — Principal AI & Full-Stack Engineering Submission
