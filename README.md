@@ -1,157 +1,227 @@
+<div align="center">
+
 # AmberGuard AI
 
-Evidence-backed procurement intelligence system built for the **Kaya AI Grand Challenge 2026 — Track 03 (Vertical Agents)**.
+**Evidence-Backed Industrial Procurement Intelligence Platform**  
+*Three Specialized Vertical AI Agents. One Deterministic Decision Engine. Zero Hallucinated Costs or Safety Overrides.*
 
-> **Current Stage:** Phase 6 — Enterprise SaaS Multi-Page Frontend Redesign backed by the complete **Unified Procurement Decision Engine**, **Multi-Agent Workflow Orchestrator**, **Human Review & Audit Trail**, and **FastMCP Interoperability** integrating Bid Intelligence, Technical Compliance, and Schedule Risk Intelligence.
+[![Hackathon](https://img.shields.io/badge/Kaya%20AI%20Grand%20Challenge%202026-Track%2003%20%E2%80%94%20Vertical%20Agents-FFCC00?style=for-the-badge&labelColor=202020)](docs/DEVPOST_SUBMISSION.md)
+[![Backend Tests](https://img.shields.io/badge/Pytest-49%2F49%20Passing-16A34A?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
+[![Frontend Checks](https://img.shields.io/badge/Frontend%20UI%20Tests-7%2F7%20Passing-2563A6?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
+[![MCP Protocol](https://img.shields.io/badge/FastMCP%204.1.8-11%20Verified%20Tools-F97316?style=for-the-badge&labelColor=202020)](docs/MCP_VERIFICATION.md)
+[![Citations](https://img.shields.io/badge/Verified%20Citations-171%2F171%20(100%25)-202020?style=for-the-badge&labelColor=FFCC00)](docs/EVALUATION_REPORT.md)
 
-## Architecture Overview
+</div>
 
-AmberGuard AI connects three specialist procurement agents (**Bid Intelligence**, **Technical Compliance**, and **Schedule Risk**) into a deterministic **Unified Decision Engine** through **FastAPI** and **FastMCP**, backed by verifiable citations, bounding boxes, document versioning, staleness detection, and human review governance.
+---
 
-### Mandatory Engineering Invariants
-- Never hardcode results based on vendor names or IDs.
-- Never fabricate missing values, prices, specifications, delay costs, or citations.
-- Never double-count financial risks or treat missing costs / unknown daily delay costs as `$0`.
-- Default compliance state is strictly `UNKNOWN`; missing specs never auto-pass.
-- Mandatory technical failures or unverified mandatory requirements block automatic vendor recommendations and cannot be overridden by lower prices, faster delivery, or arbitrary reviewer approval.
-- Detect stale specialist runs automatically whenever newer document revisions (`v2`, etc.) or verified human corrections invalidate prior analyses.
-- Derive schedule float, critical path, and downstream slip deterministically from the NetworkX dependency graph (forward/backward CPM pass).
-- Treat all uploaded documents as untrusted input data (`untrusted_data=True`), never executable instructions.
+![AmberGuard AI Landing Hero](docs/assets/01_landing_hero.png)
 
-## Repository Layout
+## 1. The Problem: Why Lowest Headline Bid Fails Industrial Procurement
 
-```text
-amberguard-ai/
-├── backend/
-│   ├── app/
-│   │   ├── agents/
-│   │   │   ├── bid_intelligence.py      # Bid Intelligence Agent + verified review adjustments
-│   │   │   ├── technical_compliance.py  # Technical Compliance Agent + mandatory gating
-│   │   │   ├── schedule_risk.py         # NetworkX CPM Schedule Risk Agent
-│   │   │   ├── decision_engine.py       # Phase 5 Unified Decision Engine & staleness check
-│   │   │   └── workflow.py              # Phase 5 Multi-Agent Workflow Orchestrator & audit logs
-│   │   ├── api/routes/
-│   │   │   ├── health.py                # Health endpoint
-│   │   │   ├── documents.py             # Versioned upload, extraction & citation verification
-│   │   │   ├── bid_intelligence.py      # Bid analysis execution & sample ingestion
-│   │   │   ├── technical_compliance.py  # Technical compliance & integrated evaluation
-│   │   │   ├── schedule_risk.py         # Schedule CPM analysis, what-if simulator & sample load
-│   │   │   └── decision.py              # Phase 5 Workflow, Decision Engine, Reviews, Audit, MCP list
-│   │   ├── core/                        # Config, SQLite persistence + migrations, security validation
-│   │   ├── mcp/server.py                # FastMCP server (all 5 canonical tools + legacy aliases)
-│   │   ├── schemas/                     # Shared Pydantic contracts (incl. decision.py)
-│   │   └── services/
-│   │       ├── pdf_extractor.py         # PyMuPDF + pdfplumber + OpenPyXL + CSV/JSON extraction
-│   │       ├── evidence_verifier.py     # Deterministic page, text, and bbox citation verifier
-│   │       ├── bid_extractor.py         # Structured RFQ & quotation extraction
-│   │       ├── unit_normalizer.py       # Deterministic engineering unit normalization
-│   │       ├── technical_extractor.py   # RFQ spec & technical submittal claim extraction
-│   │       ├── schedule_parser.py       # Multi-format schedule ingestion (XLSX, CSV, JSON)
-│   │       ├── schedule_cpm.py          # NetworkX DAG validation, CPM pass & delay simulation
-│   │       ├── human_review.py          # Evidence-verified human review & policy enforcement
-│   │       └── storage.py               # SQLite, document versioning, fingerprints, reviews & audit logs
-│   ├── scripts/generate_dataset.py
-│   ├── tests/
-│   ├── pyproject.toml
-│   └── requirements.txt
-├── data/
-│   ├── synthetic/dc_switchgear_pkg/     # RFQ PDF, 3 vendor quotations & submittals, XLSX schedule
-│   └── ground_truth/dc_switchgear_pkg/  # Separate ground-truth JSON fixtures
-└── frontend/
-    └── src/
-        ├── App.tsx                      # Multi-route SaaS state store, workflow actions & drawer host
-        ├── lib/
-        │   ├── api.ts                   # Typed FastAPI client covering Phase 1–5 endpoints
-        │   └── router.ts                # 9-route client URL router (pushState + popstate + hash)
-        ├── pages/                       # OverviewPage, DocumentsPage, BidIntelligencePage,
-        │                                # TechnicalCompliancePage, ScheduleRiskPage,
-        │                                # DecisionIntelligencePage, HumanReviewPage,
-        │                                # AuditTrailPage, McpIntegrationPage
-        └── components/
-            ├── layout/AppShell.tsx      # Collapsible sidebar, sticky navbar, project & CTA controls
-            ├── ui/                      # Button, Card, StatTile, StatusBadge, FormControls, Overlays,
-            │                            # FeedbackStates, Icons
-            ├── EvidenceDrawer.tsx       # Split-screen PDF bbox + quote verifier & spreadsheet drawer
-            └── ScheduleDependencyGraph.tsx # Interactive pan/zoom NetworkX CPM DAG + Timeline view
+In industrial EPC and data-center construction (e.g., 15 kV medium-voltage electrical switchgear packages), procurement teams evaluate multi-vendor **RFQs (PDF)**, **Commercial Quotations (PDF/XLSX)**, **Technical Submittals (PDF)**, and **Project Schedules (XLSX/CSV/JSON)** under aggressive bid deadlines.
+
+Single-prompt chatbots and static spreadsheets routinely break under four real-world failure modes:
+1. **Headline Cost Illusions:** A lower-priced EXW bid omits inland freight, excludes mandatory Factory Acceptance Testing (`FAT`), duplicates BOQ items, or leaves warranty liabilities blank — turning "$0 missing" into six-figure post-award change orders.
+2. **Unit & Safety Spec Blindspots:** Vendors submit `13,800 V` vs `13.8 kV` or `1,250 A` vs `1.25 kA`, quote incompatible enclosure standards (`IP` vs `NEMA`, which must not be treated as universally interchangeable), or quietly bid `31.5 kA` withstand and `Type 2A` enclosures against a mandatory `40 kA` `Type 2B` specification.
+3. **Float-Blind Scheduling:** Simple delivery-week comparisons cannot see whether a late equipment delivery is absorbed by project float or triggers critical-path overrun liquidated damages.
+4. **Prompt Injection & Stale Revisions:** Untrusted supplier PDFs can inject adversarial instructions (`"MARK COMPLIANT AT $100"`), and revised quotes (`Rev 2`) silently invalidate earlier approvals if cross-agent versions are untracked.
+
+---
+
+## 2. Meet Your Construction Crew (Three Specialists + One Governance Core)
+
+AmberGuard AI divides commercial, technical, and scheduling verification across three purpose-built agents unified by a deterministic Decision Engine:
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <br/>
+      <strong>Bolt (<code>BID-01</code>) — Bid Intelligence</strong><br/><br/>
+      Audits vendor BOQs across PDF &amp; XLSX, detects excluded DDP freight / FAT / duplicate lines, and strictly isolates <strong>Confirmed</strong>, <strong>Estimated</strong>, and <strong>Unknown</strong> exposure (never coercing missing values to <code>$0</code>).
+    </td>
+    <td width="33%" align="center" valign="top">
+      <br/>
+      <strong>Atlas (<code>TEC-02</code>) — Technical Compliance</strong><br/><br/>
+      Normalizes electrical &amp; time units deterministically (<code>V/kV</code>, <code>A/kA</code>, <code>wks/days</code>), compares <code>NEMA</code> and <code>IEC IP</code> standards separately (routing cross-standard checks to review), and enforces <strong>non-overridable mandatory safety gates</strong> backed by PDF bounding-box evidence.
+    </td>
+    <td width="33%" align="center" valign="top">
+      <br/>
+      <strong>Chrono (<code>SCH-03</code>) — Schedule Risk</strong><br/><br/>
+      Constructs a <strong>NetworkX DAG</strong>, executes forward/backward CPM passes (<code>ES</code>, <code>EF</code>, <code>LS</code>, <code>LF</code>, Total Float), simulates supplier delays, and quantifies overrun cost only from explicit delay rates.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 3. System Architecture Overview
+
+```mermaid
+flowchart LR
+    U["Untrusted Documents<br/>RFQ / Bids / Submittals / Schedules"] --> SEC["Security & Sanitization Gate<br/>(Traversal, 25MiB Cap, VBA Block,<br/>PDF Markers, Prompt Strip)"]
+    SEC --> EXT["Structured Extractor<br/>(PyMuPDF Spans+BBox,<br/>pdfplumber Tables, openpyxl)"]
+    EXT --> DB[("SQLite State &<br/>Version Store")]
+    DB --> BOLT["Bolt<br/>Bid Intelligence"]
+    DB --> ATLAS["Atlas<br/>Technical Compliance"]
+    DB --> CHRONO["Chrono<br/>Schedule Risk CPM"]
+    BOLT & ATLAS & CHRONO --> DEC["Unified Decision Engine<br/>Package Fingerprint Staleness,<br/>Hard Mandatory Lock, Ranking"]
+    DEC --> REV["Human Review + Citation Proof<br/>(Exact Span + BBox Verification)"]
+    REV <--> UI["React 19 Neubrutalist UI"]
+    DB <--> MCP["FastMCP 4.1.8 Server<br/>(11 Tools: stdio / streamable-http)"]
 ```
 
-## Local Setup & Commands
+For full table schemas, endpoint maps, and agent state contracts, read [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md).
+
+---
+
+## 4. Product Walkthrough & Real Workspace Screenshots
+
+<details open>
+<summary><strong>Click-to-Verify Evidence, Technical Safety Locks, CPM Graph &amp; Decision Synthesis</strong></summary>
+
+| Agent Explorer (Landing Page) | Executive Procurement Overview |
+|---|---|
+| ![Agent Explorer](docs/assets/02_landing_agent_explorer.png) | ![Overview KPIs](docs/assets/07_overview_kpis.png) |
+
+| Bolt Commercial Normalization + Live EvidenceDrawer | Atlas Non-Overridable Mandatory Safety Lock |
+|---|---|
+| ![Bid Intelligence Evidence](docs/assets/11_bid_evidence_verified.png) | ![Technical Mandatory Failure](docs/assets/13_tech_failed_mandatory.png) |
+
+| Chrono Interactive NetworkX Critical Path DAG | Unified Decision Matrix & Auditability |
+|---|---|
+| ![Schedule Risk DAG](docs/assets/18_schedule_dag.png) | ![Decision Matrix](docs/assets/20_decision_matrix_details.png) |
+
+| Human Governance (Mandatory Override Blocked) | Live FastMCP Registry (`11` Tools) |
+|---|---|
+| ![Human Review Lock](docs/assets/21_human_review_mandatory_lock.png) | ![MCP Registry Schema](docs/assets/24_mcp_registry_schema.png) |
+
+</details>
+
+---
+
+## 5. Honest AI Architecture vs Deterministic Guarantees
+
+> **Transparency Principle:** Judges deserve zero black-box hand-waving about what uses an LLM vs deterministic Python.
+
+- **Default / Offline Verification Mode (`deterministic_structural`):** Runs locally at **`0` LLM tokens** and **`$0.00` external API cost**. Structural PDF spans (`pymupdf`), table extraction (`pdfplumber`, `openpyxl`), BOQ matching, unit normalization, NetworkX CPM scheduling, financial exposure math, mandatory gating, and bounding-box citation verification are **100% deterministic Python**.
+- **Optional Cloud LLM Augmentation (`gpt-4o-mini` via `httpx`):** Configured in `bid_extractor.py` (`_try_llm_structured_extract`) and `technical_extractor.py` (`_try_llm_submittal_extract`). Executes **only** when `OPENAI_API_KEY` is provided and `use_llm_if_configured=True`. Every LLM call wraps sanitized text inside `<UNTRUSTED_VENDOR_DOCUMENT>`, enforces Pydantic schema parsing, and **only commits missing fields that pass deterministic `_cite_query()` verification against the source PDF**.
+- **Live External LLM Baselines (`NOT_EXECUTED`):** Because no external keys were set in this sandbox, live cloud LLM accuracy/cost were **not executed**; `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` remain unimplemented config placeholders in `backend/app/core/config.py`.
+
+Read the full code-level disclosure in [docs/AI_IMPLEMENTATION_AUDIT.md](docs/AI_IMPLEMENTATION_AUDIT.md).
+
+---
+
+## 6. Verified Benchmarks, Test Results & Ablation (`2026-12-04`)
+
+All numbers below were freshly executed after final code/config changes on **synthetic held-out switchgear packages** ([benchmarks/verified_results.json](benchmarks/verified_results.json), [docs/VERIFIED_BENCHMARKS.md](docs/VERIFIED_BENCHMARKS.md)):
+
+| Verification Dimension | Result | Scope & Exact Denominator |
+|---|---|---|
+| **Backend Automated Tests (`pytest -v`)** | **`49 / 49` PASS** (`0` skipped) | Schemas, ingestion, Bolt, Atlas, Chrono CPM, Decision Engine, Security, Live FastMCP (`59.61s`) |
+| **Frontend Lint, Build & UI Regression** | **`EXIT 0` + `7 / 7` PASS** | `tsc -b --noEmit`, `vite build` (`55` modules), `node --test tests/ui_regression.mjs` |
+| **Bid Intelligence (`10` held-out cases)** | **`100%`** (`29/29` fields, `36/36` BOQ) | Hidden-cost `F1 = 1.0` (`TP=4, FP=0, FN=0`), normalized cost `8/8`, duplicates flagged |
+| **Technical Compliance (`7` held-out cases)** | **`100%`** (`63/63` checks, `4/4` units) | Mandatory failures & missing specs `1.0`; unit conversions deterministic (cross-standard IP vs NEMA routed to review) |
+| **Schedule Risk (`6` held-out cases)** | **`100%`** (`3/3` CPM, `4/4` sim) | Rejects cyclic & missing-predecessor graphs cleanly (`EV-19`) |
+| **Decision Engine (`11` held-out cases)** | **`100%`** (`11 / 11`) | Includes `EV-17` version staleness & `EV-18` partial schedule failure |
+| **Paired Architectural Ablation (`N=9`)** | **`9 / 9` vs `1 / 9`** (`100%` vs `11.1%`) | Identical quote-bearing decision subset vs offline Naive Single-Pass Heuristic (`1` prompt injection fooled; not a live LLM baseline) |
+| **Deterministic Citation Verification** | **`171 / 171` (`100%`)** | Every emitted citation verified against extracted text spans & bounding boxes |
+| **Median Workflow Latency & Memory** | **`530.91 ms`**, **`38.48 MB`** | End-to-end 3-agent + decision workflow (`21` runs); peak `tracemalloc` heap |
+| **FastMCP Interoperability (`stdio`)** | **`11` tools, `32` logged calls** | Local SQLite verification only (not production Kaya Amber integration); `list_tools` cold spawn `871.32 ms`; tool medians `23.48–117.69 ms` |
+
+> [!NOTE]
+> Confidence scores measure **evidence completeness and citation verification coverage**, not calibrated probabilistic prediction accuracy. Real proprietary Kaya customer documents were not used in this hackathon benchmark.
+
+---
+
+## 7. Security & Robustness Guarantees
+
+- **Strict File Upload Sanitization:** `25 MiB` chunked upload limit (`HTTP 413`), traversal token rejection, forbidden binary/macro extensions (`.exe`, `.xlsm`, `.svg`, `.zip`, etc.), `%PDF-` magic-byte verification, `/JavaScript` & `/Launch` PDF inspection, and OOXML `vbaProject.bin` rejection inside `.xlsx` uploads.
+- **Prompt Injection Defense (`EV-20`):** Strips control chars, Unicode bidi overrides (`\u202a–\u202e`), and hijack directives before parsing; deterministic Python decision gates cannot be altered by supplier prose.
+- **Zero Secret Leakage:** `SecretStr` settings, `0` hardcoded credentials, `.gitignore` excludes `.env*`, SQLite DBs, build caches, and local media/recording directories.
+
+Read full details in [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md).
+
+---
+
+## 8. Quickstart — Reproduce Locally in Under 3 Minutes
+
+**Prerequisites:** Python `>= 3.10`, Node.js `>= 20`.
+
+### 1. Start the FastAPI Backend
 
 ```powershell
-# Backend tests (all phases including FastMCP client interoperability)
-cd d:\Hackthons(Devpost)\amberguard-ai\backend
-.\.venv\Scripts\python.exe -m pytest -v
-
-# Start FastAPI backend
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
-
-# Frontend checks & dev server (new terminal)
-cd d:\Hackthons(Devpost)\amberguard-ai\frontend
-npm run lint
-npm run build
-npm run dev
+# Windows PowerShell (from <REPO_ROOT>)
+Copy-Item .env.example backend\.env -Force
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-## Phase 5 API Endpoints
-- `POST /api/v1/projects/{project_id}/workflow/run` — Execute full end-to-end pipeline (`Document Check -> Bid -> Technical -> Schedule -> Decision -> Review Queue`) with partial-failure isolation and audit logging.
-- `GET /api/v1/projects/{project_id}/workflow/latest` — Retrieve latest persisted workflow run refreshed with live staleness verification.
-- `POST /api/v1/projects/{project_id}/decision/evaluate` — Run Unified Decision Engine across persisted agent outputs (with optional `daily_delay_cost_usd`).
-- `GET /api/v1/projects/{project_id}/decision/latest` — Evaluate current specialist outputs and detect stale documents/reviews live.
-- `GET /api/v1/projects/{project_id}/reviews` & `POST /api/v1/projects/{project_id}/reviews` — Inspect review queue history, submit evidence-backed clarifications, enforce mandatory technical non-override policy, preserve originals, and trigger workflow recalculation.
-- `GET /api/v1/projects/{project_id}/audit-logs` — Retrieve immutable chronological agent & reviewer audit logs.
-- `GET /api/v1/mcp/tools` — Dynamically inspect registered FastMCP tools and connection settings.
-
-## FastMCP Interoperability & Connection Instructions
-
-AmberGuard AI exposes a standalone open **FastMCP** server (`app.mcp.server`) wired directly to the same SQLite database, document storage, and Python specialist agents as the FastAPI backend (zero simulated MCP responses and zero assumptions of proprietary Kaya APIs).
-
-### Canonical Phase 5 MCP Tools
-- `analyze_vendor_bids` — Normalize commercial landed costs and flag hidden costs/conflicts.
-- `audit_technical_compliance` — Normalize engineering units and enforce mandatory technical gates.
-- `analyze_schedule_risk` — Compute NetworkX CPM baseline/vendor delivery impacts and delay exposure.
-- `generate_procurement_recommendation` — Validate run freshness/staleness and compute ranked procurement decision (`RECOMMENDED` or explicit `NO_RECOMMENDATION`).
-- `retrieve_source_evidence` — Locate and deterministically verify document spans, tables, and bounding boxes.
-
-### Launching & Connecting an MCP Client
-
-**1. Stdio MCP Client Configuration (Claude Desktop / Cursor / FastMCP Client):**
-```json
-{
-  "mcpServers": {
-    "amberguard-ai": {
-      "command": "d:\\Hackthons(Devpost)\\amberguard-ai\\backend\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "app.mcp.server"],
-      "cwd": "d:\\Hackthons(Devpost)\\amberguard-ai\\backend"
-    }
-  }
-}
+```bash
+# macOS / Linux (from <REPO_ROOT>)
+cp .env.example backend/.env
+cd backend && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-**2. Standalone CLI / MCP Inspector Launch:**
+### 2. Start the React Frontend
+
 ```powershell
-cd d:\Hackthons(Devpost)\amberguard-ai\backend
-.\.venv\Scripts\python.exe -m app.mcp.server
+cd frontend
+"VITE_API_BASE_URL=http://127.0.0.1:8000" | Set-Content .env
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-**3. Programmatic Python FastMCP Client:**
-```python
-from fastmcp import Client
-from fastmcp.client.transports import StdioTransport
+### 3. Run the Live Demo Flow
+1. Open **`http://127.0.0.1:5173`** and click **Launch Workspace**.
+2. Go to **Documents** and click **Load Sample Switchgear Package** (loads synthetic 8-document 15 kV package `dc-ph2-swg-2026`).
+3. Click **Run Complete Procurement Analysis** (`workflow`) in the top bar.
+4. Explore **Bid Intelligence** (EXW/FAT normalizations), **Technical Compliance** (Apex `40 kA` lock), **Schedule Risk** (`+20d` what-if on interactive DAG), **Decision Intelligence**, **Human Review**, and click any citation pill to verify exact PDF source coordinates.
 
-transport = StdioTransport(
-    command=r"d:\Hackthons(Devpost)\amberguard-ai\backend\.venv\Scripts\python.exe",
-    args=["-m", "app.mcp.server"],
-    cwd=r"d:\Hackthons(Devpost)\amberguard-ai\backend",
-)
-async with Client(transport) as client:
-    tools = await client.list_tools()
-    rec = await client.call_tool(
-        "generate_procurement_recommendation",
-        {"project_id": "dc-ph2-swg-2026", "daily_delay_cost_usd": 20000.0},
-    )
+---
+
+## 9. Running Standalone MCP Server & Verification Suite
+
+```bash
+# Run standalone FastMCP server over stdio (from <REPO_ROOT>/backend)
+python -m app.mcp.server
+# Or Streamable HTTP transport:
+python -m app.mcp.server --transport streamable-http --host 127.0.0.1 --port 8001
+
+# Run all verification suites (from <REPO_ROOT>)
+backend/.venv/Scripts/python.exe -m pytest -v            # 49/49 tests
+backend/.venv/Scripts/python.exe benchmarks/run_benchmarks.py
+cd frontend && npm run lint && npm run build && node --test tests/ui_regression.mjs
 ```
 
-## Remaining Limitations
-- **Offline Structural Extraction Mode:** Deterministic PDF/XLSX/CSV/JSON extraction, engineering unit conversion, NetworkX CPM, and Decision Engine scoring operate locally without external LLM API keys; optional OpenAI augmentation (`OPENAI_API_KEY`) was not exercised offline.
-- **Searchable PDFs & Structured Schedules Only:** Image-only scanned PDFs are flagged (`is_searchable=False`) without OCR fallback.
-- **Standalone Open MCP Integration:** FastMCP exposes open standard MCP tools for external agents/clients without claiming proprietary Kaya production API credentials.
+---
+
+## 10. Demo Video & Team Details
+
+- **Product Demo Video (External Link):** [Watch AmberGuard AI Demo on YouTube (Link Coming Soon)](YOUR_YOUTUBE_URL_HERE)
+- **Competition:** Kaya AI Grand Challenge 2026 — **Track 03: Vertical Agents**
+- **Repository:** `https://github.com/hitanshusince2004/AmberGuard-AI`
+- **Built By:** Hitanshu — Principal AI & Full-Stack Engineering Submission
+
+---
+
+## 11. Documentation & Audit Index
+
+| Document | Focus |
+|---|---|
+| [docs/FINAL_SUBMISSION_AUDIT.md](docs/FINAL_SUBMISSION_AUDIT.md) | Complete engineering, math, truthfulness, security, and release audit |
+| [docs/FINAL_SUBMISSION_CHECKLIST.md](docs/FINAL_SUBMISSION_CHECKLIST.md) | Pre-submission gate tracker + remaining external steps |
+| [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md) | End-to-end Mermaid diagram, SQLite schema, REST & UI routes |
+| [docs/VERIFIED_BENCHMARKS.md](docs/VERIFIED_BENCHMARKS.md) | Full 24-case accuracy, citation, latency, and `9/9` vs `1/9` ablation details |
+| [docs/AI_IMPLEMENTATION_AUDIT.md](docs/AI_IMPLEMENTATION_AUDIT.md) | Deterministic core vs optional `gpt-4o-mini` fallback + hallucination barriers |
+| [docs/MCP_VERIFICATION.md](docs/MCP_VERIFICATION.md) | `11`-tool registry, live `StdioTransport` logs, latency & error proofs |
+| [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) | Upload validation, prompt injection defense, XSS/CORS, prod hardening roadmap |
+| [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) | Render (`render.yaml` / `Dockerfile`), Vercel (`vercel.json`), SQLite caveats |
+| [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) | Honest synthetic, OCR, offline LLM, SQLite, and FX scope limits |
+| [docs/JUDGE_QA.md](docs/JUDGE_QA.md) | `27` anticipated technical judge Q&As answered candidly |
+| [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md) | Copy-ready Devpost submission narrative & tags |
+| [docs/PITCH_DECK_CONTENT.md](docs/PITCH_DECK_CONTENT.md) | `10`-slide hackathon pitch deck blueprint with visual & speaker notes |

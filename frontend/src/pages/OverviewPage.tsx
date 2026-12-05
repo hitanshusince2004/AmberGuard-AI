@@ -6,6 +6,13 @@ import {
   resolveChronoState,
   STATE_LABELS,
 } from "../lib/agents";
+import {
+  formatExposureCompleteness,
+  formatRecommendationStatus,
+  formatReviewStatus,
+  formatVendorDecision,
+  formatWorkflowStatus,
+} from "../lib/statusLabels";
 import type {
   BidIntelligenceReport,
   DocumentRecord,
@@ -24,6 +31,7 @@ import { Button } from "../components/ui/Button";
 import { Card, CardHeader, StatTile } from "../components/ui/Card";
 import { EmptyState, WorkspaceSkeleton } from "../components/ui/FeedbackStates";
 import { DecisionIcon, DocumentsIcon, PlayIcon } from "../components/ui/Icons";
+import { Tooltip } from "../components/ui/Overlays";
 import {
   ConfidenceMeter,
   StatusBadge,
@@ -85,6 +93,9 @@ export function OverviewPage({
   onInspectEvidence,
 }: OverviewPageProps) {
   const [hoveredVendorId, setHoveredVendorId] = useState<string | null>(null);
+  const [hoveredScheduleVendorId, setHoveredScheduleVendorId] = useState<string | null>(
+    null
+  );
 
   if (loading && documents.length === 0) {
     return <WorkspaceSkeleton />;
@@ -213,11 +224,11 @@ export function OverviewPage({
       <section className="ag-card overflow-hidden bg-[var(--ag-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 flex-1 items-center gap-4">
-            {/* Compact Overlapping AI Crew Medallion */}
-            <div className="hidden items-center -space-x-3 rounded-2xl border-2 border-[var(--ag-border)] bg-[var(--ag-yellow-tint)] px-3 py-1.5 shadow-[var(--ag-shadow-sm)] sm:flex">
-              <MascotIllustration agent="bolt" state={boltState} size="sm" />
-              <MascotIllustration agent="atlas" state={atlasState} size="sm" />
-              <MascotIllustration agent="chrono" state={chronoState} size="sm" />
+            {/* Prominent Overlapping AI Crew Medallion */}
+            <div className="hidden items-center -space-x-2 rounded-2xl border-2 border-[var(--ag-border)] bg-[var(--ag-yellow-tint)] px-3.5 py-2 shadow-[var(--ag-shadow-sm)] sm:flex">
+              <MascotIllustration agent="bolt" state={boltState} size="md" />
+              <MascotIllustration agent="atlas" state={atlasState} size="md" />
+              <MascotIllustration agent="chrono" state={chronoState} size="md" />
             </div>
 
             <div className="min-w-0 space-y-1.5">
@@ -229,35 +240,47 @@ export function OverviewPage({
                   {projectId}
                 </span>
                 {decisionReport && (
-                  <StatusBadge
-                    dot
-                    tone={
-                      decisionReport.package_integrity_status === "VALID"
-                        ? "emerald"
-                        : decisionReport.any_agent_stale
-                        ? "amber"
-                        : "rose"
-                    }
-                    label={decisionReport.package_integrity_status.replace(/_/g, " ")}
-                  />
+                  <Tooltip
+                    content={`Backend integrity status: ${decisionReport.package_integrity_status}`}
+                  >
+                    <StatusBadge
+                      dot
+                      tone={
+                        decisionReport.package_integrity_status === "VALID"
+                          ? "emerald"
+                          : decisionReport.any_agent_stale
+                          ? "amber"
+                          : "rose"
+                      }
+                      label={
+                        decisionReport.package_integrity_status === "VALID"
+                          ? "Inputs Up-to-Date"
+                          : decisionReport.any_agent_stale
+                          ? "Stale Documents — Re-Run Needed"
+                          : decisionReport.package_integrity_status.replace(/_/g, " ")
+                      }
+                    />
+                  </Tooltip>
                 )}
-                {workflowReport && (
-                  <StatusBadge
-                    tone={
-                      workflowReport.status === "COMPLETED"
-                        ? "emerald"
-                        : workflowReport.status === "PARTIAL_FAILURE" ||
-                          workflowReport.status === "FAILED"
-                        ? "rose"
-                        : "amber"
-                    }
-                    label={
-                      workflowReport.status === "COMPLETED_WITH_BLOCKERS"
-                        ? "COMPLETED WITH BLOCKERS (Approval Pending)"
-                        : workflowReport.status
-                    }
-                  />
-                )}
+                {workflowReport &&
+                  (() => {
+                    const wfLabel = formatWorkflowStatus(workflowReport.status);
+                    return (
+                      <Tooltip content={`Backend workflow status: ${wfLabel.code}`}>
+                        <StatusBadge
+                          tone={
+                            workflowReport.status === "COMPLETED"
+                              ? "emerald"
+                              : workflowReport.status === "PARTIAL_FAILURE" ||
+                                workflowReport.status === "FAILED"
+                              ? "rose"
+                              : "amber"
+                          }
+                          label={wfLabel.label}
+                        />
+                      </Tooltip>
+                    );
+                  })()}
               </div>
 
               <h2 className="font-display text-lg font-bold tracking-tight text-[var(--ag-ink)]">
@@ -449,19 +472,19 @@ export function OverviewPage({
               hint="Evidence completeness (not accuracy)"
             />
             <StatTile
-              label="Decision Recommendation"
+              label="Award Candidate"
               value={
                 decisionReport?.recommended_vendor_id
                   ? decisionReport.recommended_vendor_name ||
                     decisionReport.recommended_vendor_id
                   : decisionReport
-                  ? "No Auto-Award"
+                  ? "No Eligible Candidate"
                   : "Not Run"
               }
               tone={decisionReport?.recommended_vendor_id ? "emerald" : "amber"}
               hint={
                 decisionReport
-                  ? decisionReport.recommendation_status.replace(/_/g, " ")
+                  ? formatRecommendationStatus(decisionReport.recommendation_status).label
                   : "Run Complete Analysis"
               }
               onClick={() => onNavigate("decision")}
@@ -659,7 +682,9 @@ export function OverviewPage({
                 }
                 subtitle={
                   recommendedEval
-                    ? "Recommendation candidate subject to final human purchasing sign-off."
+                    ? openAlerts > 0 || recommendedEval.cost_breakdown.has_unquantified_risks
+                      ? "Conditional award candidate — unresolved review blockers or unquantified items require human buyer sign-off."
+                      : "Recommendation candidate subject to final human purchasing sign-off."
                     : decisionReport?.recommendation_summary ||
                       "Execute Run Complete Analysis to evaluate commercial, technical, and schedule risk together."
                 }
@@ -822,11 +847,20 @@ export function OverviewPage({
                             <span className="font-mono text-[11px] text-[var(--ag-ink-subtle)]">
                               {row.vendorId}
                             </span>
-                            <StatusBadge tone={row.badgeTone} label={row.badgeLabel} />
+                            <Tooltip content={`Backend status: ${row.badgeLabel}`}>
+                              <StatusBadge
+                                tone={row.badgeTone}
+                                label={
+                                  decisionReport
+                                    ? formatVendorDecision(row.badgeLabel).label
+                                    : formatExposureCompleteness(row.badgeLabel).label
+                                }
+                              />
+                            </Tooltip>
                           </div>
                           <div className="font-mono text-xs font-bold text-[var(--ag-ink)] tabular-nums">
                             {row.hasUnknownCost
-                              ? `${moneyShort(row.totalShown, row.currency)} + UNKNOWN`
+                              ? `${moneyShort(row.totalShown, row.currency)} + Conditional / Incomplete`
                               : moneyShort(row.totalShown, row.currency)}
                           </div>
                         </div>
@@ -834,18 +868,21 @@ export function OverviewPage({
                         <div className="mt-2 flex h-4 w-full overflow-hidden rounded-full border-2 border-[var(--ag-border)] bg-[var(--ag-surface)]">
                           {baseW > 0 && (
                             <div
-                              className="h-full border-r border-[var(--ag-border)] bg-[#16A34A]"
+                              className="h-full border-r border-[var(--ag-border)] bg-[#16A34A] transition-all duration-300"
                               style={{ width: `${baseW}%` }}
                             />
                           )}
                           {adjW > 0 && (
                             <div
-                              className="h-full border-r border-[var(--ag-border)] bg-[#FFCC00]"
+                              className="h-full border-r border-[var(--ag-border)] bg-[#FFCC00] transition-all duration-300"
                               style={{ width: `${adjW}%` }}
                             />
                           )}
                           {delW > 0 && (
-                            <div className="h-full bg-[#DC2626]" style={{ width: `${delW}%` }} />
+                            <div
+                              className="h-full bg-[#DC2626] transition-all duration-300"
+                              style={{ width: `${delW}%` }}
+                            />
                           )}
                         </div>
 
@@ -897,9 +934,12 @@ export function OverviewPage({
                       sr.targetDay !== null && sr.targetDay !== undefined
                         ? Math.min(100, (sr.targetDay / maxScheduleDay) * 100)
                         : null;
+                    const isSchedHover = hoveredScheduleVendorId === sr.vendorId;
                     return (
                       <div
                         key={sr.vendorId}
+                        onMouseEnter={() => setHoveredScheduleVendorId(sr.vendorId)}
+                        onMouseLeave={() => setHoveredScheduleVendorId(null)}
                         className="rounded-xl border-2 border-[var(--ag-border)] bg-[var(--ag-surface-muted)] p-3 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -910,7 +950,7 @@ export function OverviewPage({
                             <span>
                               {sr.revisedFinishDay !== null && sr.revisedFinishDay !== undefined
                                 ? `Day ${sr.revisedFinishDay}`
-                                : "UNSIMULATED"}
+                                : "Incomplete Lead Time"}
                             </span>
                             <StatusBadge
                               tone={toneForSeverity(sr.riskLevel)}
@@ -932,13 +972,32 @@ export function OverviewPage({
                           )}
                           {pct > 0 && (
                             <div
-                              className={`h-full ${
+                              className={`h-full transition-all duration-300 ${
                                 sr.overrunDays > 0 ? "bg-[#F97316]" : "bg-[#2563A6]"
                               }`}
                               style={{ width: `${pct}%` }}
                             />
                           )}
                         </div>
+                        {isSchedHover && (
+                          <div className="ag-badge-pop mt-2 flex flex-wrap gap-3 rounded-lg border-2 border-[var(--ag-border)] bg-[var(--ag-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold">
+                            <span>
+                              Site Arrival:{" "}
+                              {sr.arrivalDay !== null && sr.arrivalDay !== undefined
+                                ? `Day ${sr.arrivalDay}`
+                                : "Unknown"}
+                            </span>
+                            <span>
+                              Project Finish:{" "}
+                              {sr.revisedFinishDay !== null && sr.revisedFinishDay !== undefined
+                                ? `Day ${sr.revisedFinishDay}`
+                                : "Unverified"}
+                            </span>
+                            {sr.targetDay !== null && sr.targetDay !== undefined && (
+                              <span>Contract Target: Day {sr.targetDay}</span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -979,10 +1038,12 @@ export function OverviewPage({
                         <span className="font-bold text-[var(--ag-ink)]">
                           {q.vendor_name} • {q.title}
                         </span>
-                        <StatusBadge
-                          tone={toneForEpistemic(q.review_status)}
-                          label={q.review_status}
-                        />
+                        <Tooltip content={`Backend status: ${q.review_status}`}>
+                          <StatusBadge
+                            tone={toneForEpistemic(q.review_status)}
+                            label={formatReviewStatus(q.review_status).label}
+                          />
+                        </Tooltip>
                       </div>
                       <p className="mt-1 text-[11px] font-medium text-[var(--ag-ink-muted)]">
                         {q.reason}
@@ -1026,7 +1087,10 @@ export function OverviewPage({
                     Package Fingerprint &amp; Confidence Notice
                   </div>
                   <p className="mt-1 font-mono text-[11px] font-semibold text-[var(--ag-ink-muted)]">
-                    Fingerprint: {decisionReport.package_fingerprint}
+                    Fingerprint: {decisionReport.package_fingerprint} • Integrity:{" "}
+                    {decisionReport.package_integrity_status} • Recommendation:{" "}
+                    {decisionReport.recommendation_status}
+                    {workflowReport ? ` • Workflow: ${workflowReport.status}` : ""}
                   </p>
                   <p className="mt-1 text-[11px] text-[var(--ag-ink-muted)]">
                     {decisionReport.confidence_epistemic_disclaimer}

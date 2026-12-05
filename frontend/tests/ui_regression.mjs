@@ -33,6 +33,7 @@ export { AgentExplorer } from ${JSON.stringify(path.join(frontendRoot, "src/comp
 export { MascotIllustration } from ${JSON.stringify(path.join(frontendRoot, "src/components/mascots/AgentMascots.tsx"))};
 export { EvidenceDrawer } from ${JSON.stringify(path.join(frontendRoot, "src/components/EvidenceDrawer.tsx"))};
 export { OverviewPage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/OverviewPage.tsx"))};
+export { LandingPage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/LandingPage.tsx"))};
 export { DocumentsPage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/DocumentsPage.tsx"))};
 export { BidIntelligencePage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/BidIntelligencePage.tsx"))};
 export { TechnicalCompliancePage } from ${JSON.stringify(path.join(frontendRoot, "src/pages/TechnicalCompliancePage.tsx"))};
@@ -250,11 +251,13 @@ test("router resolves all 9 application routes cleanly", () => {
     globalThis.window.location = { pathname: r.path, hash: "" };
     assert.equal(ui.resolveRouteFromLocation(), r.key);
   }
+  globalThis.window.location = { pathname: "/", hash: "" };
+  assert.equal(ui.resolveRouteFromLocation(), "landing");
   globalThis.window.location = { pathname: "/nonexistent", hash: "" };
   assert.equal(ui.resolveRouteFromLocation(), "overview");
 });
 
-test("AppShell renders loading, error, stale, and COMPLETED_WITH_BLOCKERS states clearly", () => {
+test("AppShell renders loading, error, stale, and human-friendly workflow statuses cleanly", () => {
   const html = renderToStaticMarkup(
     React.createElement(ui.AppShell, {
       activeRoute: "decision",
@@ -278,7 +281,7 @@ test("AppShell renders loading, error, stale, and COMPLETED_WITH_BLOCKERS states
     })
   );
   assert.match(html, /API Healthy/);
-  assert.match(html, /Workflow: COMPLETED_WITH_BLOCKERS \(Approval Pending\)/);
+  assert.match(html, /Analysis complete — review required/);
   assert.match(html, /Multi-Agent Procurement Pipeline Executing/);
   assert.match(html, /Stale Agent Outputs Detected/);
   assert.match(html, /Simulated upstream timeout/);
@@ -353,7 +356,8 @@ test("OverviewPage renders skeleton loading, empty state, and partial exposure w
     })
   );
   assert.match(partialHtml, /Lowest Partial Exposure \(Incomplete\)/);
-  assert.match(partialHtml, /COMPLETED WITH BLOCKERS \(Approval Pending\)/);
+  assert.match(partialHtml, /Analysis complete — review required/);
+  assert.match(partialHtml, /Workflow: COMPLETED_WITH_BLOCKERS/);
 });
 
 test("DecisionIntelligencePage distinguishes partial exposure, stale states, and zero eligible vendor", () => {
@@ -387,6 +391,7 @@ test("DecisionIntelligencePage distinguishes partial exposure, stale states, and
   );
   assert.match(partialDecHtml, /Partial Landed Cost/);
   assert.match(partialDecHtml, /Partial \/ Conditional Exposure/);
+  assert.match(partialDecHtml, /Conditional Award Candidate/);
   assert.match(partialDecHtml, /INCOMPLETE \(Unknown costs omitted\)/);
 
   const staleHtml = renderToStaticMarkup(
@@ -512,6 +517,7 @@ test("Documents, Bid, Technical, Schedule, HumanReview, Audit, MCP & EvidenceDra
   );
   assert.match(hrHtml, /TBD Switchboard Scope/);
   assert.match(hrHtml, /Policy block enforced/);
+  assert.match(hrHtml, /Total Quoted Price: \$1,420,000\.00/);
 
   const auditHtml = renderToStaticMarkup(
     React.createElement(ui.AuditTrailPage, {
@@ -582,10 +588,35 @@ test("AgentExplorer, industrial robot mascots, and theme switcher reflect real b
   assert.doesNotMatch(explorerHtml, /ag-scan-beam/);
 
   const runningBoltHtml = renderToStaticMarkup(
-    React.createElement(ui.MascotIllustration, { agent: "bolt", state: "running", size: "lg" })
+    React.createElement(ui.MascotIllustration, { agent: "bolt", state: "running", size: "xl" })
   );
   assert.match(runningBoltHtml, /ag-mascot-running/);
+  assert.match(runningBoltHtml, /ag-mascot-interactive/);
+  assert.match(runningBoltHtml, /ag-eye-blink/);
   assert.match(runningBoltHtml, /ag-scan-beam/);
+  assert.match(runningBoltHtml, /ag-doc-scan-line/);
+
+  const landingHtml = renderToStaticMarkup(
+    React.createElement(ui.LandingPage, {
+      projectId: "dc-ph2-swg-2026",
+      health: { status: "ok", service: "amberguard", phase: "phase-7", allowed_extensions: [".pdf"], database_ok: true },
+      documentCount: 8,
+      bidReport: null,
+      techReport: null,
+      scheduleReport: null,
+      decisionReport: null,
+      theme: "light",
+      onToggleTheme: () => {},
+      onLaunchWorkspace: () => {},
+    })
+  );
+  assert.match(landingHtml, /Meet your smartest construction crew\./);
+  assert.match(landingHtml, /Three intelligent specialists\. One evidence-backed procurement decision\./);
+  assert.match(landingHtml, /Launch Workspace/);
+  assert.match(landingHtml, /Meet the Agents/);
+  assert.match(landingHtml, /How AmberGuard Works/);
+  assert.match(landingHtml, /Explore the 4-Stage Evidence Pipeline/);
+  assert.match(landingHtml, /Kaya AI Grand Challenge 2026/);
 
   const completedAtlasHtml = renderToStaticMarkup(
     React.createElement(ui.MascotIllustration, { agent: "atlas", state: "completed", size: "md" })
@@ -896,4 +927,5 @@ test("Populated specialist workspaces, DAG graph, and executive pipeline render 
   assert.match(overviewFullHtml, /Multi-Agent Verification Pipeline/);
   assert.match(overviewFullHtml, /Interactive Agent Explorer/);
   assert.match(overviewFullHtml, /Vendor Completion vs\. Contractual Target/);
+  assert.match(overviewFullHtml, /Conditional award candidate/);
 });

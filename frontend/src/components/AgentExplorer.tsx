@@ -259,7 +259,7 @@ export function AgentExplorer({
             <MascotIllustration
               agent={selectedId}
               state={activeVisualState}
-              size="lg"
+              size="xl"
             />
           </div>
 

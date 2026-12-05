@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: amberguard-ai-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: AMBERGUARD_ENV
+        value: production
+      # Set this in Render Dashboard to your deployed Vercel/Cloudflare Pages origin
+      - key: AMBERGUARD_CORS_ORIGINS
+        value: https://amberguard-ai.vercel.app,http://127.0.0.1:5173
+      - key: AMBERGUARD_SQLITE_PATH
+        value: /tmp/amberguard/amberguard.db
+      - key: AMBERGUARD_UPLOAD_DIR
+        value: /tmp/amberguard/uploads
+      - key: AMBERGUARD_MAX_UPLOAD_MB
+        value: "25"
+      - key: AMBERGUARD_ALLOWED_EXTENSIONS
+        value: .pdf,.xlsx,.csv,.json
+      # Optional: leave blank for deterministic offline extraction ($0 LLM spend)
+      - key: OPENAI_API_KEY
+        sync: false
+    # NOTE: Render's `free` plan uses an ephemeral filesystem (restarts reset SQLite/uploads;
+    # re-load the built-in switchgear demo package via POST /api/v1/documents/load-sample-switchgear).
+    # For persistent SQLite + uploaded PDFs across restarts, upgrade `plan: starter` and mount:
+    # disk:
+    #   name: amberguard-data
+    #   mountPath: /data/amberguard
+    #   sizeGB: 1

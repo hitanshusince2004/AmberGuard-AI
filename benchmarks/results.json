@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-02T04:01:30.366156+00:00",
+  "generated_at_utc": "2026-12-04T17:06:04.886455+00:00",
   "environment": {
     "os": "Windows-10-10.0.26300-SP0",
     "python_version": "3.10.10",
-    "node_version": "v24.13.0",
+    "node_version": "v22.15.0",
     "cpu_architecture": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
     "logical_cpus": 12,
     "total_ram_gb": 7.34,
@@ -103,54 +103,54 @@
   "performance_benchmarks": {
     "document_ingestion_ms": {
       "n": 102,
-      "min_ms": 23.78,
-      "median_ms": 160.69,
-      "mean_ms": 170.41,
-      "p95_ms": 374.62,
-      "max_ms": 838.83
+      "min_ms": 27.12,
+      "median_ms": 240.97,
+      "mean_ms": 242.04,
+      "p95_ms": 562.94,
+      "max_ms": 1427.5
     },
     "bid_intelligence_agent_ms": {
       "n": 20,
-      "min_ms": 35.03,
-      "median_ms": 89.84,
-      "mean_ms": 87.12,
-      "p95_ms": 129.74,
-      "max_ms": 274.9
+      "min_ms": 42.51,
+      "median_ms": 118.37,
+      "mean_ms": 105.21,
+      "p95_ms": 159.29,
+      "max_ms": 250.26
     },
     "technical_compliance_agent_ms": {
       "n": 17,
-      "min_ms": 33.9,
-      "median_ms": 86.61,
-      "mean_ms": 70.34,
-      "p95_ms": 95.99,
-      "max_ms": 98.68
+      "min_ms": 41.04,
+      "median_ms": 102.45,
+      "mean_ms": 90.7,
+      "p95_ms": 137.82,
+      "max_ms": 193.58
     },
     "schedule_risk_agent_ms": {
       "n": 15,
-      "min_ms": 39.51,
-      "median_ms": 137.37,
-      "mean_ms": 135.67,
-      "p95_ms": 258.69,
-      "max_ms": 445.46
+      "min_ms": 46.71,
+      "median_ms": 168.3,
+      "mean_ms": 148.58,
+      "p95_ms": 239.47,
+      "max_ms": 277.56
     },
     "decision_engine_ms": {
       "n": 10,
-      "min_ms": 38.39,
-      "median_ms": 40.44,
-      "mean_ms": 40.28,
-      "p95_ms": 41.83,
-      "max_ms": 42.34
+      "min_ms": 41.56,
+      "median_ms": 47.41,
+      "mean_ms": 57.19,
+      "p95_ms": 103.36,
+      "max_ms": 137.94
     },
     "complete_workflow_ms": {
       "n": 21,
-      "min_ms": 174.21,
-      "median_ms": 279.74,
-      "mean_ms": 345.5,
-      "p95_ms": 498.71,
-      "max_ms": 536.82
+      "min_ms": 245.06,
+      "median_ms": 530.91,
+      "mean_ms": 533.95,
+      "p95_ms": 728.09,
+      "max_ms": 977.78
     },
     "memory": {
-      "tracemalloc_peak_mb": 38.49,
+      "tracemalloc_peak_mb": 38.48,
       "process_rss_before_mb": null,
       "process_rss_after_mb": null
     },
@@ -223,51 +223,51 @@
     "tool_latencies_ms": {
       "list_tools": {
         "n": 1,
-        "min_ms": 589.01,
-        "median_ms": 589.01,
-        "mean_ms": 589.01,
-        "p95_ms": 589.01,
-        "max_ms": 589.01
+        "min_ms": 871.32,
+        "median_ms": 871.32,
+        "mean_ms": 871.32,
+        "p95_ms": 871.32,
+        "max_ms": 871.32
       },
       "analyze_vendor_bids": {
         "n": 6,
-        "min_ms": 82.67,
-        "median_ms": 87.97,
-        "mean_ms": 119.12,
-        "p95_ms": 230.66,
-        "max_ms": 276.71
+        "min_ms": 96.52,
+        "median_ms": 102.5,
+        "mean_ms": 182.01,
+        "p95_ms": 455.18,
+        "max_ms": 564.84
       },
       "audit_technical_compliance": {
         "n": 6,
-        "min_ms": 84.45,
-        "median_ms": 87.6,
-        "mean_ms": 87.8,
-        "p95_ms": 91.83,
-        "max_ms": 92.59
+        "min_ms": 96.89,
+        "median_ms": 104.06,
+        "mean_ms": 106.28,
+        "p95_ms": 119.24,
+        "max_ms": 122.01
       },
       "analyze_schedule_risk": {
         "n": 6,
-        "min_ms": 96.84,
-        "median_ms": 102.9,
-        "mean_ms": 102.88,
-        "p95_ms": 107.87,
-        "max_ms": 108.15
+        "min_ms": 111.63,
+        "median_ms": 117.69,
+        "mean_ms": 118.31,
+        "p95_ms": 125.17,
+        "max_ms": 126.28
       },
       "generate_procurement_recommendation": {
         "n": 6,
-        "min_ms": 58.99,
-        "median_ms": 60.97,
-        "mean_ms": 61.31,
-        "p95_ms": 63.92,
-        "max_ms": 64.23
+        "min_ms": 67.86,
+        "median_ms": 72.05,
+        "mean_ms": 72.89,
+        "p95_ms": 79.58,
+        "max_ms": 81.36
       },
       "retrieve_source_evidence": {
         "n": 6,
-        "min_ms": 17.04,
-        "median_ms": 18.35,
-        "mean_ms": 18.61,
-        "p95_ms": 21.13,
-        "max_ms": 21.89
+        "min_ms": 20.1,
+        "median_ms": 23.48,
+        "mean_ms": 23.97,
+        "p95_ms": 28.54,
+        "max_ms": 29.15
       }
     },
     "logged_invocations": 32

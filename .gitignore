@@ -1,3 +1,58 @@
+# =====================================
+# PRIVATE VIDEO PRODUCTION — LOCAL ONLY
+# =====================================
+**/Explain Video/
+**/Final Demo/
+**/demo-production/
+**/video-assets/
+
+# Video files
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+*.m4v
+*.wmv
+*.mpeg
+*.mpg
+*.flv
+
+# Audio files
+*.mp3
+*.wav
+*.aac
+*.m4a
+*.ogg
+*.flac
+
+# Subtitles
+*.srt
+*.vtt
+*.ass
+
+# Browser recording and rendering artifacts
+**/playwright-traces/
+**/Playwright-traces/
+**/playwright-report/
+**/test-results/
+**/video-recordings/
+**/render-cache/
+**/video-output/
+
+# Video-specific documentation & metadata
+**/VIDEO_VERIFICATION_REPORT.md
+**/DEMO_EXECUTION_REPORT.md
+**/VIDEO_TIMELINE.json
+**/video_qa_metrics.json
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
 # Python
 __pycache__/
 *.py[cod]
@@ -14,21 +69,23 @@ build/
 .coverage
 htmlcov/
 
-# Environment & local DB/uploads
-.env
-backend/.env
-frontend/.env
+# Runtime databases & uploads
 *.db
 *.sqlite
 *.sqlite3
+*.db-wal
+*.db-shm
 data/uploads/
 backend/data/
 
-# Node / Frontend
+# Node / Frontend builds & caches
 node_modules/
 frontend/dist/
+dist/
 frontend/.vite/
+.vite/
 *.local
+*.tsbuildinfo
 
 # OS / IDE
 .DS_Store

@@ -401,6 +401,8 @@ def test_phase7_decision_engine_staleness_reviews_and_partial_failures(client: T
     assert wf23.decision_report.recommended_vendor_id == gt23["candidate_winner"]
     win23 = next(v for v in wf23.decision_report.vendor_evaluations if v.vendor_id == gt23["candidate_winner"])
     assert win23.cost_breakdown.exposure_completeness_status == gt23["winner_exposure_completeness"]
+    assert win23.cost_breakdown.has_unquantified_risks is True
+    assert wf23.decision_report.recommendation_summary.startswith("Conditional award candidate:")
 
     block_attempt = client.post(
         "/api/v1/projects/eval-ev23/reviews",

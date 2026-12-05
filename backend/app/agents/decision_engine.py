@@ -1052,6 +1052,43 @@ def run_decision_engine(
         reviews=all_reviews,
     )
 
+    open_blockers = sum(1 for item in review_queue if item.review_status == "OPEN")
+    if recommended_vendor is not None and (
+        open_blockers > 0 or recommended_vendor.cost_breakdown.has_unquantified_risks
+    ):
+        candidate_open = sum(
+            1
+            for item in review_queue
+            if item.review_status == "OPEN"
+            and item.vendor_id == recommended_vendor.vendor_id
+        )
+        blocker_notes: list[str] = []
+        if open_blockers > 0:
+            blocker_notes.append(
+                f"{open_blockers} open human review item(s) ({candidate_open} for candidate)"
+            )
+        if recommended_vendor.cost_breakdown.has_unquantified_risks:
+            blocker_notes.append("unquantified commercial/schedule risk items")
+        cb_rec = recommended_vendor.cost_breakdown
+        exposure_str = (
+            f"{recommended_vendor.currency} {cb_rec.total_estimated_procurement_exposure_usd:,.2f}"
+            if cb_rec.total_estimated_procurement_exposure_usd is not None
+            else "UNKNOWN"
+        )
+        landed_str = (
+            f"{recommended_vendor.currency} {cb_rec.normalized_landed_cost:,.2f}"
+            if cb_rec.normalized_landed_cost is not None
+            else "UNKNOWN"
+        )
+        rec_summary = (
+            f"Conditional award candidate: {recommended_vendor.vendor_name} "
+            f"({recommended_vendor.vendor_id}) at Total Estimated Exposure of {exposure_str} "
+            f"(Landed Cost {landed_str}; all {recommended_vendor.mandatory_passed} mandatory specs passed), "
+            f"contingent on human buyer resolution of "
+            + " and ".join(blocker_notes)
+            + "."
+        )
+
     overall_conf = ConfidenceScore.from_counts(
         confirmed=sum(e.confidence.confirmed_fields for e in ranked_evals),
         estimated=sum(e.confidence.estimated_fields for e in ranked_evals),

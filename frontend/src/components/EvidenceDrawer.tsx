@@ -246,7 +246,7 @@ export function EvidenceDrawer({ target, documents, onClose }: EvidenceDrawerPro
               &ldquo;{citation.quoted_text}&rdquo;
             </blockquote>
             {citation.bbox && (
-              <div className="mt-2 font-mono text-[11px] font-semibold text-[#202020]">
+              <div className="mt-2 font-mono text-[11px] font-semibold text-[var(--ag-ink)]">
                 Coordinates (PDF pts top-left): x0={citation.bbox.x0}, y0={citation.bbox.y0},
                 x1={citation.bbox.x1}, y1={citation.bbox.y1}
               </div>

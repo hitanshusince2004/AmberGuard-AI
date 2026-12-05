@@ -1,4 +1,5 @@
-import { type FormEvent, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { formatReviewStatus } from "../lib/statusLabels";
 import type {
   DocumentRecord,
   HumanReviewAction,
@@ -19,6 +20,7 @@ import {
   TextInput,
 } from "../components/ui/FormControls";
 import { ReviewIcon } from "../components/ui/Icons";
+import { Tooltip } from "../components/ui/Overlays";
 import {
   StatusBadge,
   toneForEpistemic,
@@ -57,18 +59,41 @@ export function HumanReviewPage({
   const [severityFilter, setSeverityFilter] = useState<"ALL" | RiskSeverity>("ALL");
   const [vendorFilter, setVendorFilter] = useState<string>("ALL");
 
+  const fallbackDocId = documents[0]?.document_id ?? "";
+  const getDefaults = (item: HumanReviewQueueItem | null) => {
+    const firstCit = item?.citations[0];
+    return {
+      decisionAction: (item?.mandatory_non_overridable
+        ? "CONFIRM_REJECT"
+        : "VERIFY_CORRECTION") as HumanReviewAction,
+      supportingDocId: firstCit?.document_id ?? fallbackDocId,
+      supportingPage: firstCit ? String(firstCit.page_number) : "1",
+      supportingQuote: firstCit?.quoted_text ?? "",
+    };
+  };
+
+  const initialItem = queue[0] ?? null;
+  const initialDefaults = getDefaults(initialItem);
+
   const [selectedQueueId, setSelectedQueueId] = useState<string | null>(
-    queue[0]?.queue_item_id ?? null
+    initialItem?.queue_item_id ?? null
   );
   const [reviewerName, setReviewerName] = useState("Principal Procurement Engineer");
   const [reviewerRole, setReviewerRole] = useState("Authorized Reviewer");
-  const [decisionAction, setDecisionAction] =
-    useState<HumanReviewAction>("VERIFY_CORRECTION");
+  const [decisionAction, setDecisionAction] = useState<HumanReviewAction>(
+    initialDefaults.decisionAction
+  );
   const [correctedValue, setCorrectedValue] = useState("");
   const [correctedNumeric, setCorrectedNumeric] = useState("");
-  const [supportingDocId, setSupportingDocId] = useState("");
-  const [supportingPage, setSupportingPage] = useState("1");
-  const [supportingQuote, setSupportingQuote] = useState("");
+  const [supportingDocId, setSupportingDocId] = useState(
+    initialDefaults.supportingDocId
+  );
+  const [supportingPage, setSupportingPage] = useState(
+    initialDefaults.supportingPage
+  );
+  const [supportingQuote, setSupportingQuote] = useState(
+    initialDefaults.supportingQuote
+  );
   const [reason, setReason] = useState("");
 
   const vendorsInQueue = useMemo(() => {
@@ -93,22 +118,27 @@ export function HumanReviewPage({
     filteredQueue[0] ??
     null;
 
-  function handleSelectItem(item: HumanReviewQueueItem) {
-    setSelectedQueueId(item.queue_item_id);
+  function syncFormForItem(item: HumanReviewQueueItem | null) {
+    const defaults = getDefaults(item);
     setCorrectedValue("");
     setCorrectedNumeric("");
     setReason("");
-    setDecisionAction(item.mandatory_non_overridable ? "CONFIRM_REJECT" : "VERIFY_CORRECTION");
-    const firstCit = item.citations[0];
-    if (firstCit) {
-      setSupportingDocId(firstCit.document_id);
-      setSupportingPage(String(firstCit.page_number));
-      setSupportingQuote(firstCit.quoted_text);
-    } else {
-      setSupportingDocId(documents[0]?.document_id ?? "");
-      setSupportingPage("1");
-      setSupportingQuote("");
-    }
+    setDecisionAction(defaults.decisionAction);
+    setSupportingDocId(defaults.supportingDocId);
+    setSupportingPage(defaults.supportingPage);
+    setSupportingQuote(defaults.supportingQuote);
+  }
+
+  const activeQueueId = activeItem?.queue_item_id ?? null;
+
+  useEffect(() => {
+    setSelectedQueueId(activeQueueId);
+    syncFormForItem(activeItem);
+  }, [activeQueueId]);
+
+  function handleSelectItem(item: HumanReviewQueueItem) {
+    setSelectedQueueId(item.queue_item_id);
+    syncFormForItem(item);
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -266,11 +296,13 @@ export function HumanReviewPage({
                           tone={toneForSeverity(item.severity)}
                           label={item.severity}
                         />
-                        <StatusBadge
-                          dot
-                          tone={toneForEpistemic(item.review_status)}
-                          label={item.review_status}
-                        />
+                        <Tooltip content={`Backend review status: ${item.review_status}`}>
+                          <StatusBadge
+                            dot
+                            tone={toneForEpistemic(item.review_status)}
+                            label={formatReviewStatus(item.review_status).label}
+                          />
+                        </Tooltip>
                       </div>
                     </div>
 
@@ -528,10 +560,15 @@ export function HumanReviewPage({
                       {JSON.stringify(rev.corrected_value_json)}
                     </td>
                     <td className="px-3 py-2.5 align-top">
-                      <StatusBadge
-                        tone={toneForEpistemic(rev.status)}
-                        label={rev.status}
-                      />
+                      <Tooltip content={`Backend status: ${rev.status}`}>
+                        <StatusBadge
+                          tone={toneForEpistemic(rev.status)}
+                          label={formatReviewStatus(rev.status).label}
+                        />
+                      </Tooltip>
+                      <div className="mt-0.5 font-mono text-[10px] text-[var(--ag-ink-subtle)]">
+                        {rev.status}
+                      </div>
                       {rev.recalculated_workflow_id && (
                         <div className="mt-1 font-mono text-[10px] text-[var(--ag-ink-subtle)]">
                           WF: {rev.recalculated_workflow_id}

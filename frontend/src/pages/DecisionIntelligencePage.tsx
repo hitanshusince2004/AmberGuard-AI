@@ -1,5 +1,12 @@
 import { Fragment, useState } from "react";
 import type { AppRouteKey } from "../lib/router";
+import {
+  formatRecommendationStatus,
+  formatReviewStatus,
+  formatScheduleExposure,
+  formatTechEligibility,
+  formatVendorDecision,
+} from "../lib/statusLabels";
 import type { ProcurementDecisionReport } from "../types/procurement";
 import type { EvidenceInspectionTarget } from "../components/EvidenceDrawer";
 import { Button } from "../components/ui/Button";
@@ -7,6 +14,7 @@ import { Card, CardHeader, StatTile } from "../components/ui/Card";
 import { AlertBanner, EmptyState } from "../components/ui/FeedbackStates";
 import { DataTableWrapper } from "../components/ui/FormControls";
 import { DecisionIcon, PlayIcon } from "../components/ui/Icons";
+import { Tooltip } from "../components/ui/Overlays";
 import {
   ConfidenceMeter,
   StatusBadge,
@@ -135,20 +143,39 @@ export function DecisionIntelligencePage({
               <span className="rounded-md border border-[var(--ag-border)] bg-[#FFCC00] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#202020]">
                 Flagship Decision Engine Output
               </span>
+              <Tooltip content={`Backend code: ${report.recommendation_status}`}>
+                <StatusBadge
+                  dot
+                  tone={recommendedEval ? "emerald" : "rose"}
+                  label={formatRecommendationStatus(report.recommendation_status).label}
+                />
+              </Tooltip>
               <StatusBadge
-                dot
-                tone={recommendedEval ? "emerald" : "rose"}
-                label={report.recommendation_status.replace(/_/g, " ")}
-              />
-              <StatusBadge
-                tone="slate"
-                label="Candidate Only — Pending Human Award Approval"
+                tone={
+                  recommendedEval &&
+                  (openQueueItems.length > 0 ||
+                    recommendedEval.cost_breakdown.has_unquantified_risks)
+                    ? "amber"
+                    : "slate"
+                }
+                label={
+                  recommendedEval &&
+                  (openQueueItems.length > 0 ||
+                    recommendedEval.cost_breakdown.has_unquantified_risks)
+                    ? "Conditional Award Candidate — Unresolved Review Blockers Remain"
+                    : "Award Candidate Only — Requires Human Buyer Approval"
+                }
               />
             </div>
 
             <h2 className="font-display mt-2 text-xl font-bold text-[var(--ag-ink)]">
               {recommendedEval
-                ? `Recommended Candidate: ${recommendedEval.vendor_name} (${recommendedEval.vendor_id})`
+                ? `${
+                    openQueueItems.length > 0 ||
+                    recommendedEval.cost_breakdown.has_unquantified_risks
+                      ? "Conditional Award Candidate"
+                      : "Award Candidate"
+                  }: ${recommendedEval.vendor_name} (${recommendedEval.vendor_id})`
                 : "No Vendor Recommended for Award"}
             </h2>
             <p className="mt-1.5 text-xs font-medium leading-relaxed text-[var(--ag-ink-muted)]">
@@ -369,8 +396,8 @@ export function DecisionIntelligencePage({
                             U:{ev.mandatory_unverified}
                           </span>
                         </div>
-                        <div className="mt-0.5 font-mono text-[10px] text-[var(--ag-ink-muted)]">
-                          {ev.technical_eligibility_status}
+                        <div className="mt-0.5 text-[10px] font-semibold text-[var(--ag-ink-muted)]">
+                          {formatTechEligibility(ev.technical_eligibility_status).label}
                         </div>
                         {ev.price_override_blocked && (
                           <StatusBadge
@@ -417,9 +444,11 @@ export function DecisionIntelligencePage({
                             </div>
                           </>
                         ) : (
-                          <span className="font-bold text-[var(--ag-rose-text)]">
-                            {cb.schedule_exposure_status.replace(/_/g, " ")}
-                          </span>
+                          <Tooltip content={`Backend code: ${cb.schedule_exposure_status}`}>
+                            <span className="font-sans text-[11px] font-bold text-[var(--ag-rose-text)]">
+                              {formatScheduleExposure(cb.schedule_exposure_status).label}
+                            </span>
+                          </Tooltip>
                         )}
                       </td>
 
@@ -458,11 +487,13 @@ export function DecisionIntelligencePage({
                       </td>
 
                       <td className="px-3 py-3 align-top">
-                        <StatusBadge
-                          dot
-                          tone={toneForEpistemic(ev.decision_status)}
-                          label={ev.decision_status}
-                        />
+                        <Tooltip content={`Backend decision status: ${ev.decision_status}`}>
+                          <StatusBadge
+                            dot
+                            tone={toneForEpistemic(ev.decision_status)}
+                            label={formatVendorDecision(ev.decision_status).label}
+                          />
+                        </Tooltip>
                         <div className="mt-1.5">
                           <ConfidenceMeter score={ev.confidence.score} compact />
                         </div>
@@ -530,6 +561,11 @@ export function DecisionIntelligencePage({
                               <div className="font-mono text-[11px] font-bold uppercase text-[var(--ag-ink)]">
                                 Deterministic Cost Breakdown &amp; Guards
                               </div>
+                              <div className="mt-1.5 font-mono text-[10px] font-semibold text-[var(--ag-ink-subtle)]">
+                                Backend Statuses: decision={ev.decision_status} • tech=
+                                {ev.technical_eligibility_status} • exposure=
+                                {cb.exposure_completeness_status}
+                              </div>
                               <ul className="mt-2 list-disc space-y-1 pl-4 font-mono text-[11px] text-[var(--ag-ink-muted)]">
                                 {ev.calculation_breakdown.map((line, i) => (
                                   <li key={`cb-${i}`}>{line}</li>
@@ -592,10 +628,12 @@ export function DecisionIntelligencePage({
                     <span className="font-bold text-[var(--ag-ink)]">
                       {q.vendor_name}: {q.title}
                     </span>
-                    <StatusBadge
-                      tone={toneForEpistemic(q.review_status)}
-                      label={q.review_status}
-                    />
+                    <Tooltip content={`Backend status: ${q.review_status}`}>
+                      <StatusBadge
+                        tone={toneForEpistemic(q.review_status)}
+                        label={formatReviewStatus(q.review_status).label}
+                      />
+                    </Tooltip>
                   </div>
                   <p className="mt-0.5 text-[11px] text-[var(--ag-ink-muted)]">{q.reason}</p>
                 </div>

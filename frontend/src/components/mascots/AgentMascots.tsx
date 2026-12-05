@@ -4,14 +4,15 @@ import { StatusBadge, type BadgeTone } from "../ui/StatusBadge";
 interface MascotIllustrationProps {
   agent: MascotId;
   state?: MascotVisualState;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   className?: string;
 }
 
-const SIZE_PX: Record<"sm" | "md" | "lg", number> = {
+const SIZE_PX: Record<"sm" | "md" | "lg" | "xl", number> = {
   sm: 52,
-  md: 72,
-  lg: 118,
+  md: 76,
+  lg: 124,
+  xl: 156,
 };
 
 function StateOverlayBadge({ state }: { state: MascotVisualState }) {
@@ -68,7 +69,6 @@ function StateOverlayBadge({ state }: { state: MascotVisualState }) {
     );
   }
 
-  // failed / blocked
   return (
     <g className="ag-badge-pop">
       <circle cx="96" cy="96" r="15" fill="#DC2626" stroke="#202020" strokeWidth="2.5" />
@@ -119,7 +119,7 @@ export function MascotIllustration({
       viewBox="0 0 120 120"
       role="img"
       aria-label={`${AGENT_PROFILES[agent].name} mascot (${STATE_LABELS[state].label})`}
-      className={`shrink-0 overflow-visible ${motionCls} ${className}`}
+      className={`ag-mascot-interactive shrink-0 overflow-visible ${motionCls} ${className}`}
     >
       {/* Offset Ground Shadow */}
       <ellipse cx="58" cy="111" rx="34" ry="5.5" fill="#202020" opacity="0.2" />
@@ -165,6 +165,19 @@ export function MascotIllustration({
           <line x1="14" y1="65" x2="27" y2="63" stroke="#202020" strokeWidth="2" strokeLinecap="round" />
           <line x1="14" y1="71" x2="26" y2="69" stroke="#202020" strokeWidth="2" strokeLinecap="round" />
           <line x1="15" y1="77" x2="24" y2="76" stroke="#2563A6" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Live document scanning laser sweep when Bolt is running */}
+          {isRunning && (
+            <line
+              x1="11"
+              y1="66"
+              x2="29"
+              y2="66"
+              stroke="#FFCC00"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              className="ag-doc-scan-line"
+            />
+          )}
           {/* Right Arm */}
           <path d="M86 73 L97 66" stroke="#202020" strokeWidth="5" strokeLinecap="round" />
           <circle cx="98" cy="65" r="4.5" fill="#FFFEF8" stroke="#202020" strokeWidth="2.2" />
@@ -211,6 +224,18 @@ export function MascotIllustration({
           />
           <line x1="89" y1="63" x2="99" y2="65" stroke="#2563A6" strokeWidth="2" />
           <line x1="88" y1="81" x2="97" y2="83" stroke="#2563A6" strokeWidth="2" />
+          {isRunning && (
+            <line
+              x1="43"
+              y1="74"
+              x2="73"
+              y2="74"
+              stroke="#2563A6"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              className="ag-doc-scan-line"
+            />
+          )}
           {/* Chest Engineering Spec Meter */}
           <rect x="39" y="69" width="38" height="25" rx="5" fill="#FFFEF8" stroke="#202020" strokeWidth="2.2" />
           <line x1="44" y1="76" x2="72" y2="76" stroke="#2563A6" strokeWidth="2.5" strokeLinecap="round" />
@@ -236,6 +261,18 @@ export function MascotIllustration({
           <rect x="13" y="65" width="9" height="3.5" rx="1.5" fill="#2563A6" />
           <rect x="17" y="71" width="11" height="3.5" rx="1.5" fill="#F97316" />
           <rect x="13" y="77" width="13" height="3.5" rx="1.5" fill="#16A34A" />
+          {isRunning && (
+            <line
+              x1="10"
+              y1="66"
+              x2="29"
+              y2="66"
+              stroke="#F97316"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              className="ag-doc-scan-line"
+            />
+          )}
           {/* Right Arm + Stopwatch Prop */}
           <circle cx="96" cy="70" r="10" fill="#FFFEF8" stroke="#202020" strokeWidth="2.4" />
           <line x1="96" y1="70" x2="96" y2="64" stroke="#202020" strokeWidth="2" strokeLinecap="round" />
@@ -262,22 +299,44 @@ export function MascotIllustration({
       {/* Dark Visor Screen */}
       <rect x="37" y="33" width="42" height="19" rx="7" fill="#202020" />
 
-      {/* Expressive Visor Eyes */}
+      {/* Expressive Visor Eyes (natural blinking unless failed) */}
       {isFailed ? (
         <g stroke="#EF4444" strokeWidth="2.6" strokeLinecap="round">
-          <path d="M46 39l6 6M52 39l-6 6" />
-          <path d="M64 39l6 6M70 39l-6 6" />
+          <path d="M46 38.5l6 6M52 38.5l-6 6" />
+          <path d="M64 38.5l6 6M70 38.5l-6 6" />
         </g>
       ) : (
-        <g>
-          <circle cx="49" cy="42.5" r="4.2" fill={visorAccent} />
-          <circle cx="67" cy="42.5" r="4.2" fill={visorAccent} />
-          <circle cx="50.2" cy="41.2" r="1.4" fill="#FFFEF8" />
-          <circle cx="68.2" cy="41.2" r="1.4" fill="#FFFEF8" />
+        <g className="ag-eye-blink">
+          <circle cx="49" cy="41.5" r="4.2" fill={visorAccent} />
+          <circle cx="67" cy="41.5" r="4.2" fill={visorAccent} />
+          <circle cx="50.2" cy="40.2" r="1.4" fill="#FFFEF8" />
+          <circle cx="68.2" cy="40.2" r="1.4" fill="#FFFEF8" />
         </g>
       )}
 
-      {/* Active Scanning Beam (only while running!) */}
+      {/* Expressive Personality Smile / Mouth Gauge */}
+      {!isFailed && state !== "warning" && (
+        <path
+          d="M53.5 47.2 Q58 50.2 62.5 47.2"
+          fill="none"
+          stroke="#FFFEF8"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+      )}
+      {state === "warning" && (
+        <line
+          x1="53"
+          y1="48"
+          x2="63"
+          y2="48"
+          stroke="#FFCC00"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      )}
+
+      {/* Active Visor Scanning Beam (only while running!) */}
       {isRunning && (
         <rect
           x="39"
@@ -298,7 +357,6 @@ export function MascotIllustration({
         strokeWidth="2.8"
         strokeLinejoin="round"
       />
-      {/* Helmet Center Ridge */}
       <path
         d="M52 14 L54 29 M64 14 L62 29"
         stroke="#202020"
@@ -306,7 +364,6 @@ export function MascotIllustration({
         strokeLinecap="round"
         opacity="0.45"
       />
-      {/* Helmet Front Brim */}
       <rect
         x="24"
         y="27.5"
@@ -317,7 +374,6 @@ export function MascotIllustration({
         stroke="#202020"
         strokeWidth="2.5"
       />
-      {/* Safety Emblem Badge on Helmet */}
       <rect x="52" y="17" width="12" height="8" rx="2" fill="#FFFEF8" stroke="#202020" strokeWidth="1.8" />
       <path d="M55 21h6" stroke="#202020" strokeWidth="1.8" strokeLinecap="round" />
 

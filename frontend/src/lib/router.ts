@@ -1,4 +1,5 @@
 export type AppRouteKey =
+  | "landing"
   | "overview"
   | "documents"
   | "bid"
@@ -17,6 +18,15 @@ export interface RouteMeta {
   title: string;
   subtitle: string;
 }
+
+export const LANDING_ROUTE_META: RouteMeta = {
+  key: "landing",
+  path: "/",
+  label: "Home",
+  section: "Workspace",
+  title: "AmberGuard AI — Industrial Procurement Crew",
+  subtitle: "Meet your smartest construction crew.",
+};
 
 export const APP_ROUTES: RouteMeta[] = [
   {
@@ -108,16 +118,22 @@ const PATH_TO_KEY = new Map<string, AppRouteKey>(
 
 export function resolveRouteFromLocation(): AppRouteKey {
   const cleanPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  if (cleanPath === "/landing") return "landing";
   if (cleanPath && PATH_TO_KEY.has(cleanPath)) {
     return PATH_TO_KEY.get(cleanPath)!;
   }
   const cleanHash = window.location.hash.replace(/^#/, "").replace(/\/+$/, "").toLowerCase();
+  if (cleanHash === "/landing" || cleanHash === "landing") return "landing";
   if (cleanHash && PATH_TO_KEY.has(cleanHash)) {
     return PATH_TO_KEY.get(cleanHash)!;
+  }
+  if (!cleanPath && !cleanHash) {
+    return "landing";
   }
   return "overview";
 }
 
 export function getRouteMeta(key: AppRouteKey): RouteMeta {
+  if (key === "landing") return LANDING_ROUTE_META;
   return APP_ROUTES.find((r) => r.key === key) ?? APP_ROUTES[0];
 }

@@ -125,6 +125,7 @@
     background-color: var(--ag-canvas);
     color: var(--ag-ink);
     overflow-x: hidden;
+    scroll-behavior: smooth;
     transition: background-color 180ms ease, color 180ms ease;
   }
 
@@ -245,22 +246,49 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes agBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95%,
+  97% {
+    transform: scaleY(0.12);
   }
 }
 
 @keyframes agScanPulse {
   0% {
     transform: translateY(-8px);
-    opacity: 0.25;
+    opacity: 0.35;
   }
   50% {
     transform: translateY(8px);
-    opacity: 0.95;
+    opacity: 1;
   }
   100% {
     transform: translateY(-8px);
-    opacity: 0.25;
+    opacity: 0.35;
+  }
+}
+
+@keyframes agDocScanSweep {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-4px);
+    opacity: 0.4;
   }
 }
 
@@ -284,7 +312,7 @@
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 }
 
@@ -299,6 +327,14 @@
   }
 }
 
+.ag-mascot-interactive {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ag-mascot-interactive:hover {
+  transform: translateY(-4px) rotate(-2deg) scale(1.05);
+}
+
 .ag-mascot-idle {
   animation: agFloat 3.4s ease-in-out infinite;
 }
@@ -307,8 +343,18 @@
   animation: agFloat 1.1s ease-in-out infinite;
 }
 
+.ag-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: agBlink 4.6s ease-in-out infinite;
+}
+
 .ag-scan-beam {
-  animation: agScanPulse 1.2s ease-in-out infinite;
+  animation: agScanPulse 1.15s ease-in-out infinite;
+}
+
+.ag-doc-scan-line {
+  animation: agDocScanSweep 1.3s ease-in-out infinite;
 }
 
 .ag-badge-pop {
@@ -326,20 +372,24 @@
 @media (prefers-reduced-motion: reduce) {
   .ag-mascot-idle,
   .ag-mascot-running,
+  .ag-eye-blink,
   .ag-scan-beam,
+  .ag-doc-scan-line,
   .ag-badge-pop,
   .ag-warning-pulse,
   .ag-card-enter {
     animation: none !important;
   }
   .ag-card-interactive,
-  .ag-btn {
+  .ag-btn,
+  .ag-mascot-interactive {
     transition: none !important;
   }
   .ag-card-interactive:hover,
   .ag-card-interactive:active,
   .ag-btn:hover:not(:disabled),
-  .ag-btn:active:not(:disabled) {
+  .ag-btn:active:not(:disabled),
+  .ag-mascot-interactive:hover {
     transform: none !important;
   }
 }

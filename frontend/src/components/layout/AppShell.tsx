@@ -1,5 +1,6 @@
 import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { APP_ROUTES, type AppRouteKey, getRouteMeta } from "../../lib/router";
+import { formatWorkflowStatus } from "../../lib/statusLabels";
 import type { HealthStatusResponse } from "../../types/procurement";
 import { Button } from "../ui/Button";
 import { AlertBanner, ErrorBanner } from "../ui/FeedbackStates";
@@ -22,6 +23,7 @@ import {
   ScheduleIcon,
   SunIcon,
 } from "../ui/Icons";
+import { Tooltip } from "../ui/Overlays";
 import { StatusBadge } from "../ui/StatusBadge";
 
 interface AppShellProps {
@@ -203,10 +205,11 @@ export function AppShell({
       >
         <div className="flex h-16 items-center justify-between border-b-2 border-[var(--ag-border)] bg-[#FFCC00]/25 px-3.5">
           <a
-            href="/overview"
+            href="/"
+            title="Return to Product Home (/)"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate("overview");
+              onNavigate("landing");
             }}
             className="flex min-w-0 items-center gap-2.5"
           >
@@ -301,9 +304,13 @@ export function AppShell({
               </button>
 
               <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs">
-                <span className="hidden font-bold text-[var(--ag-ink-muted)] sm:inline">
+                <button
+                  type="button"
+                  onClick={() => onNavigate("landing")}
+                  className="hidden cursor-pointer font-bold text-[var(--ag-ink-muted)] hover:text-[var(--ag-ink)] hover:underline sm:inline"
+                >
                   AmberGuard
-                </span>
+                </button>
                 <span className="hidden text-[var(--ag-ink-subtle)] sm:inline">/</span>
                 <span className="truncate rounded-md border border-[var(--ag-border)] bg-[var(--ag-yellow-tint)] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#202020]">
                   {projectId}
@@ -434,24 +441,26 @@ export function AppShell({
                 {routeMeta.subtitle}
               </p>
             </div>
-            {workflowStatusBadge && (
-              <StatusBadge
-                dot
-                tone={
-                  workflowStatusBadge === "COMPLETED"
-                    ? "emerald"
-                    : workflowStatusBadge === "PARTIAL_FAILURE" ||
-                      workflowStatusBadge === "FAILED"
-                    ? "rose"
-                    : "amber"
-                }
-                label={
-                  workflowStatusBadge === "COMPLETED_WITH_BLOCKERS"
-                    ? "Workflow: COMPLETED_WITH_BLOCKERS (Approval Pending)"
-                    : `Workflow: ${workflowStatusBadge}`
-                }
-              />
-            )}
+            {workflowStatusBadge &&
+              (() => {
+                const wfInfo = formatWorkflowStatus(workflowStatusBadge);
+                return (
+                  <Tooltip content={`Backend status code: ${wfInfo.code}`}>
+                    <StatusBadge
+                      dot
+                      tone={
+                        workflowStatusBadge === "COMPLETED"
+                          ? "emerald"
+                          : workflowStatusBadge === "PARTIAL_FAILURE" ||
+                            workflowStatusBadge === "FAILED"
+                          ? "rose"
+                          : "amber"
+                      }
+                      label={wfInfo.label}
+                    />
+                  </Tooltip>
+                );
+              })()}
           </div>
 
           {/* Global Loading / Progress Banner */}

@@ -1,70 +1,56 @@
-# AmberGuard AI — FastMCP Interoperability & Tool Verification
+# AmberGuard AI — MCP Interoperability & Verification Report
 
-> [!NOTE]
-> **Standalone Scope Disclosure**
-> All MCP tests verified AmberGuard AI's local FastMCP `4.1.8` server (`python -m app.mcp.server --transport stdio`) over `fastmcp.client.transports.StdioTransport`. No connection to Kaya's production Amber environment was available or attempted.
-
----
-
-## 1. Registered MCP Tools & Transport Configuration
-
-`backend/app/mcp/server.py` registers **11** FastMCP tools (`5` canonical procurement & evidence tools, `2` operational/verification helpers, and `3` explicit agent aliases plus `verify_document_citation`). All `11` registered tools returned valid JSON input schemas (`has_schema = true`) during live stdio `list_tools()` inspection.
-
-| Tool Name | Role | Schema Validated | Notes |
-| --- | --- | --- | --- |
-| `analyze_vendor_bids` | Canonical Specialist 1 | Yes | Normalizes commercial quotes, detects exclusions, missing items, conflicts, duplicate lines |
-| `audit_technical_compliance` | Canonical Specialist 2 | Yes | Normalizes engineering units, checks mandatory vs optional requirements, enforces blocking |
-| `analyze_schedule_risk` | Canonical Specialist 3 | Yes | Executes NetworkX DAG CPM and delivery-delay scenario simulation |
-| `generate_procurement_recommendation` | Unified Decision Engine | Yes | Validates package freshness/integrity, applies mandatory compliance gates, ranks candidates |
-| `retrieve_source_evidence` | Source Citation Retrieval | Yes | Returns verified page snippets, tables, and normalized bounding boxes |
-| `verify_document_citation` | Deterministic Verifier | Yes | Re-verifies text SHA-256 / numeric tokens & bounding-box IoU against stored extraction |
-| `health_check` | Service Readiness | Yes | Reports backend/agent/SQLite readiness without exposing secret keys |
-| `list_project_documents` | Document Registry | Yes | Lists uploaded documents with `vendor_id`, `document_version`, SHA-256, and `security_warnings` |
-| `run_bid_intelligence_analysis` | Alias | Yes | Delegates cleanly to `analyze_vendor_bids` |
-| `run_technical_compliance_analysis` | Alias | Yes | Delegates cleanly to `audit_technical_compliance` |
-| `run_schedule_risk_analysis` | Alias | Yes | Delegates cleanly to `analyze_schedule_risk` |
-
-CLI transport flags verified in `backend/app/mcp/server.py`: `--transport (stdio|streamable-http)`, `--host`, and `--port`.
+**Protocol:** Model Context Protocol (`FastMCP 4.1.8`)  
+**Server Entrypoint:** `python -m app.mcp.server` (`--transport stdio` default, `--transport streamable-http --host ... --port ...` supported)  
+**Latest Verified Run (UTC):** `2026-12-04T17:06:04Z` ([benchmarks/mcp_tool_logs.json](../benchmarks/mcp_tool_logs.json))
 
 ---
 
-## 2. Live Stdio End-to-End Tool Execution & Latency
+## 1. Registered MCP Tools (`11` Total)
 
-Measured across live subprocess invocations over `StdioTransport` recorded in `benchmarks/results.json` and `benchmarks/mcp_tool_logs.json` (`32` total logged invocations across `6` full benchmark rounds + `2` error-handling probes):
+### Canonical Phase 5 Interoperable Tools (`5`)
 
-| MCP Operation | Samples (`n`) | Min (ms) | Median (ms) | Mean (ms) | P95 (ms) | Max (ms) |
-| --- | --- | --- | --- | --- | --- | --- |
-| `list_tools` | `1` | `589.01` | `589.01` | `589.01` | `589.01` | `589.01` |
-| `analyze_vendor_bids` | `6` | `82.67` | `87.97` | `119.12` | `230.66` | `276.71` |
-| `audit_technical_compliance` | `6` | `84.45` | `87.60` | `87.80` | `91.83` | `92.59` |
-| `analyze_schedule_risk` | `6` | `96.84` | `102.90` | `102.88` | `107.87` | `108.15` |
-| `generate_procurement_recommendation` | `6` | `58.99` | `60.97` | `61.31` | `63.92` | `64.23` |
-| `retrieve_source_evidence` | `6` | `17.04` | `18.35` | `18.61` | `21.13` | `21.89` |
+| Tool Name | Purpose | Verified Schema |
+|---|---|---|
+| `analyze_vendor_bids` | Analyze uploaded vendor quotations against RFQ BOQ; separate Confirmed / Estimated / Unknown costs and hidden exclusions. | Yes (`has_schema: true`) |
+| `audit_technical_compliance` | Evaluate vendor technical submittals with deterministic unit normalization and non-overridable mandatory gates. | Yes (`has_schema: true`) |
+| `analyze_schedule_risk` | Build NetworkX CPM dependency DAG and simulate vendor delivery delays, float absorption, and cost exposure. | Yes (`has_schema: true`) |
+| `generate_procurement_recommendation` | Synthesize Bid, Technical, and Schedule outputs with package fingerprint & staleness verification into an explainable award ranking. | Yes (`has_schema: true`) |
+| `retrieve_source_evidence` | Return deterministically verified source citations, document snippets, page numbers, tables, and bounding boxes. | Yes (`has_schema: true`) |
 
-In addition, `backend/tests/test_phase7_mcp_and_security.py` validated full Pydantic round-trip deserialization (`BidIntelligenceReport`, `TechnicalComplianceReport`, `ScheduleRiskReport`, `ProcurementDecisionReport`) over `StdioTransport` on held-out case `EV-01` and verified that SQLite `audit_logs` persisted `actor_type="mcp_client"` events for every MCP tool execution:
-* `fastmcp:analyze_vendor_bids`
-* `fastmcp:audit_technical_compliance`
-* `fastmcp:analyze_schedule_risk`
-* `fastmcp:generate_procurement_recommendation`
+### Foundation Utilities & Phase 1–4 Tool Aliases (`6`)
 
----
-
-## 3. Invalid Input & Structured Error Handling Verification
-
-Both `benchmarks/run_benchmarks.py` and `test_phase7_mcp_and_security.py` verified that malformed identifiers, out-of-bounds numbers, and missing artifacts return clean JSON error payloads without crashing the FastMCP subprocess:
-
-| Tool | Malformed Argument | Observed Outcome |
-| --- | --- | --- |
-| `analyze_vendor_bids` | `project_id: "../evil"` | Clean structured error (`error: true`) |
-| `analyze_schedule_risk` | `daily_delay_cost_usd: -1000.0` (test) / `-100.0` (bench) | `error: true`, `status_code: 422`, `error_code: "SCHEDULE_RISK_FAILED"` (`10.61 ms`) |
-| `analyze_schedule_risk` | `what_if_delay_days: 5000` | `error: true`, `status_code: 422` (`-180..365` bound enforced) |
-| `generate_procurement_recommendation` | `daily_delay_cost_usd: -250.0` | `error: true`, `status_code: 422` |
-| `retrieve_source_evidence` | `document_id: "doc_missing_999"` / `"nonexistent_doc_999"` | `error: true`, `error_code: "DOCUMENT_NOT_FOUND"` (`12.18 ms`) |
-| `retrieve_source_evidence` | `page_number: 99` on single-page RFQ | `error: true`, `error_code: "PAGE_OUT_OF_RANGE"` |
+- `health_check` — Service, database health, and upload constraint readiness
+- `list_project_documents` — List uploaded documents with `vendor_id`, `document_version`, active status, and `sha256`
+- `verify_document_citation` — Deterministically verify an arbitrary snippet/bbox citation against an extracted document
+- `run_bid_intelligence_analysis` — Backward-compatible alias for `analyze_vendor_bids`
+- `run_technical_compliance_analysis` — Backward-compatible alias for `audit_technical_compliance`
+- `run_schedule_risk_analysis` — Backward-compatible alias for `analyze_schedule_risk`
 
 ---
 
-## 4. Verification Artifacts & Reproducibility
+## 2. Live Stdio Client Verification & Measured Latencies
 
-* Full JSON invocation traces (timestamps, sanitized arguments, status, summary IDs, latencies): [mcp_tool_logs.json](file:///d:/Hackthons(Devpost)/amberguard-ai/benchmarks/mcp_tool_logs.json)
-* Live subprocess pytest module: [test_phase7_mcp_and_security.py](file:///d:/Hackthons(Devpost)/amberguard-ai/backend/tests/test_phase7_mcp_and_security.py) (`test_phase7_live_stdio_mcp_server_interoperability_and_invalid_inputs`)
+Tested via an independent FastMCP `Client(StdioTransport(...))` subprocess spawning `python -m app.mcp.server`:
+
+| Operation | Benchmark Suite (`benchmarks/results.json`, `n=6`, fresh ingest) | Local Pre-Populated DB Session (`n=1`, warm snapshot) |
+|---|---:|---:|
+| `list_tools` (cold subprocess spawn) | `871.32 ms` (`n=1`; `1874.9 ms` prior run) | Connected session discovery (`11` tools) |
+| `analyze_vendor_bids` | median `102.50 ms` (min `96.52`, p95 `455.18`, max `564.84`) | `98.93 ms` |
+| `audit_technical_compliance` | median `104.06 ms` (min `96.89`, p95 `119.24`, max `122.01`) | `74.26 ms` |
+| `analyze_schedule_risk` | median `117.69 ms` (min `111.63`, p95 `125.17`, max `126.28`) | `87.39 ms` |
+| `generate_procurement_recommendation` | median `72.05 ms` (min `67.86`, p95 `79.58`, max `81.36`) | `59.17 ms` |
+| `retrieve_source_evidence` | median `23.48 ms` (min `20.10`, p95 `28.54`, max `29.15`) | `18.52 ms` |
+
+- **Total Logged Calls in Benchmark Run:** `32` (`30` positive canonical tool calls + `2` structured error-handling calls).
+- **Handled Invalid Input Probes (`benchmarks/mcp_tool_logs.json:399-424`):**
+  1. Negative `daily_delay_cost_usd=-100.0` -> gracefully returned `status="error_handled"`, `error_code="SCHEDULE_RISK_FAILED"`, `"daily_delay_cost_usd must be a finite non-negative number."` (`14.33 ms`).
+  2. Non-existent `document_id="nonexistent_doc_999"` -> gracefully returned `status="error_handled"`, `error_code="DOCUMENT_NOT_FOUND"` (`19.30 ms`).
+- **Audit Logging Proof:** Every MCP client invocation appends an immutable `actor_type="mcp_client"` entry in SQLite `audit_logs` surfaced cleanly on `/mcp-integration`.
+
+---
+
+## 3. Scope & Deployment Caveat
+
+- MCP interoperability is **verified locally** via `StdioTransport` against AmberGuard AI's SQLite store.
+- **No external third-party MCP client runtime or private Kaya Amber production system integration is claimed.** Remote web deployments (e.g., Render + Vercel) expose HTTP REST endpoints (`/api/v1/*`), while local desktop MCP hosts (Claude Desktop, Cursor, custom Python FastMCP clients) connect directly via `stdio` or optional `streamable-http`.

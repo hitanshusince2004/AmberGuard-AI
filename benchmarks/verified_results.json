@@ -1,0 +1,154 @@
+{
+  "audit_timestamp_utc": "2026-12-04T17:06:04.886455+00:00",
+  "project": "AmberGuard AI",
+  "hackathon": "Kaya AI Grand Challenge 2026",
+  "track": "Track 03 — Vertical Agents",
+  "extraction_mode": {
+    "active_mode": "deterministic_structural",
+    "live_llm_executed": false,
+    "llm_configuration": {
+      "openai_api_key_configured": false,
+      "openai_model_configured_in_code": "gpt-4o-mini",
+      "gemini_api_key_configured": false,
+      "gemini_http_client_implemented": false,
+      "anthropic_api_key_configured": false,
+      "anthropic_http_client_implemented": false
+    },
+    "llm_tokens_consumed": 0,
+    "api_cost_usd": 0.0
+  },
+  "test_suites": {
+    "backend_pytest": {
+      "command": "backend/.venv/Scripts/python.exe -m pytest -v",
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 59.61,
+      "exit_code": 0
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "exit_code": 0
+    },
+    "frontend_build": {
+      "command": "npm run build",
+      "modules_transformed": 55,
+      "build_time_s": 1.69,
+      "bundle_js_kb": 462.09,
+      "bundle_css_kb": 58.74,
+      "exit_code": 0
+    },
+    "frontend_ui_regression": {
+      "command": "node --test tests/ui_regression.mjs",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 1070.98,
+      "exit_code": 0
+    }
+  },
+  "held_out_evaluation": {
+    "dataset_name": "amberguard-phase7-held-out-evaluation",
+    "synthetic_status": "100% synthetic held-out cases (24 cases)",
+    "ground_truth_isolation": true,
+    "bid_intelligence": {
+      "cases_evaluated": 10,
+      "field_extraction_accuracy": 1.0,
+      "field_counts": { "correct": 29, "total": 29 },
+      "boq_matching_accuracy": 1.0,
+      "boq_counts": { "correct": 36, "total": 36 },
+      "hidden_cost_precision": 1.0,
+      "hidden_cost_recall": 1.0,
+      "hidden_cost_f1": 1.0,
+      "hidden_cost_confusion": { "tp": 4, "fp": 0, "fn": 0 },
+      "normalized_cost_correctness": 1.0,
+      "normalized_cost_counts": { "correct": 8, "total": 8 },
+      "duplicate_line_detection_rate": 1.0
+    },
+    "technical_compliance": {
+      "cases_evaluated": 7,
+      "requirement_classification_accuracy": 1.0,
+      "requirement_counts": { "correct": 63, "total": 63 },
+      "unit_normalization_accuracy": 1.0,
+      "unit_counts": { "correct": 4, "total": 4 },
+      "mandatory_failure_detection_rate": 1.0,
+      "missing_spec_detection_rate": 1.0
+    },
+    "schedule_risk": {
+      "cases_evaluated": 6,
+      "cpm_baseline_accuracy": 1.0,
+      "cpm_baseline_counts": { "correct": 3, "total": 3 },
+      "simulation_accuracy": 1.0,
+      "simulation_counts": { "correct": 4, "total": 4 },
+      "invalid_graph_detection_rate": 1.0
+    },
+    "decision_engine": {
+      "cases_evaluated": 11,
+      "policy_and_winner_accuracy": 1.0,
+      "counts": { "correct": 11, "total": 11 }
+    },
+    "citations": {
+      "verified_citation_rate": 1.0,
+      "verified_count": 171,
+      "total_citations_checked": 171
+    }
+  },
+  "baseline_comparison": {
+    "live_external_llm_baseline": {
+      "status": "NOT_EXECUTED",
+      "reason": "No OPENAI_API_KEY, GEMINI_API_KEY, or ANTHROPIC_API_KEY configured; offline sandbox has no external network."
+    },
+    "offline_architectural_ablation": {
+      "paired_cases_n": 9,
+      "excluded_from_paired_naive": [
+        "EV-17 (document version staleness — stateless heuristic lacks versioning)",
+        "EV-18 (partial agent failure when schedule is missing)"
+      ],
+      "paired_amberguard_accuracy": 1.0,
+      "paired_amberguard_counts": { "correct": 9, "total": 9 },
+      "paired_naive_single_pass_accuracy": 0.1111,
+      "paired_naive_single_pass_counts": { "correct": 1, "total": 9 },
+      "full_decision_suite_amberguard_accuracy": 1.0,
+      "full_decision_suite_counts": { "correct": 11, "total": 11 },
+      "naive_prompt_injection_fooled_cases": 1,
+      "amberguard_prompt_injection_fooled_cases": 0
+    }
+  },
+  "performance_ms": {
+    "document_ingestion": { "n": 102, "min_ms": 27.12, "median_ms": 240.97, "mean_ms": 242.04, "p95_ms": 562.94, "max_ms": 1427.5 },
+    "bid_intelligence_agent": { "n": 20, "min_ms": 42.51, "median_ms": 118.37, "mean_ms": 105.21, "p95_ms": 159.29, "max_ms": 250.26 },
+    "technical_compliance_agent": { "n": 17, "min_ms": 41.04, "median_ms": 102.45, "mean_ms": 90.7, "p95_ms": 137.82, "max_ms": 193.58 },
+    "schedule_risk_agent": { "n": 15, "min_ms": 46.71, "median_ms": 168.3, "mean_ms": 148.58, "p95_ms": 239.47, "max_ms": 277.56 },
+    "decision_engine": { "n": 10, "min_ms": 41.56, "median_ms": 47.41, "mean_ms": 57.19, "p95_ms": 103.36, "max_ms": 137.94 },
+    "complete_workflow": { "n": 21, "min_ms": 245.06, "median_ms": 530.91, "mean_ms": 533.95, "p95_ms": 728.09, "max_ms": 977.78 },
+    "tracemalloc_peak_mb": 38.48
+  },
+  "mcp_verification": {
+    "transport": "stdio",
+    "tools_count": 11,
+    "canonical_tools": [
+      "analyze_vendor_bids",
+      "audit_technical_compliance",
+      "analyze_schedule_risk",
+      "generate_procurement_recommendation",
+      "retrieve_source_evidence"
+    ],
+    "benchmark_stdio_session": {
+      "logged_invocations": 32,
+      "list_tools_cold_ms": 871.32,
+      "analyze_vendor_bids_median_ms": 102.5,
+      "audit_technical_compliance_median_ms": 104.06,
+      "analyze_schedule_risk_median_ms": 117.69,
+      "generate_procurement_recommendation_median_ms": 72.05,
+      "retrieve_source_evidence_median_ms": 23.48,
+      "handled_negative_errors": 2
+    },
+    "demo_session_snapshot_latencies_ms": {
+      "analyze_vendor_bids": 98.93,
+      "audit_technical_compliance": 74.26,
+      "analyze_schedule_risk": 87.39,
+      "generate_procurement_recommendation": 59.17,
+      "retrieve_source_evidence": 18.52
+    }
+  }
+}

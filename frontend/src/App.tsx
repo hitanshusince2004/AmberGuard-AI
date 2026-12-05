@@ -31,6 +31,7 @@ import { BidIntelligencePage } from "./pages/BidIntelligencePage";
 import { DecisionIntelligencePage } from "./pages/DecisionIntelligencePage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { HumanReviewPage } from "./pages/HumanReviewPage";
+import { LandingPage } from "./pages/LandingPage";
 import { McpIntegrationPage } from "./pages/McpIntegrationPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { ScheduleRiskPage } from "./pages/ScheduleRiskPage";
@@ -366,8 +367,10 @@ export function App() {
             : "amber",
         text:
           wf.status === "COMPLETED_WITH_BLOCKERS"
-            ? "Workflow finished with unresolved blockers (COMPLETED_WITH_BLOCKERS) — human review required."
-            : `Complete workflow finished (${wf.status}).`,
+            ? "Analysis complete — review required (open items/blockers remain)."
+            : wf.status === "COMPLETED"
+            ? "Analysis complete — ready for award review."
+            : `Analysis update (${wf.status}).`,
       });
     } catch (err: unknown) {
       setGlobalError(
@@ -504,6 +507,7 @@ export function App() {
 
   function renderActivePage() {
     switch (activeRoute) {
+      case "landing":
       case "overview":
         return (
           <OverviewPage
@@ -634,6 +638,30 @@ export function App() {
           />
         );
     }
+  }
+
+  if (activeRoute === "landing") {
+    return (
+      <>
+        <LandingPage
+          projectId={projectId}
+          health={health}
+          documentCount={documents.filter((d) => d.is_active_version !== false).length}
+          bidReport={bidReport}
+          techReport={techReport}
+          scheduleReport={scheduleReport}
+          decisionReport={decisionReport}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+          onLaunchWorkspace={(target = "overview") => navigate(target)}
+        />
+        <ToastBanner
+          tone={toast?.tone ?? "emerald"}
+          message={toast?.text ?? null}
+          onDismiss={() => setToast(null)}
+        />
+      </>
+    );
   }
 
   return (

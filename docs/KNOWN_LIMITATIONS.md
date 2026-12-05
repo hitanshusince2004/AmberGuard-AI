@@ -1,34 +1,12 @@
-# AmberGuard AI — Known Limitations & Scope Disclosures
+# AmberGuard AI — Known Limitations & Scope Boundaries
 
-This document records technical boundaries, unimplemented configuration hooks, and evaluation scope constraints discovered during the Phase 7 audit.
-
----
-
-## 1. AI Extraction Mode & Unused Provider Placeholders
-
-* **Active Execution Mode (`deterministic_structural`):** `backend/requirements.txt` contains zero third-party LLM SDKs (`openai`, `google-genai`, `anthropic` are not installed), `.env` is absent, and `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `ANTHROPIC_API_KEY` are all unset. All tested runs execute offline using deterministic table parsing (pdfplumber / OpenPyXL) + PyMuPDF span/regex structural extraction.
-* **OpenAI-Only Optional HTTP Path:** Only `openai_api_key` in `bid_extractor.py` and `technical_extractor.py` has an `httpx` fallback (`gpt-4o-mini`).
-* **Unwired Keys in `config.py`:** `gemini_api_key` and `anthropic_api_key` exist as `SecretStr` settings fields in `backend/app/core/config.py`, but neither Gemini nor Anthropic HTTP clients are implemented in the extractor modules yet.
-
----
-
-## 2. Document Format & Extraction Fragility
-
-* **No OCR Pipeline for Scanned Image PDFs:** Documents composed solely of rasterized images without embedded PDF text layers yield empty text spans (`PyMuPDF`) and cannot be parsed without an external OCR step.
-* **Structured / Semi-Structured Layout Dependence:** While Phase 7 fixed Title-Case `Key: Value` splitting and prose requirement title matching, completely free-form narrative vendor emails or highly irregular multi-column PDF tables without headers or key-value delimiters can still produce lower recall and require human review flagging.
-* **Single-Currency Assumption:** Cost normalization currently operates in USD (`$`) without live FX conversion across multi-currency vendor quotes.
-
----
-
-## 3. Schedule, Decision & Operational Scope
-
-* **Human Approval Remains Mandatory:** Even when AmberGuard AI identifies `RECOMMENDED_VENDOR_IDENTIFIED`, `decision_engine.py` explicitly treats the result as a candidate recommendation subject to commercial/engineering sign-off, and non-overridable mandatory failures cannot be waived via human review (`REJECTED_POLICY_BLOCK`).
-* **Daily Delay Rate Dependency:** Accurate financial schedule exposure requires a validated `daily_delay_cost_usd` parameter; when omitted or cleared (`clear_daily_delay_cost = true`), AmberGuard AI marks schedule financial exposure `UNKNOWN` rather than defaulting to zero.
-* **No Kaya Production Integration:** AmberGuard AI's FastMCP server was validated standalone via local `StdioTransport`; no connection to Kaya's production Amber environment exists.
-
----
-
-## 4. Verification & Telemetry Caveats
-
-* **Benchmark Memory Telemetry on Windows Sandbox:** Python `tracemalloc_peak_mb` (`38.49 MB`) was directly measured during `benchmarks/run_benchmarks.py`, whereas `K32GetProcessMemoryInfo` process RSS queries returned `null` inside the sandboxed Windows environment.
-* **Frontend Automated Suite Scope:** `frontend/tests/ui_regression.mjs` compiles actual `.ts`/`.tsx` application components with `esbuild` and validates SSR output via `react-dom/server` across all 9 pages, `AppShell`, `EvidenceDrawer`, and router helpers rather than driving a live Chromium DOM in Playwright during unit CI. Live Vite + FastAPI E2E checks remain covered separately via end-to-end verification scripts.
+1. **100% Synthetic Evaluation Data:** All `24` held-out test packages (`EV-01`–`EV-24`) and the bundled `dc_switchgear_pkg` demo dataset are synthetic industrial procurement documents constructed for repeatable testing. Real enterprise customer PDFs and confidential Kaya procurement archives were not available.
+2. **Offline Deterministic Mode Default & Unmeasured Live LLM Performance:** In this sandbox and submission test suite, no `OPENAI_API_KEY` was present (`extraction_mode = "deterministic_structural"`). OpenAI `gpt-4o-mini` fallback code exists in `bid_extractor.py` and `technical_extractor.py`, protected by `strip_prompt_injection_directives()`, Pydantic validation, and `_cite_query()` citation checks, but live external LLM accuracy, token usage, and API cost were **`NOT_EXECUTED`**. Meanwhile, `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` are declared as unused config fields in `Settings` with no HTTP client implemented.
+3. **Rule-Based Extraction Boundaries Without an LLM Key:** Offline structural extractors rely on PyMuPDF text layout, `pdfplumber` tables, and regex patterns tailored to electrical/industrial switchgear quotations and submittals. Highly unstructured vendor prose outside standard commercial/technical phrasing may yield `UNKNOWN` or `UNCERTAIN` states requiring human clarification.
+4. **No Scanned Image OCR Engine:** AmberGuard extracts native text spans and vector tables from digital PDFs via `pymupdf` and `pdfplumber`. Flat raster/scanned bitmap PDFs without an embedded text layer yield zero spans (`UNKNOWN` / manual review) unless pre-processed with external OCR.
+5. **Single-Tenant Auth & SQLite Storage Concurrency:** Authentication/RBAC (JWT/SSO) is not implemented; reviewer attribution relies on UI/request actor fields. SQLite fits single-instance evaluation well, whereas multi-region concurrent enterprise deployment requires PostgreSQL, object storage, and reverse-proxy rate limiting.
+6. **Simplified Commercial Tax, Freight & Multi-Currency Rules:** Estimated Incoterms uplift (EXW -> DDP freight fallback estimator), missing FAT testing allowance, warranty riders, and non-USD conversion warnings prioritize conservative surfacing (`Estimated` vs `Unknown`, never silently `$0`) rather than live regional tariff tables, customs duties, or real-time FX feeds.
+7. **Confidence Metric Calibration:** Computed `confidence_score` values (`0.0–1.0`) measure evidence completeness and deterministic citation verification rates, **not** calibrated statistical likelihood.
+8. **MCP Verification Scope & Host Constraints:** FastMCP `stdio` interoperability (`11` tools, `32` benchmark invocations) was verified locally against AmberGuard's isolated SQLite database. Browser clients on cloud-hosted Vercel cannot invoke local `stdio` directly; containerized HTTP/MCP deployments should run `--transport streamable-http` on a persistent backend volume.
+9. **External Hosting Status:** Production deployment configs (`backend/Dockerfile`, `render.yaml`, `frontend/vercel.json`) are validated locally; no live external cloud account was provisioned or pushed during local sandbox verification.
+10. **Google Fonts Offline Fallback Notice:** `frontend/index.html` references Google Fonts stylesheets; in offline environments (`net::ERR_NAME_NOT_RESOLVED`), browsers cleanly fall back to local sans-serif/monospace system fonts with zero broken functionality.
