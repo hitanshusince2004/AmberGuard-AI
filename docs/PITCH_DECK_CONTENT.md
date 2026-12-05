@@ -142,10 +142,10 @@
 1. **Slide Title:** Ready to Run Today — Built to Scale to Enterprise EPC Portfolios
 2. **Key Message:** AmberGuard AI deploys cleanly today via Render + Vercel + Docker, with a clear engineering path from synthetic evaluation to enterprise production.
 3. **Bullet Points:**
-   - **Deploy-Ready Today:** `backend/Dockerfile`, `render.yaml`, `frontend/vercel.json`, `.env.example`, and 1-command local reproduction
+   - **Deploy-Ready & Live:** [https://amberguard-ai.vercel.app/](https://amberguard-ai.vercel.app/) (Frontend) | [https://amberguard-ai-api.onrender.com/api/v1/health](https://amberguard-ai-api.onrender.com/api/v1/health) (Backend API)
    - **Honest Known Limits:** Synthetic evaluation data today, no raster image OCR yet, SQLite single-writer scope, optional LLM live accuracy pending external key benchmarking
    - **Immediate Post-Hackathon Phases:** Raster OCR with bounding boxes -> Real anonymized tender validation -> PostgreSQL + S3 + OIDC RBAC -> `streamable-http` MCP connectors for Procore/ERP
-   - **Try It:** Clone `<REPO>` or deploy live in 5 minutes using the bundled switchgear sample package
+   - **Try It & Watch:** [GitHub Repo](https://github.com/hitanshusince2004/AmberGuard-AI) | [Official Product Demo](https://youtu.be/-bqarCwUwlQ) | [Hindi Explainer](https://youtu.be/tz4S4gMNxM8)
 4. **Visual / Screenshot Suggestion:** Clean architectural roadmap chevron (`Hackathon Audited Release -> OCR & Live LLM Eval -> Postgres/SSO Enterprise -> ERP MCP Sync`) framed by all 3 AmberGuard mascots.
 5. **Live Data / Metrics:** `10` navigable UI routes | `3` specialist agents | `7` SQLite tables | `11` MCP tools | Complete public audit & documentation suite in `docs/`.
 6. **Animation / Design Guidance:** Closing hero footer with high-contrast yellow button banner (`Try Sample Package -> Launch Workspace`) and crisp repo links.

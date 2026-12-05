@@ -10,12 +10,44 @@
 [![Frontend Checks](https://img.shields.io/badge/Frontend%20UI%20Tests-8%2F8%20Passing-2563A6?style=for-the-badge&labelColor=202020)](docs/VERIFIED_BENCHMARKS.md)
 [![MCP Protocol](https://img.shields.io/badge/FastMCP%204.1.8-11%20Verified%20Tools-F97316?style=for-the-badge&labelColor=202020)](docs/MCP_VERIFICATION.md)
 [![Citations](https://img.shields.io/badge/Verified%20Citations-171%2F171%20(100%25)-202020?style=for-the-badge&labelColor=FFCC00)](docs/EVALUATION_REPORT.md)
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-000000?style=for-the-badge&labelColor=FFCC00)](https://amberguard-ai.vercel.app/)
 
 </div>
 
 ---
 
 ![AmberGuard AI Landing Hero](docs/assets/01_landing_hero.png)
+
+## Live Demo & Videos
+
+- **Live Deployed Application (Public Synthetic Demo):** [https://amberguard-ai.vercel.app/](https://amberguard-ai.vercel.app/)
+- **Backend API Health Check (`Render`):** [https://amberguard-ai-api.onrender.com/api/v1/health](https://amberguard-ai-api.onrender.com/api/v1/health)
+- **GitHub Repository:** [https://github.com/hitanshusince2004/AmberGuard-AI](https://github.com/hitanshusince2004/AmberGuard-AI)
+
+> **Public Demo Safety Notice:** The hosted demo operates with `AMBERGUARD_PUBLIC_DEMO_MODE=true` using the built-in synthetic switchgear dataset only (`$0` offline deterministic extraction, external LLM keys unset, custom uploads restricted). Do not upload confidential procurement documents.
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Official Working Product Demonstration</strong><br/>
+      <a href="https://youtu.be/-bqarCwUwlQ">
+        <img src="https://img.youtube.com/vi/-bqarCwUwlQ/hqdefault.jpg" alt="AmberGuard AI Official Working Product Demonstration" width="100%" />
+      </a><br/>
+      End-to-end live platform walkthrough across Bolt, Atlas, Chrono, Unified Decision Engine, Human Review, and FastMCP.<br/>
+      <a href="https://youtu.be/-bqarCwUwlQ">Watch Official Working Demo on YouTube</a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Hindi Animated Explainer Film</strong><br/>
+      <a href="https://youtu.be/tz4S4gMNxM8">
+        <img src="https://img.youtube.com/vi/tz4S4gMNxM8/hqdefault.jpg" alt="AmberGuard AI Hindi Animated Explainer Film" width="100%" />
+      </a><br/>
+      Conceptual 2D animated story introducing the three specialist construction crew agents in Hindi.<br/>
+      <a href="https://youtu.be/tz4S4gMNxM8">Watch Hindi Animated Explainer on YouTube</a>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## 1. The Problem: Why Lowest Headline Bid Fails Industrial Procurement
 
@@ -205,11 +237,14 @@ docker run -p 8000:8000 -e AMBERGUARD_CORS_ORIGINS=http://127.0.0.1:5173 ambergu
 
 ---
 
-## 10. Demo Video & Team Details
+## 10. Demo Links & Team Details
 
-- **Product Demo Video (External Link):** [Watch AmberGuard AI Demo on YouTube (Link Coming Soon)](https://youtu.be/tz4S4gMNxM8)
+- **Live Deployed Application:** [https://amberguard-ai.vercel.app/](https://amberguard-ai.vercel.app/)
+- **Backend API Health Check:** [https://amberguard-ai-api.onrender.com/api/v1/health](https://amberguard-ai-api.onrender.com/api/v1/health)
+- **Official Working Product Demonstration:** [https://youtu.be/-bqarCwUwlQ](https://youtu.be/-bqarCwUwlQ)
+- **Hindi Animated Explainer Film:** [https://youtu.be/tz4S4gMNxM8](https://youtu.be/tz4S4gMNxM8)
 - **Competition:** Kaya AI Grand Challenge 2026 — **Track 03: Vertical Agents**
-- **Repository:** `https://github.com/hitanshusince2004/AmberGuard-AI`
+- **Repository:** [https://github.com/hitanshusince2004/AmberGuard-AI](https://github.com/hitanshusince2004/AmberGuard-AI)
 - **Built By:** Hitanshu — Principal AI & Full-Stack Engineering Submission
 
 ---

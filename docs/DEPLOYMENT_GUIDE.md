@@ -24,12 +24,12 @@ AmberGuard AI separates its stateless **React + Vite static frontend** from its 
    - `AMBERGUARD_PUBLIC_DEMO_MODE=true` *(restricts anonymous public users to loading/running only synthetic project `dc-ph2-swg-2026` and disables arbitrary custom file uploads & review writes)*
    - `AMBERGUARD_PUBLIC_DEMO_PROJECT_ID=dc-ph2-swg-2026`
    - `AMBERGUARD_DEMO_WRITE_TOKEN=` *(optional maintainer secret sent via `X-AmberGuard-Admin-Token` header if write testing is ever needed)*
-   - `AMBERGUARD_CORS_ORIGINS=https://<your-vercel-app>.vercel.app` *(exact frontend origin, comma-separated, no trailing slash)*
+   - `AMBERGUARD_CORS_ORIGINS=https://amberguard-ai.vercel.app` *(exact frontend origin, comma-separated, no trailing slash)*
    - `AMBERGUARD_SQLITE_PATH=/tmp/amberguard/amberguard.db`
    - `AMBERGUARD_UPLOAD_DIR=/tmp/amberguard/uploads`
    - `AMBERGUARD_DATA_DIR=/app/data`
    - **Keep `OPENAI_API_KEY` unset** on the public demo so external LLM spend stays `$0.00` and extraction runs purely in `"deterministic_structural"` mode.
-3. Verify deployment health at `https://<your-render-service>.onrender.com/api/v1/health` (`status: "ok"`, `public_demo_mode: true`, `extraction_mode: "deterministic_structural"`).
+3. Verify deployment health at `https://amberguard-ai-api.onrender.com/api/v1/health` (`status: "ok"`, `public_demo_mode: true`, `extraction_mode: "deterministic_structural"`).
 
 To test the container image locally on a host with Docker installed:
 ```bash
@@ -46,8 +46,8 @@ docker run -p 8000:8000 -e AMBERGUARD_CORS_ORIGINS=http://127.0.0.1:5173 ambergu
 1. Import the repository into Vercel with **Root Directory** set to `frontend`.
 2. Ensure Vercel detects **Vite** and [`frontend/vercel.json`](../frontend/vercel.json) SPA route rewrites (`/(.*) -> /index.html`).
 3. Set Vercel environment variable:
-   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` *(no trailing slash)*
-4. Deploy, copy your exact Vercel URL (`https://...vercel.app`), update `AMBERGUARD_CORS_ORIGINS` on Render to match that exact origin, and trigger a backend redeploy/restart.
+   - `VITE_API_BASE_URL=https://amberguard-ai-api.onrender.com` *(no trailing slash)*
+4. Deploy (`https://amberguard-ai.vercel.app/`), confirm `AMBERGUARD_CORS_ORIGINS` on Render matches `https://amberguard-ai.vercel.app`, and restart the backend service if updated.
 
 ---
 

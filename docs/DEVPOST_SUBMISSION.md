@@ -1,6 +1,4 @@
-# AmberGuard AI — Devpost Submission Copy (Verified & Submission-Ready)
-
-> Replace `[DEPLOYED_APP_URL]`, `[GITHUB_REPO_URL]`, and `[DEMO_VIDEO_URL]` once published externally. Never fabricate live public links.
+# AmberGuard AI — Devpost Submission Copy (Published & Verified)
 
 ---
 
@@ -15,10 +13,12 @@ Three specialized AI procurement agents + one deterministic decision engine enfo
 - **Track:** Track 03 — Vertical Agents
 - **Team Role:** Solo / Founding AI & Full-Stack Engineering Build *(customize contributor names before posting)*
 
-### Submission URLs (Fill Upon External Publishing)
-- **Live Deployed App:** `[DEPLOYED_APP_URL]` *(Render backend via `render.yaml` + Vercel frontend via `frontend/vercel.json`)*
-- **Public Source Repository:** `[GITHUB_REPO_URL]`
-- **Demo Video (External YouTube Link):** `[DEMO_VIDEO_URL]` *(to be added after external YouTube upload)*
+### Submission URLs (Verified Live)
+- **Live Deployed App (`Vercel` + `Render`):** [https://amberguard-ai.vercel.app/](https://amberguard-ai.vercel.app/)
+- **Backend API Health Check:** [https://amberguard-ai-api.onrender.com/api/v1/health](https://amberguard-ai-api.onrender.com/api/v1/health)
+- **Public Source Repository:** [https://github.com/hitanshusince2004/AmberGuard-AI](https://github.com/hitanshusince2004/AmberGuard-AI)
+- **Official Working Product Demonstration (YouTube):** [https://youtu.be/-bqarCwUwlQ](https://youtu.be/-bqarCwUwlQ)
+- **Hindi Animated Explainer Film (YouTube):** [https://youtu.be/tz4S4gMNxM8](https://youtu.be/tz4S4gMNxM8)
 
 ---
 

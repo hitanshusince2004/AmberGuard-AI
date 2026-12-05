@@ -31,15 +31,17 @@
 
 ---
 
-## Part B — External Actions Required From User Before Submitting (Manual Steps)
+## Part B — External Actions (Deployment Published; Final Devpost Form Remaining)
 
-- [ ] **1. Approve Git Push (`git push -u origin main`):**
-  - Review the pre-push release report and explicitly approve pushing `main` to `https://github.com/hitanshusince2004/AmberGuard-AI.git`.
-- [ ] **2. Upload & Obtain Public Demo Video URL (`[DEMO_VIDEO_URL]`):**
-  - Upload your local demo video separately to YouTube (Unlisted/Public) and update the placeholder link in `README.md` and Devpost.
-- [ ] **3. Optional Live Cloud Deploy (`[DEPLOYED_APP_URL]`):**
-  - Deploy backend on Render via `render.yaml` (`AMBERGUARD_CORS_ORIGINS` set to your Vercel URL) and frontend on Vercel via `frontend/vercel.json` (`VITE_API_BASE_URL` set to your Render URL). Click **Load Sample Switchgear Package** once after initial cold start to populate sample docs.
+- [x] **1. Push Clean Repository to GitHub (`main`):**
+  - Published cleanly at [https://github.com/hitanshusince2004/AmberGuard-AI](https://github.com/hitanshusince2004/AmberGuard-AI) with zero video/audio/secret artifacts.
+- [x] **2. Upload External Demo Videos on YouTube:**
+  - Official Working Product Demonstration: [https://youtu.be/-bqarCwUwlQ](https://youtu.be/-bqarCwUwlQ)
+  - Hindi Animated Explainer Film: [https://youtu.be/tz4S4gMNxM8](https://youtu.be/tz4S4gMNxM8)
+- [x] **3. Deploy Live Public Demo (Render + Vercel):**
+  - Frontend: [https://amberguard-ai.vercel.app/](https://amberguard-ai.vercel.app/)
+  - Backend Health Check: [https://amberguard-ai-api.onrender.com/api/v1/health](https://amberguard-ai-api.onrender.com/api/v1/health) (`AMBERGUARD_PUBLIC_DEMO_MODE=true`, external LLMs unset).
 - [ ] **4. Assemble & Export Pitch Deck Slides:**
   - Paste the 10-slide copy and `docs/assets/*.png` screenshots from [docs/PITCH_DECK_CONTENT.md](PITCH_DECK_CONTENT.md) into Canva/Figma/Google Slides using AmberGuard's `#FAF6DF` / `#FFCC00` / `#202020` theme.
 - [ ] **5. Paste Devpost Submission & Submit Before Deadline:**
-  - Copy verified copy from [docs/DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md), replace `[DEPLOYED_APP_URL]`, `[GITHUB_REPO_URL]`, and `[DEMO_VIDEO_URL]`, verify Track 03 (`Vertical Agents`), and submit before **December 6, 2026, 11:45 PM IST**.
+  - Copy verified links & narrative from [docs/DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md), verify Track 03 (`Vertical Agents`), and submit before **December 6, 2026, 11:45 PM IST**.
